@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'sha256-kGDRgowP1scPXBiqMXbU0hRevpcMdbFIqiy8BEaQruo=' 'sha256-xExdjCpWfy/WiFPp3gszw7aZ41Wkx3qJ2drpqupiCQ0='; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' 'sha256-kGDRgowP1scPXBiqMXbU0hRevpcMdbFIqiy8BEaQruo=' 'sha256-NShCz+sZwmSTXgyKDjjzuQfBKqj0voUDlyCax2wGmoE='; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Glowback: free old photo restoration</title>
-<meta name="description" content="Restore the photograph. Preserve the memory. For free. Glowback brings back faded color and repairs scratches and tears. No account, and your photos stay on your device.">
+<meta name="description" content="Restore the photograph. Preserve the memory. For free. Glowback brings back faded color, adds color to black and white, and repairs scratches and tears. No account, and your photos stay on your device.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#121110"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Glowback"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta property="og:title" content="Glowback"><meta property="og:description" content="Restore the photograph. Preserve the memory. For free. Your photos stay on your device."><meta property="og:image" content="https://glowback.feynmanstudio.com/share.jpg"><meta property="og:url" content="https://glowback.feynmanstudio.com/"><meta name="twitter:card" content="summary_large_image">
@@ -82,7 +82,7 @@ body:has(#file:focus-visible) label[for=file]{outline:2px solid var(--gold);outl
 #rows{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--ease)}#rows>div{overflow:hidden;visibility:visible;transition:visibility var(--ease)}.slim #rows{grid-template-rows:0fr}.slim #rows>div{visibility:hidden}
 #rows section{height:168px;display:grid;align-content:start;overflow:hidden auto;scrollbar-width:none}#rows section>*{min-height:48px}
 .row{display:grid;grid-template-columns:22px 78px minmax(0,1fr) 54px;align-items:center;gap:10px;font-size:15px}.row>.i{width:20px;height:20px;color:var(--dim)}
-.row.wide{grid-template-columns:22px minmax(0,1fr) auto}.row small{display:block;color:var(--dim);font-size:12px;line-height:1.3}
+.row.wide{grid-template-columns:22px minmax(0,1fr) auto}.row[hidden]{display:none}.row small{display:block;color:var(--dim);font-size:12px;line-height:1.3}
 .val{justify-self:end;min-width:44px;height:40px;border:0;background:none;padding:0;text-align:right;font-variant-numeric:tabular-nums;color:var(--dim)}.val.on{color:var(--gold)}.row.off{opacity:.36}.row.off *{cursor:default}
 .act{min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--raise);font-size:15px;transition:background var(--ease),color var(--ease),border-color var(--ease)}.act:hover{background:#312b26}.act:disabled{opacity:.4}.act[aria-pressed=true]{color:var(--gold);border-color:#6b5b45}
 .sw{width:46px;height:40px;padding:0;border:0;background:none;display:grid;place-items:center}.sw::before{content:"";grid-area:1/1;width:44px;height:26px;border-radius:13px;background:#4a423a;transition:background var(--ease)}.sw::after{content:"";grid-area:1/1;width:20px;height:20px;border-radius:50%;background:var(--text);transform:translateX(-9px);transition:transform var(--ease)}
@@ -181,13 +181,15 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
 <p id="note" role="status"></p>
 <div id="tools" class="e"><div><button class="sq" id="orig" aria-label="Hold to see the original"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></svg></button><button class="sq" id="cmp" aria-pressed="true" aria-label="Before and after line"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500v17M9 6H4.500v12H9M15 6h4.500v12H15"/></svg></button></div><div><button class="sq" id="out1" aria-label="Zoom out"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 12h13"/></svg></button><button class="sq" id="pc" aria-label="Back to full view">100%</button><button class="sq" id="in1" aria-label="Zoom in"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500v13M5.500 12h13"/></svg></button></div><div><button class="sq" id="focus" aria-pressed="false" aria-label="Show only the photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500H4.500V9M15 4.500h4.500V9M9 19.500H4.500V15M15 19.500h4.500V15"/></svg></button></div></div>
 <div id="film"><div id="strip" role="group" aria-label="Photos"><label for="file" class="e" title="Add photos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500v13M5.500 12h13"/></svg></label></div></div>
-<section id="start" class="s"><h1><span>Restore the photograph.</span><span>Preserve the memory.</span><span>For free.</span></h1><p>Old prints fade, crack and turn pink. Glowback brings back the color and repairs the scratches and tears. It never draws new faces.</p>
+<section id="start" class="s"><h1><span>Restore the photograph.</span><span>Preserve the memory.</span><span>For free.</span></h1><p>Old prints fade, crack and turn pink. Glowback brings back the color, repairs scratches and tears, and can add color to black and white. It never draws new faces.</p>
 <div class="go"><label for="file" class="btn gold">Restore a photo</label><button class="btn gold" id="mine" hidden>Back to your photos</button><button class="btn plain" id="try">Try it on this one</button></div>
 <p class="fine"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.500" y="10.500" width="13" height="9.500" rx="2"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/></svg>No account. Your photos never leave your device.</p></section>
 <section id="panel" class="e" aria-label="Tools"><button id="grab" aria-label="Hide the tools" aria-expanded="true"></button>
 <div id="rows"><div>
 <section data-for="crop" hidden><div class="three"><button class="act" id="turn">Rotate</button><button class="act" id="full">Whole photo</button><button class="act" id="more">Another print</button></div><p id="croptip" class="look">Drag each dot to a corner of the print.</p><div class="three"><button class="btn" id="cutno">Cancel</button><button class="btn gold" id="done">Use this crop</button></div></section>
 <section data-for="restore"><div class="row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c.9 5.300 2.700 7.100 8 8-5.300.9-7.100 2.700-8 8-.9-5.300-2.700-7.100-8-8 5.300-.9 7.100-2.700 8-8z"/></svg><label for="s">Strength</label><input id="s" type="range" min="0" max="130" value="100"><button class="val" id="so"></button></div>
+<div class="row wide"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c3.400 3.800 6 6.800 6 10.200a6 6 0 0 1-12 0c0-3.400 2.600-6.400 6-10.200z"/><path d="M9 14.200a3 3 0 0 0 2.600 2.900"/></svg><span><span id="cl">Add color</span><small id="clt"></small></span><button class="sw" id="col" role="switch" aria-checked="false" aria-labelledby="cl" aria-describedby="clt"></button></div>
+<div class="row" id="crow" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9.500" r="5"/><circle cx="15" cy="9.500" r="5"/><circle cx="12" cy="14.500" r="5"/></svg><label for="c">Color</label><input id="c" type="range" min="0" max="160" value="100"><button class="val" id="co"></button></div>
 <div class="row wide"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m13.500 6.500 4 4M14.500 5.500l1-1a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3l-1 1zM13.500 7.500 5 16v3h3l8.500-8.500"/></svg><span id="tl">True white</span><button class="act" id="tap" aria-pressed="false" aria-describedby="tl">Tap a white</button></div>
 <div class="row wide"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg><span id="bwl">Black and white print</span><button class="sw" id="bwon" role="switch" aria-checked="false" aria-labelledby="bwl"></button></div>
 <button class="look" id="look" aria-expanded="false" aria-controls="dyes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg><span id="lookt">Color left in this print</span></button><div id="dyes" hidden></div></section>
@@ -204,15 +206,15 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
 <div id="foot2"><button class="btn plain" id="reset2">Reset this photo</button></div></section>
 </main>
 <div class="in">
-<section id="why" class="s"><div><h2>Some memories deserve a second life</h2><p>Color prints are made of three dyes: cyan, magenta and yellow. They fade at different speeds, which is why so many photos from the 1970s have turned pink. Glowback estimates how much of each dye is left and puts back what is missing.</p><p>Then it looks for scratches, cracks and tears, and fills each one by copying nearby parts of the same photo.</p></div>
+<section id="why" class="s"><div><h2>Some memories deserve a second life</h2><p>Color prints are made of three dyes: cyan, magenta and yellow. They fade at different speeds, which is why so many photos from the 1970s have turned pink. Glowback estimates how much of each dye is left and puts back what is missing.</p><p>Then it looks for scratches, cracks and tears, and fills each one by copying nearby parts of the same photo.</p><p>Small photos are saved at twice the size, with the edges cleaned up. All of it happens on your device.</p></div>
 <figure id="fig"><div id="figd" style="display:grid;gap:18px"></div><figcaption>What’s left of the color in the beach photo. These are rough estimates read from the photo, not a lab measurement.</figcaption></figure></section>
-<section id="know" class="s"><div><h3>Nothing is invented</h3><p>No new faces are drawn. The repair can still miss damage, or mark something that isn’t damage, so turn on Show repairs and check faces and hands.</p></div><div><h3>Photographing a print</h3><p>Lay it flat near a window, out of direct sun, with the flash off. Use a plain table, and hold the phone straight above it.</p></div><div><h3>Keep your originals</h3><p>Saved copies leave out the date and location, and very large photos come out smaller. Never throw away the print.</p></div><div><h3>Keep it on your phone</h3><p id="add"></p></div></section>
+<section id="know" class="s"><div><h3>Faces stay as they were</h3><p>No new faces are drawn. The repair can still miss damage, or mark something that isn’t damage, so turn on Show repairs and check faces and hands.</p></div><div><h3>Added color is a guess</h3><p>Black and white film never recorded color, so Add color picks likely ones. Skies, grass and skin usually look right. A dress it paints blue may have been green.</p></div><div><h3>Photographing a print</h3><p>Lay it flat near a window, out of direct sun, with the flash off. Use a plain table, and hold the phone straight above it.</p></div><div><h3>Keep your originals</h3><p>Saved copies leave out the date and location, and very large photos come out smaller. Never throw away the print.</p></div><div><h3>Keep it on your phone</h3><p id="add"></p></div></section>
 <section id="contact"><a class="mail" aria-label="Email us at hello@feynmanstudio.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg><span>hello@feynmanstudio.com</span></a></section>
-<footer><span id="ver">Version 1.2.5</span><span>Example photos: Russell Lee (Library of Congress), US National Archives and Chang Tsai, public domain.</span></footer>
+<footer><span id="ver">Version 1.3.0</span><span>Example photos: Russell Lee (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span></footer>
 </div>
 <dialog id="pack" aria-labelledby="pt"><form method="dialog"><div class="pic"><canvas id="pv" role="img" aria-label="Preview of the restored photo"></canvas></div><div class="set"><h2 id="pt">Export your photo</h2>
 <div class="opt"><span id="o1">Format</span><div class="seg" role="group" aria-labelledby="o1"><button type="button" data-x="type" data-v="jpeg" aria-pressed="true">JPEG</button><button type="button" data-x="type" data-v="png" aria-pressed="false">PNG</button></div></div>
-<div class="opt"><span id="o2">Size</span><div class="seg" role="group" aria-labelledby="o2"><button type="button" data-x="side" data-v="0" aria-pressed="true">Largest</button><button type="button" data-x="side" data-v="2048" aria-pressed="false">For sharing</button></div></div>
+<div class="opt"><span id="o2">Size</span><div class="seg" role="group" aria-labelledby="o2"><button type="button" data-x="side" data-v="-2" aria-pressed="false" id="twice">Enlarged</button><button type="button" data-x="side" data-v="0" aria-pressed="true">Original</button><button type="button" data-x="side" data-v="2048" aria-pressed="false">For sharing</button></div></div>
 <div class="opt" id="qrow"><span id="o3">Quality</span><div class="seg" role="group" aria-labelledby="o3"><button type="button" data-x="q" data-v="0.8" aria-pressed="false">Smaller file</button><button type="button" data-x="q" data-v="0.94" aria-pressed="true">High</button><button type="button" data-x="q" data-v="1" aria-pressed="false">Best</button></div></div>
 <p id="size" class="mono" role="status"></p><div class="do"><button class="btn" id="nogo">Cancel</button><button type="button" class="btn gold" id="go">Save photo</button></div><p class="fine">The copy leaves out the date and location.</p></div></form></dialog>
 <dialog id="sheet"><p>Press and hold the photo, then choose Save to Photos. On a computer, right-click it and choose Save image.</p><img id="out" alt="Your restored photo"><button class="btn gold" id="close">Done</button></dialog>
@@ -427,6 +429,26 @@ function heal(d,w,h,bad,todo){const L=Math.max(w,h),k=Math.min(1,900/L);const bi
   const idx=new Int32Array(A.idx.length+B.idx.length),from=new Int32Array(idx.length),tone=new Float32Array(idx.length*3);idx.set(A.idx);idx.set(B.idx,A.idx.length);from.set(A.from);from.set(B.from,A.from.length);tone.set(A.tone);tone.set(B.tone,A.tone.length);return{idx,from,tone}}
 
 </script>
+<script id="painter" type="text/plain">
+// Two trained helpers that run on this device with ONNX Runtime. Nothing is sent anywhere.
+// color: DDColor (tiny). Reads a 512 x 512 gray copy and returns a likely color for each spot. Detail and brightness stay the photo's own.
+// enlarge: 27,000 numbers trained for this app. Returns what to add to a plain doubling so that edges stay clean.
+let set=null;const kept={};
+async function start(){const{base,files:f}=set;if(!self.ort){importScripts(base+f.js);ort.env.wasm.wasmPaths={mjs:base+f.mjs,wasm:base+f.wasm};ort.env.wasm.numThreads=1;ort.env.logLevel="error"}}
+async function grab(list,total,tell){const out=new Uint8Array(total);let n=0,last=-1;for(const u of list){const r=await fetch(set.base+u);if(!r.ok)throw new Error("get");const b=r.body.getReader();for(;;){const{done,value}=await b.read();if(done)break;if(n+value.length>total)throw new Error("size");out.set(value,n);n+=value.length;const q=Math.round(n/1e6);if(q!==last){last=q;tell(q)}}}if(n!==total)throw new Error("size");return out}
+// "disabled" keeps the weights packed until each one is needed: about 340 MB at most instead of 900, at the same speed
+const open=(b,lean)=>ort.InferenceSession.create(b,{executionProviders:["wasm"],enableCpuMemArena:false,enableMemPattern:false,graphOptimizationLevel:lean?"disabled":"all"});
+function soften(s,n,sg){const r=4,k=[];let t=0;for(let i=-r;i<=r;i++){k.push(Math.exp(-i*i/2/sg/sg));t+=k[i+r]}const a=new Float32Array(n*n),o=new Float32Array(n*n),c=v=>Math.min(n-1,Math.max(0,v));
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){let v=0;for(let i=-r;i<=r;i++)v+=s[y*n+c(x+i)]*k[i+r];a[y*n+x]=v/t}for(let y=0;y<n;y++)for(let x=0;x<n;x++){let v=0;for(let i=-r;i<=r;i++)v+=a[c(y+i)*n+x]*k[i+r];o[y*n+x]=v/t}return o}
+const J={
+  async color(g){const{files:f,size}=set;postMessage(["get",0]);let bytes=await grab(f.color,size,q=>postMessage(["get",q]));postMessage(["paint"]);await start();const s=await open(bytes,true),n=512;bytes=null;
+    const go=async g=>{const x=new Float32Array(3*n*n);x.set(g);x.set(g,n*n);x.set(g,2*n*n);const r=(await s.run({gray_rgb:new ort.Tensor("float32",x,[1,3,n,n])})).ab.data;let m=0;for(let i=0;i<n*n;i++)m+=Math.hypot(r[i],r[i+n*n]);return{r,m:m/n/n}};
+    // Strong film grain can make it leave a photo gray. A slightly softer copy brings the color back.
+    let a=await go(g);if(a.m<6){const b=await go(soften(g,n,1.3));if(b.m>a.m)a=b}
+    const o=new Int8Array(2*n*n);for(let i=0;i<o.length;i++)o[i]=Math.max(-127,Math.min(127,Math.round(a.r[i])));return o},
+  async enlarge(y,w,h){await start();const s=kept.up||(kept.up=await open(new Uint8Array(await(await fetch(set.base+set.files.up)).arrayBuffer())));return(await s.run({y:new ort.Tensor("float32",y,[1,1,h,w])})).add.data}};
+onmessage=async e=>{const[f,a,o]=e.data;set=o;try{postMessage(["ok",await J[f](...a)])}catch(x){postMessage(["no",String(x)])}};
+</script>
 <script>
 {
 // How a print fades: each dye (cyan, magenta, yellow) keeps only part of its strength, and the paper yellows.
@@ -498,6 +520,19 @@ function paint(d,T,sat,bw){const[R,G,B]=T;
     const c=Math.max(r,g,b)-Math.min(r,g,b),k=1+(sat-1)*(1-c/255)*(c<10?c/10:1);
     d[i]=l+(r-l)*k;d[i+1]=l+(g-l)*k;d[i+2]=l+(b-l)*k}}
 
+// Put color on a gray picture: each pixel keeps its own lightness and takes its tint from the 512 x 512 color map (Lab a and b)
+const LAB=512,GAMMA=new Uint8ClampedArray(4097),LIGHT=new Float32Array(256);
+for(let i=0;i<4097;i++){const v=i/4096;GAMMA[i]=Math.round(255*(v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055))}
+for(let i=0;i<256;i++){const v=i/255,y=v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);LIGHT[i]=y>.008856?Math.cbrt(y):7.787*y+16/116}
+function tint(d,w,y0,rows,h,map,amount,warm){const n=LAB,N=n*n,k=amount/500,kb=amount/200,wa=warm*4/500,wb=warm*18/200,q=f=>f>6/29?f*f*f:(f-4/29)*.128419,
+  X0=new Int32Array(w),XF=new Float32Array(w);for(let x=0;x<w;x++){const u=Math.min(n-1.001,Math.max(0,(x+.5)*n/w-.5));X0[x]=u|0;XF[x]=u-(u|0)}
+  const g=v=>GAMMA[v<=0?0:v>=1?4096:(v*4096+.5)|0];
+  for(let j=0,o=0;j<rows;j++){const v=Math.min(n-1.001,Math.max(0,(y0+j+.5)*n/h-.5)),r=(v|0)*n,f=v-(v|0);
+    for(let x=0;x<w;x++,o+=4){const i=r+X0[x],p=XF[x],A=(1-p)*(1-f),B=p*(1-f),C=(1-p)*f,D=p*f,
+        a=map[i]*A+map[i+1]*B+map[i+n]*C+map[i+n+1]*D,b=map[i+N]*A+map[i+N+1]*B+map[i+N+n]*C+map[i+N+n+1]*D,
+        L=LIGHT[d[o]],Y=q(L),X=q(L+a*k+wa)*.95047,Z=q(L-b*kb-wb)*1.08883;
+      d[o]=g(3.2404813*X-1.5371515*Y-.4985363*Z);d[o+1]=g(-.969255*X+1.87599*Y+.0415559*Z);d[o+2]=g(.0556466*X-.2040413*Y+1.0573111*Z)}}}
+
 // Find the print in a phone photo: grow the table in from the edges and see if what is left is one clean four-sided shape.
 // Returns corners [top left, top right, bottom right, bottom left] as 0..1, or null.
 function findPrint(d,w,h){
@@ -544,8 +579,9 @@ const sides=(q,W,H)=>{const l=(a,b)=>Math.hypot((a[0]-b[0])*W,(a[1]-b[1])*H);ret
 const WEB=true;
 const $=i=>document.getElementById(i),all$=q=>[...document.querySelectorAll(q)],MAX=16e6,FULL=[[0,0],[1,0],[1,1],[0,1]],body=document.body,press=(el,on,a="aria-pressed")=>el.setAttribute(a,!!on);
 const calm=matchMedia("(prefers-reduced-motion:reduce)"),fade=(el,from,ms)=>{if(!calm.matches&&el.animate)el.animate([{opacity:from},{opacity:1}],{duration:ms,easing:"ease-out"})};
-const HINT="Drag the line to compare.",SAMPLES=[["family.jpg?h=90765874d81f", "Homestead family, New Mexico, 1940", {}], ["sample.jpg?h=258ee3193592", "Luquillo Beach, Puerto Rico, 1970s", {}], ["portrait.jpg?h=e8ada846ed79", "Studio portrait, Taiwan, 1920s", {"bw": true, "bwset": 1}], ["boat.jpg?h=a3c36d08d2fd", "Boat launch, Puerto Rico, 1970s", {}], ["hotels.jpg?h=085fd8488ded", "Beachfront, Puerto Rico, 1970s", {}]];
-const SET={s:100,w:0,l:0,b:0},KEYS=Object.keys(SET),LIMIT=30;
+const HINT="Drag the line to compare.",SAMPLES=[["bus.jpg?h=336aaec0cf18", "School bus, Rupert, Idaho, 1942", {"bw": true, "bwset": 1, "col": true}, "bus-color.webp?h=e6726778840a"], ["family.jpg?h=90765874d81f", "Homestead family, New Mexico, 1940", {}], ["sample.jpg?h=258ee3193592", "Luquillo Beach, Puerto Rico, 1970s", {}], ["portrait.jpg?h=e8ada846ed79", "Studio portrait, Taiwan, 1920s", {"bw": true, "bwset": 1}], ["boat.jpg?h=a3c36d08d2fd", "Boat launch, Puerto Rico, 1970s", {}], ["hotels.jpg?h=085fd8488ded", "Beachfront, Puerto Rico, 1970s", {}]];
+const SET={s:100,w:0,l:0,b:0,c:100},KEYS=Object.keys(SET),LIMIT=30;
+const FILES={js:"ort.js?h=63a7b31b3c58",mjs:"ort.mjs?h=30ed0b5cd118",wasm:"ort.wasm?h=4b884c203b0f",up:"enlarge.onnx?h=58a041860283",color:["color-1.bin?h=0890367d5a89","color-2.bin?h=2b7d7c61239e","color-3.bin?h=21b95323e816"]},COLOR=56354439;
 const photos=[];let cur=null,seen=false,frame=0,busy=false,loading=false,mode="",tab="restore",job=0,saver=null,tool="smart",away=false,tried=false,last=null;
 const say=t=>{$("note").textContent=t},work=t=>{if(t){body.dataset.busy=1;say(t)}else delete body.dataset.busy};
 
@@ -568,7 +604,7 @@ function cut(im,p,area){const q=turned(p);let[w,h]=sides(q,im.width,im.height);c
 // Straighten the small copy, read the fading from it, and make the thumbnail
 function study(p){const{q,w,h}=cut(p.small,p,9e4),d=flatten(p.small.data,p.small.width,p.small.height,q,w,h);
   p.fix=analyse(d,w,h);if(p.bwset===undefined)p.bw=p.fix.bw;p.neu=null;p.thumb=[d,w,h]}
-const fresh=()=>({...SET,turn:0,neu:null,rep:null,hist:[],at:0,auto:true,got:null});
+const fresh=()=>({...SET,turn:0,neu:null,rep:null,hist:[],at:0,auto:true,got:null,col:false,map:null});
 async function add(name,src,sample){const img=await load(src),c=sized(img,420,2e5),p={name,src,sample,...fresh()};
   p.small=pixels(c);p.W=img.naturalWidth;p.H=img.naturalHeight;p.found=sample?null:findPrint(p.small.data,c.width,c.height);p.quad=p.found||FULL;study(p);p.was=snap(p);photos.push(p);return p}
 // Only the photo on screen keeps a large copy, so a whole album does not fill the phone's memory
@@ -607,8 +643,11 @@ let want=0;
 async function focus(p){const me=++want;if(!p.b){p.det=null;p.look=p.base;if(p===cur)later();return}
   const d=await run("sharpen",p.base,p.px.width,p.px.height,soft(p));if(me!==want||p!==cur||!p.base)return;p.det=d;const v=new Uint8ClampedArray(p.base);addDetail(v,p.px.width,0,p.px.height,p.px.height,d.D,d.w,d.h);p.look=v;later()}
 
-const tabl=p=>tables({...p.fix},p.s/100,p.w/100,p.l/100,p.neu),rich=p=>p.bw?0:1+.45*p.fix.fade*Math.min(1.3,p.s/100),bwOn=p=>p.bw&&p.s>0;
-function draw(){frame=0;if(!cur?.px||!cur.look)return;const d=new ImageData(new Uint8ClampedArray(cur.look),cur.px.width,cur.px.height);paint(d.data,tabl(cur),rich(cur),bwOn(cur));
+const tabl=p=>tables({...p.fix},p.s/100,p.w/100,p.l/100,p.neu),rich=p=>p.bw?0:1+.45*p.fix.fade*Math.min(1.3,p.s/100),bwOn=p=>p.bw&&(p.s>0||p.col),
+  hued=p=>p.col&&p.map&&p.bw;
+// The finished look of some rows of a photo: fading corrected, then color added if it was asked for
+const finish=(p,d,w,y0,rows,h)=>{paint(d,tabl(p),rich(p),bwOn(p));if(hued(p))tint(d,w,y0,rows,h,p.map,p.c/100,p.w/100)};
+function draw(){frame=0;if(!cur?.px||!cur.look)return;const d=new ImageData(new Uint8ClampedArray(cur.look),cur.px.width,cur.px.height);finish(cur,d.data,cur.px.width,0,cur.px.height,cur.px.height);
   // tint what was repaired, so people can check faces and hands
   if(seen)for(let i=0,m=cur.mask;i<m.length;i++)if(m[i]){const j=i*4;d.data[j]=d.data[j]*.2+166;d.data[j+1]=d.data[j+1]*.2+92;d.data[j+2]=d.data[j+2]*.2+66}
   $("after").getContext("2d").putImageData(d,0,0);values()}
@@ -618,36 +657,36 @@ const later=()=>{if(!frame)frame=requestAnimationFrame(draw)};
 function fit(){const S=$("stage"),W=S.clientWidth,H=S.clientHeight,box=(el,r)=>{const w=Math.min(W,H*r);el.style.width=w+"px";el.style.height=w/r+"px";el.classList.toggle("tiny",w<215)};if(!W||!H)return;
   if(cur?.px){box($("view"),cur.px.width/cur.px.height);pan(0,0)}if(cur?.orig)box($("trim"),cur.orig.width/cur.orig.height)}
 function lay(){const p=cur;straighten(p);for(const i of["after","before","marks"]){$(i).width=p.px.width;$(i).height=p.px.height}
-  $("before").getContext("2d").putImageData(p.px,0,0);work("");zoom(1);fit();draw();if(p.b)focus(p);sync();autofix(p)}
+  $("before").getContext("2d").putImageData(p.px,0,0);work("");zoom(1);fit();draw();if(p.b)focus(p);sync();autofix(p);color(p)}
 const own=()=>photos.filter(p=>!p.sample),shown=()=>{const o=own();return o.length&&!away?o:photos.filter(p=>p.sample)};
-async function show(p){const me=++job;stop();await big(p);if(me!==job)return;const old=cur;cur=p;if(!p.sample){away=false;last=p}
+async function show(p){const me=++job;stop();if(at1&&at1.p!==p)halt(at1.p);await big(p);if(me!==job)return;const old=cur;cur=p;if(!p.sample){away=false;last=p}
   const m=p.sample&&!tried?"start":"edit";if(body.dataset.mode!==m){body.dataset.mode=m;lone(false);scrollTo({top:0,behavior:"instant"})}
   setMode("");if(mode==="trim")setMode("");lay();if(old&&old!==p)fade($("view"),.3,200);split(solo?0:50);strip();if(!body.dataset.busy)say(status(p))}
 // Everything on screen that depends on the photo's settings
-const ZP={s:100/130,w:.5,l:.5,b:0};
+const ZP={s:100/130,w:.5,l:.5,b:0,c:100/160};
 function values(){for(const k of KEYS){const i=$(k),o=$(k+"o"),v=cur[k];i.value=v;i.style.setProperty("--p",(v-i.min)/(i.max-i.min));i.style.setProperty("--z",k==="s"?0:ZP[k]);o.textContent=(k==="w"||k==="l")&&v>0?"+"+v:String(v).replace("-","−");const on=v!==SET[k];o.classList.toggle("on",on);o.disabled=!on;o.setAttribute("aria-label",i.labels[0].textContent+" "+v+(on?". Reset":""))}}
-function sync(){const p=cur;if(!p)return;values();press($("bwon"),p.bw,"aria-checked");press($("auto"),p.auto,"aria-checked");press($("seen"),seen,"aria-checked");press($("tap"),mode==="tap");
+function sync(){const p=cur;if(!p)return;values();press($("bwon"),p.bw,"aria-checked");press($("col"),p.col,"aria-checked");$("clt").textContent=p.col&&!p.map?"Working on it":hued(p)?"A likely guess, not a record":p.map||owned?"For black and white photos":`Downloads ${Math.round((COLOR+4e6)/1e6)} MB the first time`;press($("auto"),p.auto,"aria-checked");press($("seen"),seen,"aria-checked");press($("tap"),mode==="tap");
   $("undo").disabled=!p.at;$("redo").disabled=p.at>=p.hist.length;dyes();
   const g=p.got,n=p.mask?p.mask.reduce((a,v)=>a+v,0):0;if(!p.mask)return;$("found").textContent=p.looking?"Looking":!p.auto?"Automatic repair is off":g&&g.spots?`${g.spots} spot${g.spots>1?"s":""}, ${(100*n/p.mask.length).toFixed(1)}% of the photo`:n?`${(100*n/p.mask.length).toFixed(1)}% of the photo repaired`:g?g.failed?"Couldn’t check this photo. Reload to try again":"No damage found":""}
 const bars=k=>["Cyan","Magenta","Yellow"].map((n,c)=>{const v=Math.round(k[c]*100);return`<div class="dye"><span>${n}</span><div role="img" aria-label="${n} about ${v} percent left"><i style="width:${v}%;background:${["#6fa3ae","#b46c86","#d0ae5e"][c]}"></i></div><b class="mono">${v}%</b></div>`}).join("");
-function dyes(){const p=cur;$("look").hidden=p.bw;$("w").disabled=bwOn(p);$("w").parentNode.classList.toggle("off",bwOn(p));$("dyes").innerHTML=p.bw?"":bars(p.fix.kept);$("dyes").hidden=p.bw||$("look").getAttribute("aria-expanded")!=="true"}
+function dyes(){const p=cur;$("look").hidden=p.bw;{const no=bwOn(p)&&!hued(p);$("w").disabled=no;$("w").parentNode.classList.toggle("off",no)}$("dyes").innerHTML=p.bw?"":bars(p.fix.kept);$("crow").hidden=!hued(p);$("dyes").hidden=p.bw||$("look").getAttribute("aria-expanded")!=="true"}
 {const s=$("look").parentNode;s.addEventListener("scroll",()=>s.classList.toggle("end",s.scrollTop+s.clientHeight>s.scrollHeight-12),{passive:true})}
 $("look").onclick=()=>{press($("look"),$("look").getAttribute("aria-expanded")!=="true","aria-expanded");dyes();if(!$("dyes").hidden)$("dyes").scrollIntoView({block:"nearest",behavior:"smooth"})};
 function strip(){const o=own(),n=away?0:o.length,list=shown(),at=list.indexOf(cur),el=$("strip");$("mine").hidden=!away;$("mine").textContent=o.length>1?`Back to your ${o.length} photos`:"Back to your photo";document.querySelector("#start label").hidden=away;$("remove").hidden=!n;$("clear").hidden=n<2;
   $("name").textContent=cur.name;$("count").textContent=`${at+1} of ${list.length}`;$("prev").disabled=at<1;$("next").disabled=at>=list.length-1;
   for(const b of el.querySelectorAll("button"))b.remove();
-  list.forEach((p,i)=>{const b=document.createElement("button"),c=document.createElement("canvas"),[d,w,h]=p.thumb;c.width=w;c.height=h;const im=new ImageData(new Uint8ClampedArray(d),w,h);paint(im.data,tabl(p),rich(p),bwOn(p));c.getContext("2d").putImageData(im,0,0);
+  list.forEach((p,i)=>{const b=document.createElement("button"),c=document.createElement("canvas"),[d,w,h]=p.thumb;c.width=w;c.height=h;const im=new ImageData(new Uint8ClampedArray(d),w,h);finish(p,im.data,w,0,h,h);c.getContext("2d").putImageData(im,0,0);
     b.setAttribute("aria-label",(n?"Photo ":"Example ")+(i+1)+": "+p.name);press(b,p===cur);b.append(c);b.onclick=()=>{if(!loading&&p!==cur)leave(()=>show(p))};el.append(b);if(p===cur)requestAnimationFrame(()=>{el.scrollLeft=b.offsetLeft-(el.clientWidth-b.offsetWidth)/2})})}
 const step=n=>{const l=shown(),p=l[l.indexOf(cur)+n];if(p)leave(()=>show(p))};$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
 
 // Undo and redo. Settings are remembered as before and after; repairs as the pixels they touched.
-const snap=p=>({s:p.s,w:p.w,l:p.l,b:p.b,bw:p.bw,bwset:p.bwset,neu:p.neu});
+const snap=p=>({s:p.s,w:p.w,l:p.l,b:p.b,c:p.c,col:p.col,bw:p.bw,bwset:p.bwset,neu:p.neu});
 function push(p,e){p.hist.length=p.at;p.hist.push(e);if(p.hist.length>60)p.hist.shift();p.at=p.hist.length}
 // a crop, a turn or switching automatic repair moves the pixels, so older repair steps no longer fit
 function forget(p){const k=p.hist.slice(0,p.at).filter(e=>e.a).length;p.hist=p.hist.filter(e=>e.a);p.at=k}
-function commit(){const p=cur,now=snap(p);if(KEYS.some(k=>now[k]!==p.was[k])||now.bw!==p.was.bw||now.neu!==p.was.neu){push(p,{a:p.was,b:now});p.was=now}sync();strip()}
+function commit(){const p=cur,now=snap(p);if(KEYS.some(k=>now[k]!==p.was[k])||now.bw!==p.was.bw||now.col!==p.was.col||now.neu!==p.was.neu){push(p,{a:p.was,b:now});p.was=now}sync();strip()}
 function go(d){chain=chain.then(()=>{const p=cur;if(!p?.px||mode==="trim")return;const e=d<0?p.hist[p.at-1]:p.hist[p.at];if(!e)return;p.at+=d;
-  if(e.a){const b=p.b;Object.assign(p,d<0?e.a:e.b);p.was=snap(p);if(p.b!==b)focus(p);draw();strip()}
+  if(e.a){const b=p.b;Object.assign(p,d<0?e.a:e.b);p.was=snap(p);if(p.b!==b)focus(p);if(p.col)color(p);else halt(p);draw();strip()}
   else{if((d<0)===!!e.fill)drop(p,(e.fill||e.back).idx);else put(p,e.fill||e.back);relook(p)}
   sync();say(d<0?"Undone.":"Done again.")})}
 $("undo").onclick=()=>go(-1);$("redo").onclick=()=>go(1);
@@ -673,13 +712,30 @@ const grips=[0,1,2,3].map(i=>{const b=document.createElement("button");b.classNa
 function sound(q){for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4],c=q[(i+2)%4];if((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0])<.004)return false}return true}
 function edge(){const s=draft.map(([x,y])=>(x*100).toFixed(2)+" "+(y*100).toFixed(2)).join("L");$("edge").setAttribute("d","M"+s+"Z");$("shade").setAttribute("d","M0 0H100V100H0ZM"+s+"Z");grips.forEach((g,i)=>{g.style.left=draft[i][0]*100+"%";g.style.top=draft[i][1]*100+"%"})}
 function trim(){if(!cur?.orig)return;draft=(cur.quad===FULL?[[.06,.06],[.94,.06],[.94,.94],[.06,.94]]:cur.quad).map(v=>[...v]);moved=false;const c=$("whole");c.width=cur.orig.width;c.height=cur.orig.height;c.getContext("2d").putImageData(cur.orig,0,0);setMode("trim");edge();say("Only the area inside the dots is kept.")}
-const recrop=p=>{const had=p.mask&&p.hist.some(e=>!e.a);p.mask=p.rep=p.got=null;forget(p);return had?"The crop changed, so repairs by hand start over. ":""};
+const recrop=p=>{const had=p.mask&&p.hist.some(e=>!e.a);p.mask=p.rep=p.got=p.map=null;halt(p);forget(p);return had?"The crop changed, so repairs by hand start over. ":""};
 function useCrop(q){const t=recrop(cur);cur.quad=q;study(cur);cur.was=snap(cur);setMode("");lay();strip();if(t)say(t)}
 $("done").onclick=()=>useCrop(draft);$("full").onclick=()=>useCrop(FULL);$("cutno").onclick=()=>{setMode("");say(status(cur))};
 $("more").onclick=async()=>{const o=cur;recrop(o);o.quad=draft;study(o);const p={...o,...fresh(),mask:null,base:null,look:null,from:null,tone:null,det:null,looking:null,bwset:undefined,quad:FULL,orig:null,px:null};study(p);p.was=snap(p);photos.splice(photos.indexOf(o)+1,0,p);await show(p);trim();say("The first print is kept. Now drag the dots around the next one.")};
-$("turn").onclick=()=>{const n=cur.neu,t=mode==="trim";spin(cur);cur.mask=null;cur.turn=(cur.turn+1)%4;study(cur);cur.neu=n;setMode("");lay();strip()};
+$("turn").onclick=()=>{const n=cur.neu,t=mode==="trim";spin(cur);cur.mask=cur.map=null;halt(cur);cur.turn=(cur.turn+1)%4;study(cur);cur.neu=n;setMode("");lay();strip()};
 
-$("bwon").onclick=()=>{cur.bw=!cur.bw;cur.bwset=1;draw();commit()};
+$("bwon").onclick=()=>{cur.bw=!cur.bw;cur.bwset=1;if(!cur.bw){cur.col=false;halt(cur)}draw();commit()};
+// Color. The helper starts when it is asked for and stops when it is done, so it never sits in a phone's memory.
+let owned=false,at1=null;try{owned=localStorage.getItem("glowback-color")===FILES.color[0]}catch(_){}
+const BASE=new URL(".",location.href).href;
+function aide(f,args,tell,moves=[]){let w,stop;const done=new Promise((ok,no)=>{stop=()=>{w?.terminate();w=null;no(new Error("stopped"))};
+  try{w=new Worker(URL.createObjectURL(new Blob([$("painter").textContent],{type:"text/javascript"})));w.onerror=e=>{w?.terminate();no(new Error(e.message||"helper"))};
+    w.onmessage=e=>{const[k,v]=e.data;if(k==="ok"){w.terminate();ok(v)}else if(k==="no"){w.terminate();no(new Error(v))}else tell?.(k,v)};w.postMessage([f,args,{base:BASE,files:FILES,size:COLOR}],moves)}catch(e){no(e)}});return{done,stop}}
+const halt=p=>{if(at1?.p===p){at1.stop();at1=null;work("")}};
+function color(p){if(!p.col||p.map||at1?.p===p)return;if(!p.asked&&!owned){p.col=false;p.was=snap(p);draw();sync();return}if(at1){at1.p.col=at1.p.map?at1.p.col:false;halt(at1.p)}
+  const px=p.px,me={p,stop(){me.off=true;me.job?.stop()}};at1=me;work("Getting ready to add color");
+  chain=chain.then(async()=>{if(me.off||p!==cur||p.px!==px)return;const w=px.width,h=px.height,d=new Uint8ClampedArray(p.base);paint(d,tables({...p.fix},1,0,0),0,true);
+    const g=shrink(d,w,h,LAB,LAB),G=new Float32Array(LAB*LAB);for(let i=0;i<G.length;i++)G[i]=g[i*4]/255;
+    const all=Math.round(COLOR/1e6);me.job=aide("color",[G],(k,v)=>{if(!me.off)work(k==="get"?owned?"Getting ready to add color":`Getting the color helper, ${v} of ${all} MB`:"Adding color")},[G.buffer]);
+    p.map=await me.job.done;owned=true;try{localStorage.setItem("glowback-color",FILES.color[0])}catch(_){}
+    if(p===cur){draw();strip();fade($("after"),.4,500);say("The colors are a likely guess. Use Color for more or less.")}})
+  .catch(()=>{if(me.off)return;p.col=false;p.was=snap(p);if(p===cur){draw();say(navigator.onLine===false?"Adding color needs a connection the first time.":"Couldn’t add color on this device. Close other apps and try again.")}})
+  .then(()=>{if(at1===me){at1=null;delete body.dataset.busy}if(p===cur)sync()})}
+$("col").onclick=()=>{const p=cur;p.col=!p.col;p.asked=p.col;if(p.col){p.gray=p.bw;p.bw=true;p.bwset=1}else{halt(p);if(p.gray===false)p.bw=false}draw();commit();if(p.col)color(p);else say(HINT)};
 $("tap").onclick=()=>{if(mode==="tap"){setMode("");say(HINT)}else{setMode("tap");say("Tap something that was white or gray when the photo was new: a shirt, a wall, a cloud.")}};
 function pick(e){const r=$("after").getBoundingClientRect(),{width:w,height:h,data:d}=cur.px,X=Math.round((e.clientX-r.left)/r.width*w),Y=Math.round((e.clientY-r.top)/r.height*h),R=Math.max(2,Math.round(w/220)),s=[0,0,0];let n=0;
   for(let y=Math.max(0,Y-R);y<=Math.min(h-1,Y+R);y++)for(let x=Math.max(0,X-R);x<=Math.min(w-1,X+R);x++){const i=(y*w+x)*4;for(let c=0;c<3;c++)s[c]+=d[i+c];n++}
@@ -748,7 +804,7 @@ document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement
 
 for(const k of KEYS){$(k).addEventListener("input",()=>{cur[k]=+$(k).value;if(k==="b"){values();clearTimeout(focus.t);focus.t=setTimeout(()=>focus(cur),140)}else later()});$(k).addEventListener("change",commit);
   $(k+"o").onclick=()=>{cur[k]=SET[k];if(k==="b")focus(cur);draw();commit()}}
-$("reset").onclick=$("reset2").onclick=()=>{if(!cur)return;Object.assign(cur,SET,{neu:null,bwset:undefined,bw:cur.fix.bw});focus(cur);draw();commit();say("Back to the automatic settings.")};
+$("reset").onclick=$("reset2").onclick=()=>{if(!cur)return;Object.assign(cur,SET,{neu:null,bwset:undefined,bw:cur.fix.bw,col:false});halt(cur);focus(cur);draw();commit();say("Back to the automatic settings.")};
 
 // Getting around
 const menu=on=>{$("menu").hidden=!on;press($("dots"),on,"aria-expanded")};$("dots").onclick=e=>{e.stopPropagation();menu($("menu").hidden)};addEventListener("click",()=>menu(false));
@@ -768,19 +824,29 @@ async function remove(list){if(busy||loading||!list.length)return;if(mode)setMod
 $("remove").onclick=()=>remove([cur]);$("clear").onclick=()=>remove(own());
 
 // Export. The file is made while the options are on screen, so Save only has to hand it over.
-async function full(p,o){await chain;if(p.b&&!p.det)await focus(p);const list=p.mask?all(p):[],extra=list.length||p.det,c=sized(await load(p.src),1e5,MAX);let im=pixels(c);c.width=c.height=1;const{q,w,h}=cut(im,p,extra?12e6:MAX),T=tabl(p),s=rich(p),rest=()=>new Promise(r=>setTimeout(r));
+async function full(p,o){await chain;if(p.b&&!p.det)await focus(p);const list=p.mask?all(p):[],extra=list.length||p.det,c=sized(await load(p.src),1e5,MAX);let im=pixels(c);c.width=c.height=1;const{q,w,h}=cut(im,p,extra?12e6:MAX),rest=()=>new Promise(r=>setTimeout(r));
   let flat=extra?new Uint8ClampedArray(w*h*4):null;
   if(flat){for(let y=0;y<h;y+=256){const n=Math.min(256,h-y);flat.set(flatten(im.data,im.width,im.height,q,w,h,y,n),y*w*4);if(y%1024===0)await rest()}im=null;if(list.length)patch(flat,w,h,p.px.width,p.px.height,take(p,list))}
   c.width=w;c.height=h;const x=c.getContext("2d");
-  for(let y=0;y<h;y+=256){const n=Math.min(256,h-y),d=flat?flat.slice(y*w*4,(y+n)*w*4):flatten(im.data,im.width,im.height,q,w,h,y,n);if(p.det)addDetail(d,w,y,n,h,p.det.D,p.det.w,p.det.h);paint(d,T,s,bwOn(p));x.putImageData(new ImageData(d,w,n),0,y);if(y%1024===0)await rest()}
-  flat=im=null;let out=c,k=o.side/Math.max(w,h);if(o.side&&k<1){out=document.createElement("canvas");out.width=Math.round(w*k);out.height=Math.round(h*k);const g=out.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(c,0,0,out.width,out.height)}
-  const b=await new Promise(r=>out.toBlob(r,"image/"+o.type,o.q)),W=out.width,H=out.height;c.width=c.height=out.width=out.height=1;if(!b)throw new Error("make");return{b,w:W,h:H}}
-const ex={type:"jpeg",side:0,q:.94};let made=null,round=0,making=Promise.resolve();
+  for(let y=0;y<h;y+=256){const n=Math.min(256,h-y),d=flat?flat.slice(y*w*4,(y+n)*w*4):flatten(im.data,im.width,im.height,q,w,h,y,n);if(p.det)addDetail(d,w,y,n,h,p.det.D,p.det.w,p.det.h);finish(p,d,w,y,n,h);x.putImageData(new ImageData(d,w,n),0,y);if(y%1024===0)await rest()}
+  flat=im=null;let out=c,k=o.side/Math.max(w,h),grown=false;if(o.side===-2&&w*h<=4e6)try{out=await twice(c);grown=true}catch(_){out=c}if(o.side>0&&k<1){out=document.createElement("canvas");out.width=Math.round(w*k);out.height=Math.round(h*k);const g=out.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(c,0,0,out.width,out.height)}
+  const b=await new Promise(r=>out.toBlob(r,"image/"+o.type,o.q)),W=out.width,H=out.height;c.width=c.height=out.width=out.height=1;if(!b)throw new Error("make");return{b,w:W,h:H,grown}}
+// Double a finished picture. The helper says what to add to a plain doubling; it was trained to match real detail, not to make any up.
+async function twice(c){const w=c.width,h=c.height,S=384,M=8,out=document.createElement("canvas");out.width=w*2;out.height=h*2;const X=out.getContext("2d"),src=c.getContext("2d",{willReadFrequently:true});
+  let helper=null;const ask=(y,a,b)=>new Promise((ok,no)=>{if(!helper)helper=new Worker(URL.createObjectURL(new Blob([$("painter").textContent],{type:"text/javascript"})));helper.onerror=e=>no(new Error(e.message));helper.onmessage=e=>e.data[0]==="ok"?ok(e.data[1]):no(new Error(e.data[1]));helper.postMessage(["enlarge",[y,a,b],{base:BASE,files:FILES}],[y.buffer])});
+  try{for(let y0=0;y0<h;y0+=S)for(let x0=0;x0<w;x0+=S){const xa=Math.max(0,x0-M),ya=Math.max(0,y0-M),xb=Math.min(w,x0+S+M),yb=Math.min(h,y0+S+M),W=xb-xa,H=yb-ya,d=src.getImageData(xa,ya,W,H).data,Y=new Float32Array(W*H);
+      for(let i=0;i<Y.length;i++)Y[i]=(.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2])/255;const add=await ask(Y,W,H),cw=(Math.min(w,x0+S)-x0)*2,ch=(Math.min(h,y0+S)-y0)*2,o=new ImageData(cw,ch),D=o.data;
+      for(let y=0,k=0;y<ch;y++){const v=(y0*2+y-ya*2+.5)/2-.5,yi=Math.floor(v),q=v-yi,ra=Math.max(0,yi)*W,rb=Math.min(H-1,yi+1)*W;for(let x=0;x<cw;x++,k+=4){const u=(x0*2+x-xa*2+.5)/2-.5,xi=Math.floor(u),p=u-xi,l=Math.max(0,xi),r=Math.min(W-1,xi+1),A=(1-p)*(1-q),B=p*(1-q),C=(1-p)*q,E=p*q,i0=(ra+l)*4,i1=(ra+r)*4,i2=(rb+l)*4,i3=(rb+r)*4,z=add[(y0*2+y-ya*2)*W*2+x0*2+x-xa*2]*255;
+        for(let e=0;e<3;e++)D[k+e]=d[i0+e]*A+d[i1+e]*B+d[i2+e]*C+d[i3+e]*E+z;D[k+3]=255}}
+      X.putImageData(o,x0*2,y0*2)}}
+  finally{helper?.terminate()}return out}
+const small=p=>{const[w,h]=sides(turned(p),p.W,p.H);return w*h<=4e6};
+const ex={type:"jpeg",side:-2,q:.94};let made=null,round=0,making=Promise.resolve();
 function make(){const me=++round,p=cur,o={...ex};made=null;$("go").disabled=true;$("size").textContent="Getting it ready";
-  making=making.then(async()=>{if(me!==round)return;busy=true;try{const r=await full(p,o);if(me!==round)return;const kb=r.b.size/1024;made={...r,name:(p.name.replace(/\.[^.]*$/,"").replace(/[^\w\- ]+/g,"_").trim()||"photo")+"_glowback."+(o.type==="png"?"png":"jpg")};$("size").textContent=`${r.w} × ${r.h}, ${kb>=1024?(kb/1024).toFixed(1)+" MB":Math.round(kb)+" KB"}`;$("go").disabled=false}
+  making=making.then(async()=>{if(me!==round)return;busy=true;try{const r=await full(p,o);if(me!==round)return;const kb=r.b.size/1024;made={...r,name:(p.name.replace(/\.[^.]*$/,"").replace(/[^\w\- ]+/g,"_").trim()||"photo")+"_glowback."+(o.type==="png"?"png":"jpg")};$("size").textContent=`${r.w} × ${r.h}${r.grown?", enlarged 2×":""}, ${kb>=1024?(kb/1024).toFixed(1)+" MB":Math.round(kb)+" KB"}`;$("go").disabled=false}
     catch(_){if(me===round)$("size").textContent="This photo is too big for this device to finish. Close other apps, or choose For sharing."}finally{busy=false}})}
-for(const b of all$("[data-save]"))b.onclick=()=>leave(()=>{if(!cur?.px||loading)return;const keep=seen;seen=false;draw();const a=$("after"),c=$("pv"),k=Math.min(1,1000/Math.max(a.width,a.height));c.width=Math.round(a.width*k);c.height=Math.round(a.height*k);const g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(a,0,0,c.width,c.height);seen=keep;if(keep)draw();$("pack").showModal();$("go").focus();make()});
-for(const b of all$("[data-x]"))b.onclick=()=>{const k=b.dataset.x;ex[k]=k==="type"?b.dataset.v:+b.dataset.v;for(const o of all$(`[data-x=${k}]`))press(o,o===b);$("qrow").hidden=ex.type==="png";make()};
+for(const b of all$("[data-save]"))b.onclick=()=>leave(()=>{if(!cur?.px||loading)return;const keep=seen;seen=false;draw();const a=$("after"),c=$("pv"),k=Math.min(1,1000/Math.max(a.width,a.height));c.width=Math.round(a.width*k);c.height=Math.round(a.height*k);const g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(a,0,0,c.width,c.height);seen=keep;if(keep)draw();const sm=small(cur);$("twice").hidden=!sm;if(!sm&&ex.side===-2||sm&&ex.side===0&&!ex.chosen)ex.side=sm?-2:0;for(const o of all$("[data-x=side]"))press(o,+o.dataset.v===ex.side);$("pack").showModal();$("go").focus();make()});
+for(const b of all$("[data-x]"))b.onclick=()=>{const k=b.dataset.x;ex[k]=k==="type"?b.dataset.v:+b.dataset.v;if(k==="side")ex.chosen=1;for(const o of all$(`[data-x=${k}]`))press(o,o===b);$("qrow").hidden=ex.type==="png";make()};
 $("pack").onclose=()=>{round++;made=null};
 function hold(b){const u=URL.createObjectURL(b);$("out").src=u;$("sheet").showModal();$("sheet").onclose=()=>{$("out").removeAttribute("src");URL.revokeObjectURL(u)}}
 $("close").onclick=()=>$("sheet").close();
@@ -798,8 +864,9 @@ $("add").textContent=home?"It’s on your Home Screen, so it works without a con
 if(WEB&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 for(const a of all$(".mail"))a.href="mailto:hello@feynmanstudio.com?subject="+encodeURIComponent("Glowback "+$("ver").textContent);
 // One opening move: the line crosses the first example to show what the app does
-(async()=>{for(const[src,name,set]of SAMPLES)try{const p=await add(name,src,true);Object.assign(p,set);p.was=snap(p);
-  if(src===SAMPLES[1][0])$("figd").innerHTML=bars(p.fix.kept);if(cur){if(cur.sample)strip();continue}
+const readMap=async u=>{const d=pixels(sized(await load(u),LAB*2,1e7)).data,o=new Int8Array(2*LAB*LAB);for(let y=0;y<LAB;y++)for(let x=0;x<LAB*2;x++)o[(x<LAB?0:LAB*LAB)+y*LAB+x%LAB]=d[(y*LAB*2+x)*4]-128;return o};
+(async()=>{for(const[src,name,set,map]of SAMPLES)try{const p=await add(name,src,true);Object.assign(p,set);if(map)p.map=await readMap(map).catch(()=>null);if(!p.map)p.col=false;p.was=snap(p);
+  if(src===SAMPLES[2][0])$("figd").innerHTML=bars(p.fix.kept);if(cur){if(cur.sample)strip();continue}
   await show(p);if(!calm.matches&&cur===p){const t0=performance.now(),move=t=>{const q=Math.min(1,Math.max(0,(t-t0-300)/1400)),e=1-Math.pow(1-q,3);split(92-42*e);sweep=q<1?requestAnimationFrame(move):0};split(92);sweep=requestAnimationFrame(move)}}catch(_){}})();
 
 }

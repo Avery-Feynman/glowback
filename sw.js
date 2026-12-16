@@ -1,9 +1,11 @@
 // Keeps a copy of the app on the device so it works without signal.
 // Change the version whenever any file changes.
-const CACHE = "glowback-1.2.5";
+const CACHE = "glowback-1.3.0";
 const FRESH = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 // These are large and rarely change. ?h= is the start of the file's SHA-256, so a copy already on the device is reused, and a wrong one never is.
-const KEEP = ["family.jpg?h=90765874d81f", "sample.jpg?h=258ee3193592", "portrait.jpg?h=e8ada846ed79", "boat.jpg?h=a3c36d08d2fd", "hotels.jpg?h=085fd8488ded", "detector.js?h=49c42ab52525", "serif.woff2?h=c9e2c9ebf73e", "figtree.woff2?h=4ba7d3d09669", "mono.woff2?h=7eb3f237a5a8"];
+const KEEP = ["bus.jpg?h=336aaec0cf18", "bus-color.webp?h=e6726778840a", "family.jpg?h=90765874d81f", "sample.jpg?h=258ee3193592", "portrait.jpg?h=e8ada846ed79", "boat.jpg?h=a3c36d08d2fd", "hotels.jpg?h=085fd8488ded", "detector.js?h=49c42ab52525", "serif.woff2?h=c9e2c9ebf73e", "figtree.woff2?h=4ba7d3d09669", "mono.woff2?h=7eb3f237a5a8"];
+// Larger still, so they are only fetched when someone adds color or enlarges a photo. They live in their own cache and survive updates.
+const BIG = "glowback-big", LATER = ["ort.js?h=63a7b31b3c58", "ort.mjs?h=30ed0b5cd118", "ort.wasm?h=4b884c203b0f", "enlarge.onnx?h=58a041860283", "color-1.bin?h=0890367d5a89", "color-2.bin?h=2b7d7c61239e", "color-3.bin?h=21b95323e816"];
 const right = async (r, f) => r && r.ok && [...new Uint8Array(await crypto.subtle.digest("SHA-256", await r.clone().arrayBuffer()))].map(b => b.toString(16).padStart(2, "0")).join("").startsWith(f.split("?h=")[1]);
 async function keep(c, f) {
   let r = await caches.match(f);
@@ -12,11 +14,11 @@ async function keep(c, f) {
   await c.put(f, r);
 }
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => Promise.all([c.addAll(FRESH.map(f => new Request(f, {cache: "reload"}))), ...KEEP.map(f => keep(c, f))])).then(() => self.skipWaiting())));
-self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith("glowback-") && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));
+self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith("glowback-") && n !== CACHE && n !== BIG).map(n => caches.delete(n)))).then(() => caches.open(BIG)).then(async c => { const ok = LATER.map(f => new URL(f, location.href).href); for (const r of await c.keys()) if (!ok.includes(r.url)) await c.delete(r); }).then(() => self.clients.claim())));
 // Page: newest when online, saved copy when not. Everything else: saved copy first.
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
   if (e.request.mode === "navigate") {
     e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); e.waitUntil(caches.open(CACHE).then(x => x.put("index.html", c))); } return r; }).catch(() => caches.match("index.html")));
-  } else e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(n => { if (n.ok) { const c = n.clone(); e.waitUntil(caches.open(CACHE).then(x => x.put(e.request, c))); } return n; })));
+  } else e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(n => { if (n.ok) { const c = n.clone(); const big = LATER.some(f => new URL(f, location.href).href === e.request.url); e.waitUntil(caches.open(big ? BIG : CACHE).then(x => x.put(e.request, c)).catch(() => {})); } return n; })));
 });

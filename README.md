@@ -2,7 +2,7 @@
 
 **Restore the photograph. Preserve the memory. For free.**
 
-Brings back faded color and repairs scratches and tears.
+Brings back faded color, adds color to black and white photos, and repairs scratches and tears.
 
 **Try it: https://glowback.feynmanstudio.com/**
 
@@ -15,18 +15,24 @@ No account, no ads. Photos are worked on inside your own device and never upload
 1. Lay the print flat near a window and take a photo of it, or choose one you already have.
 2. Tap **Restore a photo**. It finds the print, straightens it, corrects the fading and repairs the damage it can find.
 3. Drag the line to compare.
-4. Tap **Export**, then **Save photo**. You can pick JPEG or PNG, the largest size or a smaller copy for sharing. The exact size is shown before you save.
+4. Tap **Export**, then **Save photo**. You can pick JPEG or PNG, and the size: enlarged to twice the size (for photos up to 4 megapixels), original, or a smaller copy for sharing. The exact size is shown before you save.
 
-Want to adjust it? The tools are in four groups. **Crop** straightens and rotates, or pulls another print out of the same photo. **Restore** holds Strength, Tap a white and black and white. **Repair** turns the automatic repair on or off, shows what it changed, and lets you touch up by hand. **Adjust** holds Warmth, Light and Deblur. Undo and redo are at the top.
+Want to adjust it? The tools are in four groups. **Crop** straightens and rotates, or pulls another print out of the same photo. **Restore** holds Strength, Add color, Tap a white and black and white. **Repair** turns the automatic repair on or off, shows what it changed, and lets you touch up by hand. **Adjust** holds Warmth, Light and Deblur. Undo and redo are at the top.
 
-To keep it as an app on iPhone, open the link in Safari, tap Share, then **Add to Home Screen**. On Android, choose **Install** or **Add to Home screen** in the browser menu. After that it works offline.
+To keep it as an app on iPhone, open the link in Safari, tap Share, then **Add to Home Screen**. On Android, choose **Install** or **Add to Home screen** in the browser menu. After that it works offline. Adding color downloads about 60 MB the first time, then that works offline too.
 
 ## How it works
 
 Color prints are made of three dyes that fade at different speeds. Glowback estimates how much of each is left from the photo itself, judges how sure it is that the print has faded, and reverses the loss to match. The percentages it shows are rough estimates, not measurements. A small detector, trained for this app and running on your device, marks scratches, cracks and tears. Each one is then filled by copying nearby parts of the same photo. Nothing generates new faces.
 
+**Add color** runs [DDColor](https://github.com/piddnad/DDColor) (the tiny model) on your device. It looks at a small gray copy of the photo and suggests a likely color for each spot. The detail and brightness stay the photo's own. Its weights are stored in 8 bits and its last stage is reordered, which takes it from 220 MB to 56 MB and gives nearly the same colors.
+
+**Enlarged** doubles small photos. A very small model, trained for this app on public domain photos, cleans up the edges. It was trained only to match real detail, not to make any up, so the effect is gentle.
+
 ## Limits
 
+- Added color is a guess. Black and white film never recorded color, so a dress it paints blue may have been green. Please say so when you share one.
+- Adding color takes roughly 10 to 30 seconds and needs about 350 MB of free memory, so it may not work on older phones.
 - It works best on prints that have turned pink or red. Yellowed prints are harder, because it can look the same as warm light: use Warmth, Strength or Tap a white.
 - Photos that haven't faded don't need this, and it will still change them a little.
 - The detector can miss damage, or mark something that isn't damage. Look twice at faces and hands.
@@ -40,20 +46,23 @@ Email hello@feynmanstudio.com about photos that look wrong, or that won't open o
 
 ## Files
 
-Plain HTML and JavaScript, no frameworks. `index.html` holds all the code, `detector.js` holds only the damage detector's trained numbers, and `sw.js` makes it work offline.
+Plain HTML and JavaScript, no frameworks. `index.html` holds all the code, `detector.js` holds only the damage detector's trained numbers, and `sw.js` makes it work offline. `color-1.bin` to `color-3.bin` are the color model cut in three, `enlarge.onnx` is the enlarging model, and `ort.*` is [ONNX Runtime Web](https://onnxruntime.ai/) 1.31.1, which runs both. `bus-color.webp` is the color this app gave the school bus example.
 
 If you edit it yourself:
 
 - Change the version in both `index.html` and `sw.js`.
-- The photos, fonts and `detector.js` are linked with `?h=` and the first 12 characters of the file's SHA-256, so updates only download what changed. Change one of these files, and its `?h=` must change in both places.
+- The photos, fonts, models, `ort.*` and `detector.js` are linked with `?h=` and the first 12 characters of the file's SHA-256, so updates only download what changed. Change one of these files, and its `?h=` must change in both places.
 - The security policy at the top of `index.html` lists a SHA-256 for each script in the page. Change a script and its hash must change too, or the browser won't run it.
 
 ## Credits
 
 Example photos, all public domain:
 
+- [School bus, Rupert, Idaho, July 1942](https://www.loc.gov/pictures/item/2017819579/), by Russell Lee for the Farm Security Administration, Library of Congress. Cropped to leave out the film edge.
 - [Homestead family, New Mexico, October 1940](https://commons.wikimedia.org/wiki/File:Jack_Whinery,_homesteader,_and_his_family,_Pie_Town,_New_Mexico,_1a34098u.tif), by Russell Lee for the Farm Security Administration, Library of Congress. Cropped to leave out the slide mount.
 - Puerto Rico in the 1970s, from the EPA's Documerica project, US National Archives: [Luquillo Beach](https://commons.wikimedia.org/wiki/File:LUGUILLO_BEACH_-_NARA_-_546413.jpg), [boat launch](https://commons.wikimedia.org/wiki/File:BOAT_LAUNCHING_FROM_LUGUILLO_BEACH_-_NARA_-_546397.jpg), [beachfront](https://commons.wikimedia.org/wiki/File:LUGUILLO_BEACH_-_NARA_-_546408.jpg)
 - [Studio portrait, 1920s](https://commons.wikimedia.org/wiki/File:Woman_in_Pongee_clothes_1920s.jpg), by Chang Tsai (張才)
+
+Color model: DDColor by Xiaoyang Kang and others, Apache License 2.0. Runtime: ONNX Runtime by Microsoft, MIT License. Both licenses are in `MODEL-LICENSES.txt`.
 
 Fonts: Instrument Serif, Figtree and IBM Plex Mono, under the SIL Open Font License (`FONT-LICENSES.txt`).

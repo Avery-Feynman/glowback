@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' 'sha256-kGDRgowP1scPXBiqMXbU0hRevpcMdbFIqiy8BEaQruo=' 'sha256-NShCz+sZwmSTXgyKDjjzuQfBKqj0voUDlyCax2wGmoE='; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' 'sha256-kGDRgowP1scPXBiqMXbU0hRevpcMdbFIqiy8BEaQruo=' 'sha256-V5sBOzEhmsKglZL7V942OmUn1j77XW8mtHBr4zXmuSw='; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Glowback: free old photo restoration</title>
 <meta name="description" content="Restore the photograph. Preserve the memory. For free. Glowback brings back faded color, adds color to black and white, and repairs scratches and tears. No account, and your photos stay on your device.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -43,6 +43,8 @@ body:has(#file:focus-visible) label[for=file]{outline:2px solid var(--gold);outl
 #app{display:flex;flex-direction:column}
 #nav,.arrow{display:none}
 #stage{position:relative;display:grid;place-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;margin:0 var(--gut);height:min(64vw,46svh);flex:none}
+.rl{position:absolute;z-index:3;width:44px;height:44px;padding:0;border:0;background:none;color:var(--text);display:grid;place-items:center;cursor:pointer;touch-action:manipulation}.rl[hidden]{display:none}.rl::before{content:"";position:absolute;inset:3px;border-radius:50%;background:#14110ecc;box-shadow:0 1px 6px #0005}.rl svg{position:relative;width:20px;height:20px}#rp,#rn{top:50%;margin-top:-22px}#rp{left:4px}#rn{right:4px}#rs{right:4px;bottom:4px}#rs .pl,#rs.off .pa{display:none}#rs.off .pl{display:inline}.rl:active::before{transform:scale(.94)}
+#stage.sliding{overflow:hidden}.ghost{position:absolute;pointer-events:none;border-radius:4px}
 #stage.near,[data-tool=mend] #stage,[data-tool=trim] #stage{touch-action:none}
 #view{position:relative;line-height:0;--x:50%;--tf:none;overflow:hidden;border-radius:4px;cursor:ew-resize}.near #view{cursor:grab}
 #view canvas{display:block;width:100%;height:100%;transform:var(--tf);transform-origin:0 0}#view.glide canvas{transition:transform .22s cubic-bezier(.2,.7,.3,1)}
@@ -174,7 +176,7 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
 <div id="menu" hidden><label for="file">Add photos</label><button id="reset" class="e">Reset this photo</button><button id="remove" class="e">Remove this photo</button><button id="clear" class="e">Clear all photos</button><a class="s" href="#why">How it works</a><a class="mail">Contact us</a></div></header>
 <main id="app">
 <div id="nav" class="e"><button class="sq" id="prev" aria-label="Previous photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 6-6 6 6 6"/></svg></button><span><span id="name"></span><span id="count"></span></span><button class="sq" id="next" aria-label="Next photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div>
-<div id="stage"><div id="view"><canvas id="after" role="img" aria-label="Photo, restored"></canvas><div id="bw"><canvas id="before" role="img" aria-label="Photo as it is today"></canvas></div><canvas id="marks" aria-hidden="true"></canvas>
+<div id="stage"><button class="rl s" id="rp" aria-label="Previous example" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 6-6 6 6 6"/></svg></button><button class="rl s" id="rn" aria-label="Next example" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button><button class="rl s" id="rs" aria-label="Pause the slideshow" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M9 6.500v11M15 6.500v11"/><path class="pl" d="M8.500 6v12l9-6z"/></svg></button><div id="view"><canvas id="after" role="img" aria-label="Photo, restored"></canvas><div id="bw"><canvas id="before" role="img" aria-label="Photo as it is today"></canvas></div><canvas id="marks" aria-hidden="true"></canvas>
 <span class="tag" id="tb">Today</span><span class="tag" id="ta">Restored</span>
 <div id="bar"><button id="knob" role="slider" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg width="18" height="10" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1 1 7l6 6M17 1l6 6-6 6"/></svg></button></div></div>
 <div id="trim"><canvas id="whole" role="img" aria-label="The whole photo, with the crop drawn on it"></canvas><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="shade" fill="#0c0b0ab3" fill-rule="evenodd"/><path id="edge" fill="none" stroke="#c8ac84" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div></div>
@@ -210,7 +212,7 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
 <figure id="fig"><div id="figd" style="display:grid;gap:18px"></div><figcaption>What’s left of the color in the beach photo. These are rough estimates read from the photo, not a lab measurement.</figcaption></figure></section>
 <section id="know" class="s"><div><h3>Faces stay as they were</h3><p>No new faces are drawn. The repair can still miss damage, or mark something that isn’t damage, so turn on Show repairs and check faces and hands.</p></div><div><h3>Added color is a guess</h3><p>Black and white film never recorded color, so Add color picks likely ones. Skies, grass and skin usually look right. A dress it paints blue may have been green.</p></div><div><h3>Photographing a print</h3><p>Lay it flat near a window, out of direct sun, with the flash off. Use a plain table, and hold the phone straight above it.</p></div><div><h3>Keep your originals</h3><p>Saved copies leave out the date and location, and very large photos come out smaller. Never throw away the print.</p></div><div><h3>Keep it on your phone</h3><p id="add"></p></div></section>
 <section id="contact"><a class="mail" aria-label="Email us at hello@feynmanstudio.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg><span>hello@feynmanstudio.com</span></a></section>
-<footer><span id="ver">Version 1.3.0</span><span>Example photos: Russell Lee (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span></footer>
+<footer><span id="ver">Version 1.4.0</span><span>Example photos: Russell Lee (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span></footer>
 </div>
 <dialog id="pack" aria-labelledby="pt"><form method="dialog"><div class="pic"><canvas id="pv" role="img" aria-label="Preview of the restored photo"></canvas></div><div class="set"><h2 id="pt">Export your photo</h2>
 <div class="opt"><span id="o1">Format</span><div class="seg" role="group" aria-labelledby="o1"><button type="button" data-x="type" data-v="jpeg" aria-pressed="true">JPEG</button><button type="button" data-x="type" data-v="png" aria-pressed="false">PNG</button></div></div>
@@ -579,7 +581,7 @@ const sides=(q,W,H)=>{const l=(a,b)=>Math.hypot((a[0]-b[0])*W,(a[1]-b[1])*H);ret
 const WEB=true;
 const $=i=>document.getElementById(i),all$=q=>[...document.querySelectorAll(q)],MAX=16e6,FULL=[[0,0],[1,0],[1,1],[0,1]],body=document.body,press=(el,on,a="aria-pressed")=>el.setAttribute(a,!!on);
 const calm=matchMedia("(prefers-reduced-motion:reduce)"),fade=(el,from,ms)=>{if(!calm.matches&&el.animate)el.animate([{opacity:from},{opacity:1}],{duration:ms,easing:"ease-out"})};
-const HINT="Drag the line to compare.",SAMPLES=[["bus.jpg?h=336aaec0cf18", "School bus, Rupert, Idaho, 1942", {"bw": true, "bwset": 1, "col": true}, "bus-color.webp?h=e6726778840a"], ["family.jpg?h=90765874d81f", "Homestead family, New Mexico, 1940", {}], ["sample.jpg?h=258ee3193592", "Luquillo Beach, Puerto Rico, 1970s", {}], ["portrait.jpg?h=e8ada846ed79", "Studio portrait, Taiwan, 1920s", {"bw": true, "bwset": 1}], ["boat.jpg?h=a3c36d08d2fd", "Boat launch, Puerto Rico, 1970s", {}], ["hotels.jpg?h=085fd8488ded", "Beachfront, Puerto Rico, 1970s", {}]];
+const HINT="Drag the line to compare.",SAMPLES=[["bus.jpg?h=336aaec0cf18", "School bus, Rupert, Idaho, 1942", {"bw": true, "bwset": 1, "col": true}, "bus-color.webp?h=e6726778840a"], ["sample.jpg?h=258ee3193592", "Luquillo Beach, Puerto Rico, 1970s", {}], ["boat.jpg?h=a3c36d08d2fd", "Boat launch, Puerto Rico, 1970s", {}], ["hotels.jpg?h=085fd8488ded", "Beachfront, Puerto Rico, 1970s", {}], ["family.jpg?h=90765874d81f", "Homestead family, New Mexico, 1940", {}], ["portrait.jpg?h=e8ada846ed79", "Studio portrait, Taiwan, 1920s", {"bw": true, "bwset": 1}]];
 const SET={s:100,w:0,l:0,b:0,c:100},KEYS=Object.keys(SET),LIMIT=30;
 const FILES={js:"ort.js?h=63a7b31b3c58",mjs:"ort.mjs?h=30ed0b5cd118",wasm:"ort.wasm?h=4b884c203b0f",up:"enlarge.onnx?h=58a041860283",color:["color-1.bin?h=0890367d5a89","color-2.bin?h=2b7d7c61239e","color-3.bin?h=21b95323e816"]},COLOR=56354439;
 const photos=[];let cur=null,seen=false,frame=0,busy=false,loading=false,mode="",tab="restore",job=0,saver=null,tool="smart",away=false,tried=false,last=null;
@@ -661,7 +663,7 @@ function lay(){const p=cur;straighten(p);for(const i of["after","before","marks"
 const own=()=>photos.filter(p=>!p.sample),shown=()=>{const o=own();return o.length&&!away?o:photos.filter(p=>p.sample)};
 async function show(p){const me=++job;stop();if(at1&&at1.p!==p)halt(at1.p);await big(p);if(me!==job)return;const old=cur;cur=p;if(!p.sample){away=false;last=p}
   const m=p.sample&&!tried?"start":"edit";if(body.dataset.mode!==m){body.dataset.mode=m;lone(false);scrollTo({top:0,behavior:"instant"})}
-  setMode("");if(mode==="trim")setMode("");lay();if(old&&old!==p)fade($("view"),.3,200);split(solo?0:50);strip();if(!body.dataset.busy)say(status(p))}
+  setMode("");if(mode==="trim")setMode("");lay();if(old&&old!==p&&!sliding)fade($("view"),.3,200);split(solo?0:50);strip();if(!body.dataset.busy)say(status(p))}
 // Everything on screen that depends on the photo's settings
 const ZP={s:100/130,w:.5,l:.5,b:0,c:100/160};
 function values(){for(const k of KEYS){const i=$(k),o=$(k+"o"),v=cur[k];i.value=v;i.style.setProperty("--p",(v-i.min)/(i.max-i.min));i.style.setProperty("--z",k==="s"?0:ZP[k]);o.textContent=(k==="w"||k==="l")&&v>0?"+"+v:String(v).replace("-","−");const on=v!==SET[k];o.classList.toggle("on",on);o.disabled=!on;o.setAttribute("aria-label",i.labels[0].textContent+" "+v+(on?". Reset":""))}}
@@ -782,7 +784,7 @@ const STOPS=[1,1.5,2,3,4,6,8],glide=()=>{const V=$("view");V.classList.add("glid
 $("in1").onclick=()=>{glide();zoom(STOPS.find(s=>s>z+.01)||8)};$("out1").onclick=()=>{glide();zoom([...STOPS].reverse().find(s=>s<z-.01)||1)};$("pc").onclick=()=>{glide();zoom(1)};
 const at=e=>{const r=$("view").getBoundingClientRect();split((e.clientX-r.left)/r.width*100)},pts=new Map;let act="",pinch=null;
 const two=()=>{const[a,b]=[...pts.values()],r=$("view").getBoundingClientRect();return{d:Math.hypot(a.x-b.x,a.y-b.y),x:(a.x+b.x)/2-r.left,y:(a.y+b.y)/2-r.top}};
-$("stage").addEventListener("pointerdown",e=>{if(mode==="trim"||!cur?.px)return;stop();pts.set(e.pointerId,{x:e.clientX,y:e.clientY});try{$("stage").setPointerCapture(e.pointerId)}catch(_){}
+$("stage").addEventListener("pointerdown",e=>{if(mode==="trim"||!cur?.px||sliding)return;stop();pts.set(e.pointerId,{x:e.clientX,y:e.clientY});try{$("stage").setPointerCapture(e.pointerId)}catch(_){}
   if(pts.size===2){line=null;if(!waiting)wipe();act="pinch";pinch={...two(),z};return}if(pts.size>2)return;
   if(mode==="mend"){act="line";line={pts:[spot(e)],at:[e.clientX,e.clientY],moved:false,r:+$("z").value*unit(),tool};return}if(mode==="tap"){act="tap";return}
   const r=$("view").getBoundingClientRect(),near=Math.abs(e.clientX-r.left-r.width*place()/100)<30;act=solo?(z>1?"pan":""):z>1&&!near?"pan":"split";if(act==="split")at(e)});
@@ -812,7 +814,7 @@ addEventListener("keydown",e=>{if($("pack").open||$("sheet").open)return;if((e.m
   else if(e.key==="Escape"){if(!$("menu").hidden){menu(false);$("dots").focus()}else if(body.classList.contains("focus"))lone(false);else if(mode)setMode("")}});
 $("try").onclick=()=>{if(cur){tried=true;show(cur)}};
 // The logo goes home from anywhere. Nothing is closed: one button brings the photos back as they were.
-document.querySelector(".brand").onclick=e=>{e.preventDefault();if(busy||loading)return;const p=photos.find(q=>q.sample);if(p&&body.dataset.mode==="edit")leave(()=>{tried=false;away=own().length>0;show(p)});scrollTo(0,0)};
+document.querySelector(".brand").onclick=e=>{e.preventDefault();if(busy||loading)return;const p=photos.find(q=>q.sample);if(p&&body.dataset.mode==="edit")leave(()=>{tried=false;away=own().length>0;reel.touched=false;Promise.resolve(show(p)).then(begin)});scrollTo(0,0)};
 $("mine").onclick=()=>{const o=own();if(o.length){away=false;show(o.includes(last)?last:o[0])}};
 $("file").addEventListener("change",async e=>{menu(false);const room=LIMIT-own().length,picked=[...e.target.files],files=picked.slice(0,Math.max(0,room));e.target.value="";if(!picked.length||loading||busy)return;if(!files.length)return say(`You already have ${LIMIT} photos open. Remove some to make room.`);let first=null,bad=0;loading=true;
   for(let i=0;i<files.length;i++){work(files.length>1?`Opening ${i+1} of ${files.length}`:"Opening your photo");await new Promise(r=>setTimeout(r));
@@ -864,10 +866,50 @@ $("add").textContent=home?"It’s on your Home Screen, so it works without a con
 if(WEB&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 for(const a of all$(".mail"))a.href="mailto:hello@feynmanstudio.com?subject="+encodeURIComponent("Glowback "+$("ver").textContent);
 // One opening move: the line crosses the first example to show what the app does
+// Open the next example out of sight and repair it there, so it slides in finished
+async function prep(p){if(p.got||p.orig||!p.auto||p.turn)return;const small=p.small,c=sized(await load(p.src),1700,2.4e6),o=pixels(c);c.width=c.height=1;const{q,w,h}=cut(o,p,1.7e6),px=flatten(o.data,o.width,o.height,q,w,h),
+    late=()=>!reel.on||p.got||p.orig||p.small!==small||p.rep,f=await run("find",px,w,h);if(late())return;
+  if(!f.px.length||f.px.length>w*h*.35){p.got=none(w,h);return}
+  const bad=new Uint8Array(w*h);for(const i of f.px)bad[i]=1;const r=await run("heal",px,w,h,bad,bad.slice());if(late())return;p.got={...r,w,h,spots:f.spots};p.rep={w,h,idx:r.idx.slice(),from:r.from.slice(),tone:r.tone.slice()}}
+// The first page is a slideshow of the examples. It runs by itself until somebody touches anything, and the button starts it again.
+const reel={on:false,touched:false,seen:true,moved:-1e9,timer:0,turn:0};
+const nap=ms=>new Promise(ok=>reel.timer=setTimeout(ok,ms));
+function wipeTo(to,ms,wait){stop();const from=place(),t0=performance.now(),go=t=>{const q=Math.min(1,Math.max(0,(t-t0-wait)/ms)),e=q<.5?2*q*q:1-2*(1-q)*(1-q);split(from+(to-from)*e);sweep=q<1?requestAnimationFrame(go):0};sweep=requestAnimationFrame(go)}
+// A still picture of what is on screen, to slide away while the next one comes in
+function ghost(){const V=$("view"),w=V.clientWidth,h=V.clientHeight,k=Math.min(2,devicePixelRatio||1),c=document.createElement("canvas"),x=c.getContext("2d"),at=w*place()/100;c.width=w*k;c.height=h*k;x.scale(k,k);x.imageSmoothingQuality="high";
+  x.drawImage($("after"),0,0,w,h);x.save();x.beginPath();x.rect(0,0,at,h);x.clip();x.drawImage($("before"),0,0,w,h);x.restore();
+  x.fillStyle="#f4efe7";x.fillRect(at-1,0,2,h);x.beginPath();x.arc(at,h/2,18,0,7);x.fill();x.strokeStyle="#2a2520";x.lineWidth=1.7;x.lineCap=x.lineJoin="round";for(const d of[-1,1]){x.beginPath();x.moveTo(at+d*4,h/2-4);x.lineTo(at+d*8,h/2);x.lineTo(at+d*4,h/2+4);x.stroke()}
+  c.className="ghost";c.style.cssText=`left:${V.offsetLeft}px;top:${V.offsetTop}px;width:${w}px;height:${h}px`;return c}
+let sliding=false;
+async function slide(p,way){if(sliding||p===cur)return;const S=$("stage"),V=$("view"),move=!calm.matches&&V.animate&&z===1&&!solo;sliding=true;stop();
+  try{const g=move?ghost():null;if(g)S.append(g);S.classList.add("sliding");await show(p);if(cur!==p||body.dataset.mode!=="start"){g?.remove();return}
+    if(move){const vw=V.clientWidth,side=(S.clientWidth-vw)/2;split(Math.min(88,(vw+side-76)/vw*100));   // clear of the arrow
+      const d=S.clientWidth+16,o={duration:700,easing:"cubic-bezier(.45,.05,.2,1)"};g.animate([{transform:"none"},{transform:`translateX(${-way*d}px)`}],{...o,fill:"forwards"});await V.animate([{transform:`translateX(${way*d}px)`},{transform:"none"}],o).finished.catch(()=>{});g.remove()}}
+  finally{sliding=false;S.classList.remove("sliding");for(const g of S.querySelectorAll(".ghost"))g.remove()}}
+const near1=n=>{const l=shown();return l[(l.indexOf(cur)+n+l.length)%l.length]},idle=()=>reel.seen&&!document.hidden&&!busy&&!loading&&!mode&&performance.now()-reel.moved>2500;
+function knobs(){const many=photos.filter(p=>p.sample).length>1;for(const i of["rp","rn","rs"])$(i).hidden=!many;$("rs").classList.toggle("off",!reel.on);$("rs").setAttribute("aria-label",reel.on?"Pause the slideshow":"Play the slideshow");$("note").setAttribute("aria-live",reel.on?"off":"polite")}
+function rest(){reel.on=false;reel.turn++;clearTimeout(reel.timer);knobs()}
+async function play(first=1200){rest();if(body.dataset.mode!=="start"||shown().length<2)return;reel.on=true;knobs();const me=reel.turn,live=()=>reel.on&&me===reel.turn&&body.dataset.mode==="start";let wait=first,miss=0;
+  while(live()){await nap(wait);if(!live())return;if(!idle()){wait=700;continue}
+    const p=near1(1+miss);try{await prep(p)}catch(_){if(++miss>=shown().length-1)return rest();wait=300;continue}
+    if(!live())return;if(!idle()){wait=700;continue}miss=0;await slide(p,1);if(!live())return;if(!calm.matches)wipeTo(26,2300,250);wait=4600}}
+// Any touch means the visitor is busy with this photo, so it stays put
+function hold(){reel.touched=true;if(reel.on)rest()}
+$("app").addEventListener("pointerdown",e=>{if(!e.target.closest("#rs"))hold()},true);$("app").addEventListener("keydown",e=>{if(e.key!=="Tab"&&!e.target.closest("#rs"))hold()},true);$("app").addEventListener("focusin",e=>{if(!e.target.closest("#rs")&&e.target.matches(":focus-visible"))hold()});
+$("stage").addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&(e.movementX||e.movementY))reel.moved=performance.now()});
+for(const i of["rp","rn","rs"])$(i).addEventListener("pointerdown",e=>e.stopPropagation());
+const flip=async n=>{if(!cur||sliding||!(!busy&&!loading&&!mode))return;hold();await slide(near1(n),n);if(body.dataset.mode==="start"&&!calm.matches&&!act)wipeTo(50,1300,150)};$("rp").onclick=()=>flip(-1);$("rn").onclick=()=>flip(1);
+$("rs").onclick=()=>{if(reel.on)hold();else{reel.touched=false;reel.moved=-1e9;play(250)}};
+if("IntersectionObserver"in window)new IntersectionObserver(e=>{reel.seen=e[e.length-1].intersectionRatio>=.35},{threshold:[0,.35,.7]}).observe($("stage"));
+// Nobody's data or comfort is spent without asking: it waits for the button if the device asks for less motion or less data
+const begin=()=>{knobs();if(!reel.touched&&!calm.matches&&!navigator.connection?.saveData)play(4200)};
 const readMap=async u=>{const d=pixels(sized(await load(u),LAB*2,1e7)).data,o=new Int8Array(2*LAB*LAB);for(let y=0;y<LAB;y++)for(let x=0;x<LAB*2;x++)o[(x<LAB?0:LAB*LAB)+y*LAB+x%LAB]=d[(y*LAB*2+x)*4]-128;return o};
-(async()=>{for(const[src,name,set,map]of SAMPLES)try{const p=await add(name,src,true);Object.assign(p,set);if(map)p.map=await readMap(map).catch(()=>null);if(!p.map)p.col=false;p.was=snap(p);
-  if(src===SAMPLES[2][0])$("figd").innerHTML=bars(p.fix.kept);if(cur){if(cur.sample)strip();continue}
-  await show(p);if(!calm.matches&&cur===p){const t0=performance.now(),move=t=>{const q=Math.min(1,Math.max(0,(t-t0-300)/1400)),e=1-Math.pow(1-q,3);split(92-42*e);sweep=q<1?requestAnimationFrame(move):0};split(92);sweep=requestAnimationFrame(move)}}catch(_){}})();
+// What the repair found in each example, saved from this app so nobody waits for the same work again. Same order as SAMPLES.
+const readFixes=async()=>{const b=new Uint8Array(await(await fetch("repairs.bin?h=2aee921bb569")).arrayBuffer());let i=0;const num=()=>{let v=0,k=1,c;do{c=b[i++];v+=(c&127)*k;k*=128}while(c>127);return v},sg=()=>{const v=num();return v%2?-(v+1)/2:v/2};
+  return SAMPLES.map(()=>{const w=num(),h=num(),spots=num(),n=num(),r={w,h,idx:new Int32Array(n),from:new Int32Array(n),tone:new Float32Array(n*3)};let a=0;for(let k=0;k<n;k++)r.idx[k]=a+=num();a=0;for(let k=0;k<n;k++)r.from[k]=r.idx[k]+(a+=sg());for(let c=0;c<3;c++){a=0;for(let k=0;k<n;k++)r.tone[k*3+c]=(a+=sg())/4}return{...r,spots}})};
+(async()=>{const fixes=await readFixes().catch(()=>[]);let nth=0;for(const[src,name,set,map]of SAMPLES)try{const r=fixes[nth++],p=await add(name,src,true);Object.assign(p,set);if(r){p.got=r;if(r.idx.length)p.rep={w:r.w,h:r.h,idx:r.idx.slice(),from:r.from.slice(),tone:r.tone.slice()}}if(map)p.map=await readMap(map).catch(()=>null);if(!p.map)p.col=false;p.was=snap(p);
+  if(src.startsWith("sample.jpg"))$("figd").innerHTML=bars(p.fix.kept);if(cur){if(cur.sample)strip();continue}
+  await show(p);if(!calm.matches&&cur===p){const t0=performance.now(),move=t=>{const q=Math.min(1,Math.max(0,(t-t0-300)/1400)),e=1-Math.pow(1-q,3);split(92-42*e);sweep=q<1?requestAnimationFrame(move):0};split(92);sweep=requestAnimationFrame(move)}}catch(_){}begin()})();
 
 }
 </script></body></html>

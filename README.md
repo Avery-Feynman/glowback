@@ -21,6 +21,8 @@ Want to adjust it? The tools are in four groups. **Crop** straightens and rotate
 
 To keep it as an app on iPhone, open the link in Safari, tap Share, then **Add to Home Screen**. On Android, choose **Install** or **Add to Home screen** in the browser menu. After that it works offline. Adding color downloads about 60 MB the first time, then that works offline too.
 
+The first page is a slideshow of the examples. It stops as soon as you touch anything, and the round button starts it again. It doesn't start by itself if your device asks for less motion or less data.
+
 ## How it works
 
 Color prints are made of three dyes that fade at different speeds. Glowback estimates how much of each is left from the photo itself, judges how sure it is that the print has faded, and reverses the loss to match. The percentages it shows are rough estimates, not measurements. A small detector, trained for this app and running on your device, marks scratches, cracks and tears. Each one is then filled by copying nearby parts of the same photo. Nothing generates new faces.
@@ -46,7 +48,7 @@ Email hello@feynmanstudio.com about photos that look wrong, or that won't open o
 
 ## Files
 
-Plain HTML and JavaScript, no frameworks. `index.html` holds all the code, `detector.js` holds only the damage detector's trained numbers, and `sw.js` makes it work offline. `color-1.bin` to `color-3.bin` are the color model cut in three, `enlarge.onnx` is the enlarging model, and `ort.*` is [ONNX Runtime Web](https://onnxruntime.ai/) 1.31.1, which runs both. `bus-color.webp` is the color this app gave the school bus example.
+Plain HTML and JavaScript, no frameworks. `index.html` holds all the code, `detector.js` holds only the damage detector's trained numbers, and `sw.js` makes it work offline. `color-1.bin` to `color-3.bin` are the color model cut in three, `enlarge.onnx` is the enlarging model, and `ort.*` is [ONNX Runtime Web](https://onnxruntime.ai/) 1.31.1, which runs both. `bus-color.webp` is the color this app gave the school bus example. `repairs.bin` holds the repairs it found in the examples, so if the detector or an example photo changes, it has to be made again.
 
 If you edit it yourself:
 

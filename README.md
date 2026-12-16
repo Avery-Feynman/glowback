@@ -15,7 +15,7 @@ No account, no ads. Photos are worked on inside your own device and never upload
 1. Lay the print flat near a window and take a photo of it, or choose one you already have.
 2. Tap **Restore a photo**. It finds the print, straightens it, corrects the fading and repairs the damage it can find.
 3. Drag the line to compare.
-4. Tap **Export**, then **Save photo**. You can pick JPEG or PNG, full size or a smaller copy for sharing.
+4. Tap **Export**, then **Save photo**. You can pick JPEG or PNG, the largest size or a smaller copy for sharing. The exact size is shown before you save.
 
 Want to adjust it? The tools are in four groups. **Crop** straightens and rotates, or pulls another print out of the same photo. **Restore** holds Strength, Tap a white and black and white. **Repair** turns the automatic repair on or off, shows what it changed, and lets you touch up by hand. **Adjust** holds Warmth, Light and Deblur. Undo and redo are at the top.
 
@@ -40,7 +40,13 @@ Email averyfeynman@gmail.com about photos that look wrong, or that won't open or
 
 ## Files
 
-Plain HTML and JavaScript with no build step: `index.html` is the whole app and `sw.js` makes it work offline. When you change a file, also change the version in both.
+Plain HTML and JavaScript, no frameworks. `index.html` holds all the code, `detector.js` holds only the damage detector's trained numbers, and `sw.js` makes it work offline.
+
+If you edit it yourself:
+
+- Change the version in both `index.html` and `sw.js`.
+- The photos, fonts and `detector.js` are linked with `?h=` and the first 12 characters of the file's SHA-256, so updates only download what changed. Change one of these files, and its `?h=` must change in both places.
+- The security policy at the top of `index.html` lists a SHA-256 for each script in the page. Change a script and its hash must change too, or the browser won't run it.
 
 ## Credits
 

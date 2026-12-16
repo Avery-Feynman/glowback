@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'sha256-i2cnhlL/whjr8n5S4gHaYbz2IiK4SCUpTEoE2xAWmv4=' 'sha256-Kziqvn3UX7Tu7pjTTlhggOJiFtfXcH3lrHgcNuGYQ8g='; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Glowback: free old photo fixer</title>
 <meta name="description" content="Free glow-ups for old photos. Brings back faded color and repairs scratches and tears. No account, works offline, and your photos stay on your device.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -43,7 +44,7 @@ main{max-width:1240px;margin:auto}
 .grip{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;min-height:0;padding:0;border-radius:50%;background:#0003;border:3px solid #fff;box-shadow:0 0 0 2px #0008;touch-action:none;cursor:grab}
 .grip::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--m)}
 </style>
-<header><div><h1>Glowback</h1><p id="tag">Free glow-ups for old photos.</p></div><label class="pick">Add prints<input id="file" type="file" accept="image/*" multiple></label></header>
+<header><div><h1>Glowback</h1><p id="tag">Free glow-ups for old photos.</p></div><label class="pick">Restore a photo<input id="file" type="file" accept="image/*" multiple></label></header>
 <main>
 <div id="stage">
 <div id="view"><i><b class="mount"></b><b class="mount"></b><b class="mount"></b><b class="mount"></b></i><div id="pan"><canvas id="after" role="img" aria-label="Print with its color brought back"></canvas><canvas id="before" role="img" aria-label="Print as it looks today"></canvas><canvas id="marks" aria-hidden="true"></canvas></div>
@@ -83,12 +84,12 @@ h2{font-size:19px;line-height:1.25;margin:0 0 4px}
 @media(min-width:820px){#panel,#tips>div{grid-template-columns:1.2fr 1fr}}
 </style>
 <div id="strip" aria-label="Your prints" hidden></div>
-<div class="tools" id="tools"><button id="crop">Crop</button><button id="auto" aria-pressed="true">Fix damage</button><button id="mend">Touch up</button><button id="turn">Turn</button><button id="tap" aria-pressed="false">Tap a white</button><button id="bw" aria-pressed="false" aria-label="Black and white print">B&amp;W</button></div>
+<div class="tools" id="tools"><button id="crop">Crop</button><button id="auto" aria-pressed="true">Fix damage</button><button id="mend">Touch up</button><button id="turn">Turn</button><button id="tap" aria-pressed="false">Tap a white</button><button id="bw" aria-pressed="false" aria-label="Black and white print">B&amp;W</button><button id="remove" hidden>Remove</button></div>
 <div class="tools" id="trimtools" hidden><button class="go" id="done">Use this crop</button><button id="full">Whole photo</button><button id="more">Crop another print</button></div>
 <div id="mendbox" hidden><div class="tools"><button data-t="smart" aria-pressed="true">Tap damage</button><button data-t="brush" aria-pressed="false">Brush over</button><button data-t="back" aria-pressed="false">Put back</button></div>
 <div class="row" id="sizerow"><label for="z">Size</label><input id="z" type="range" min="5" max="44" value="16"><output id="zo">16</output></div>
-<div class="tools"><button id="undo" disabled>Undo</button><button class="go" id="mended">Done</button></div></div>
-<p id="note" role="status">Example: a beach in Puerto Rico, 1970s. Public domain, US National Archives. Add one of your prints to start.</p>
+<div class="tools"><button id="undo" disabled>Undo</button><button id="seen" aria-pressed="false">Show repairs</button><button class="go" id="mended">Done</button></div></div>
+<p id="note" role="status">Example: a beach in Puerto Rico, 1970s. Public domain, US National Archives. Tap Restore a photo to start with one of yours.</p>
 <section id="panel">
 <div>
 <div class="row"><label for="s">Strength</label><input id="s" type="range" min="0" max="130" value="100"><output id="so">100</output></div>
@@ -103,7 +104,7 @@ h2{font-size:19px;line-height:1.25;margin:0 0 4px}
 <section id="tips"><div>
 <div><h2>Getting a good shot of a print</h2><ul><li>Lay it flat near a window, out of direct sun, and turn the flash off.</li><li>Use a plain table that is darker or lighter than the print's edge.</li><li>Hold the phone straight above it. Shine from plastic sleeves can't be removed afterward.</li></ul></div>
 <div><h2>What this does and doesn't do</h2><p>Nothing here draws a new face. Color, light and Deblur only bring up what the print still holds. A small detector looks for scratches and tears, and each one is filled by copying nearby parts of the same photo. It can miss some or pick something that isn't damage, so look twice at faces and hands. Touch up lets you add a repair or put the original back. Your photos are worked on inside this page and aren't uploaded.</p></div>
-<div id="foot"><p id="add"></p><p>Something look wrong? <a href="https://github.com/Avery-Feynman/glowback/issues">Report it on GitHub</a>. Reports are public, so only attach photos you're happy for anyone to see.</p><p>Version 1.0.0</p></div>
+<div id="foot"><p id="add"></p><p>Something look wrong? <a href="https://github.com/Avery-Feynman/glowback/issues">Report it on GitHub</a>. Reports are public, so only attach photos you're happy for anyone to see.</p><p>Version 1.1.0</p></div>
 </div></section>
 <style>
 #foot{grid-column:1/-1;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px}#foot a{color:var(--ink)}
@@ -127,9 +128,12 @@ function blur(s,w,h,r){const t=new Float32Array(s.length),o=new Float32Array(s.l
 // The person touched some damage. Find what stands out there (lighter or darker than the picture around it) and follow it outwards.
 // pts: touched spots in pixels, r: finger size in pixels, tap: one spot (follow it all the way) or a traced line (stay close to it).
 function grab(d,w,h,pts,r,tap){
-  // lighter damage is far more common, so try that first and darker second, unless the other is much clearer
-  const a=reachOut(d,w,h,pts,r,tap,0);if(!a||!a.big)return a;const b=reachOut(d,w,h,pts,r,tap,-a.sign);return b&&!b.big?b:a}
-function reachOut(d,w,h,pts,r,tap,only){
+  // Lighter damage is far more common, so try that first. If it runs away into something just as pale (sky, a shirt), leave out the
+  // wide pale areas and try again. Only take the darker side when that is what really stands out under the finger.
+  const a=reachOut(d,w,h,pts,r,tap,0);if(!a||!a.big)return a;
+  for(const f of[25,45,80]){const c=reachOut(d,w,h,pts,r,tap,a.sign,Math.max(4,Math.round(Math.max(w,h)/f/2)));if(c&&!c.big)return c}
+  const b=reachOut(d,w,h,pts,r,tap,-a.sign);return b&&!b.big&&b.strength>a.strength?b:a}
+function reachOut(d,w,h,pts,r,tap,only,wide){
   const n=w*h,Y=lum(d,n),L=Math.max(w,h),near=Math.max(5,Math.round(L*.009)),A=blur(Y,w,h,near),B=blur(Y,w,h,near*3),out=new Uint8Array(n),band=new Uint8Array(n);
   for(const[px,py]of pts)for(let y=Math.max(0,Math.floor(py-r));y<=Math.min(h-1,py+r);y++)for(let x=Math.max(0,Math.floor(px-r));x<=Math.min(w-1,px+r);x++)if((x-px)**2+(y-py)**2<=r*r)band[y*w+x]=1;
   const odd=i=>{const a=Y[i]-A[i],b=Y[i]-B[i];return Math.abs(a)>Math.abs(b)?a:b};
@@ -137,18 +141,19 @@ function reachOut(d,w,h,pts,r,tap,only){
   let seed=-1,top=0;for(let i=0;i<n;i++)if(band[i]){const o=odd(i);if(only&&o*only<0)continue;const far=tap?Math.hypot(i%w-pts[0][0],(i/w|0)-pts[0][1])/r:0,v=(Math.abs(o)*(o>0?1.3:1)+(Y[i]>215?22:0))*(1-.5*far);if(v>top){top=v;seed=i}}
   if(seed<0||Math.abs(odd(seed))<5)return null;
   const sign=odd(seed)>0?1:-1,vals=[];for(let i=0;i<n;i++)if(band[i]&&odd(i)*sign>Math.abs(odd(seed))*.6)vals.push(Y[i]);vals.sort((a,b)=>a-b);
-  const tone=vals[vals.length>>1],strength=Math.abs(odd(seed)),C=[0,1,2].map(c=>d[seed*4+c]),flat=Math.max(13,strength*.22),cap=n*(tap?sign>0?.045:.008:.05);
+  const tone=vals[vals.length>>1],strength=Math.abs(odd(seed)),C=[0,1,2].map(c=>d[seed*4+c]),flat=Math.max(13,strength*.22),cap=n*(tap?sign>0?wide?.014:.045:.008:.05);
   // two ways to count as damage: the same bare colour as the spot touched, or standing out but thin, like a crack.
   // Something pale that is thick (a hand, a collar) is neither, even where it touches a tear.
   const bare=new Uint8Array(n),thin=new Uint8Array(n),solid=new Uint8Array(n),slim=Math.max(2,Math.round(L/330));
   for(let i=0;i<n;i++){const o=odd(i)*sign;if(Math.abs(Y[i]-tone)<flat&&Math.abs(d[i*4]-C[0]-(d[i*4+2]-C[2]))<26&&o>-6&&Math.abs(tone-128)>62||sign>0&&Y[i]>tone&&o>-6&&tone>190)bare[i]=1;if(o>Math.max(5,strength*.45)&&(tone<190||sign<0||Y[i]>tone-48))thin[i]=1}
   for(let i=0;i<n;i++)solid[i]=thin[i]&&!bare[i]?0:1;const core=dilate(solid,w,h,slim);for(let i=0;i<n;i++)core[i]=core[i]?0:1;const thick=dilate(core,w,h,slim+1);
+  if(wide){const F=blur(Float32Array.from(bare),w,h,2),no=new Uint8Array(n);for(let i=0;i<n;i++)no[i]=F[i]>.5?0:1;const c=dilate(no,w,h,wide);for(let i=0;i<n;i++)c[i]=c[i]?0:1;const sky=dilate(c,w,h,wide+4);if(sky[seed])return null;for(let i=0;i<n;i++)if(sky[i])bare[i]=thin[i]=0}
   const is=i=>bare[i]||thin[i]&&!thick[i];
   const st=[],lim=tap?null:dilate(band,w,h,Math.round(r*.6));let count=0;
   for(let i=0;i<n;i++)if(band[i]&&(i===seed||!tap&&is(i))){out[i]=1;st.push(i);count++}
   while(st.length&&count<cap){const i=st.pop(),x=i%w;for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){const X=x+b,j=i+a*w+b;if(X<0||X>=w||j<0||j>=n||out[j]||lim&&!lim[j])continue;if(is(j)){out[j]=1;st.push(j);count++}}}
-  if(count>=cap)return{big:true,sign};
-  const m=dilate(out,w,h,Math.max(2,Math.round(L/340))),px=[];for(let i=0;i<n;i++)if(m[i])px.push(i);return{px:Int32Array.from(px)}}
+  if(count>=cap)return{big:true,sign,strength};
+  const m=dilate(out,w,h,Math.max(2,Math.round(L/340))),px=[];for(let i=0;i<n;i++)if(m[i])px.push(i);return{px:Int32Array.from(px),sign,strength}}
 
 // Fill the pixels in todo. bad marks everything damaged, which is never copied from. rgba is changed in place.
 function fill(rgba,w,h,bad,todo,calm){
@@ -168,7 +173,7 @@ function fill(rgba,w,h,bad,todo,calm){
     const M=list.length,S=new Int32Array(M),E=new Float32Array(M);if(!M){up={W,at,S};continue}
     const ok=(x,y)=>x>=P&&y>=P&&x<W-P&&y<H-P&&!no[y*W+x],known=new Uint8Array(N);for(let i=0;i<N;i++)known[i]=t[i]?0:1;
     // starting colours: spread inwards from the edge of the damage
-    if(!up||1){const q=new Uint8Array(known);let todoL=list.slice();if(!up)while(todoL.length){const nx=[],set=[];for(const i of todoL){const x=i%W,y=i/W|0;let m=0,a=0,b=0,e=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,YY=y+dy;if(X<0||YY<0||X>=W||YY>=H)continue;const j=YY*W+X;if(q[j]){m++;a+=c[j*3];b+=c[j*3+1];e+=c[j*3+2]}}if(m){c[i*3]=a/m;c[i*3+1]=b/m;c[i*3+2]=e/m;set.push(i)}else nx.push(i)}if(!set.length)break;for(const i of set)q[i]=1;todoL=nx}}
+    if(!up){const q=new Uint8Array(known);let todoL=list;while(todoL.length){const nx=[],set=[];for(const i of todoL){const x=i%W,y=i/W|0;let m=0,a=0,b=0,e=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,YY=y+dy;if(X<0||YY<0||X>=W||YY>=H)continue;const j=YY*W+X;if(q[j]){m++;a+=c[j*3];b+=c[j*3+1];e+=c[j*3+2]}}if(m){c[i*3]=a/m;c[i*3+1]=b/m;c[i*3+2]=e/m;set.push(i)}else nx.push(i)}if(!set.length)break;for(const i of set)q[i]=1;todoL=nx}}
     const reach=Math.max(24,Math.max(W,H)*(l?.3:.16)),calmK=1;
     let odd=null;if(calm){const ring=dilate(t,W,H,4),HQ=new Float32Array(32);let tot=0;for(let i=0;i<N;i++)if(ring[i]&&!B[i]){HQ[Math.min(31,(.3*c[i*3]+.59*c[i*3+1]+.11*c[i*3+2])/8|0)]++;tot++}
       odd=new Float32Array(N);const Yl=new Float32Array(N);for(let i=0;i<N;i++)Yl[i]=.3*c[i*3]+.59*c[i*3+1]+.11*c[i*3+2];const me=blur(Yl,W,H,2),sq=new Float32Array(N);for(let i=0;i<N;i++)sq[i]=(Yl[i]-me[i])**2;const va=blur(sq,W,H,3);let rv=0,rn=0;for(let i=0;i<N;i++)if(ring[i]&&!B[i]){rv+=va[i];rn++}rv/=Math.max(1,rn);
@@ -200,12 +205,15 @@ function fill(rgba,w,h,bad,todo,calm){
   return{idx,from,tone}}
 
 // Put a finished repair onto a copy of any size, by copying the same pieces at that size
-function patch(dst,W,H,w,h,rep){const fx=W/w,fy=H/h,at=new Map,G=[[0,0,1],[1,0,.4],[-1,0,.4],[0,1,.4],[0,-1,.4]],pos=[],val=[];rep.idx.forEach((i,k)=>at.set(i,k));
-  rep.idx.forEach((i,k)=>{const x=i%w,y=i/w|0,y1=Math.min(H,Math.ceil((y+1)*fy)),x1=Math.min(W,Math.ceil((x+1)*fx)),near=[];
-    for(const[dx,dy,u]of G){const X=x+dx;if(X<0||X>=w)continue;const q=at.get(i+dy*w+dx);if(q===undefined)continue;const f=rep.from[q];near.push([Math.round((f%w-X)*fx),Math.round(((f/w|0)-y-dy)*fy),u])}
-    for(let Y=Math.ceil(y*fy);Y<y1;Y++)for(let X=Math.ceil(x*fx);X<x1;X++){let a=0,b=0,c=0,m=0;for(const[ox,oy,u]of near){const j=(Math.min(H-1,Math.max(0,Y+oy))*W+Math.min(W-1,Math.max(0,X+ox)))*4;a+=dst[j]*u;b+=dst[j+1]*u;c+=dst[j+2]*u;m+=u}
-      pos.push((Y*W+X)*4);val.push(a/m+rep.tone[k*3],b/m+rep.tone[k*3+1],c/m+rep.tone[k*3+2])}});
-  for(let k=0;k<pos.length;k++){const o=pos[k];dst[o]=val[k*3];dst[o+1]=val[k*3+1];dst[o+2]=val[k*3+2]}}
+// (compact arrays, sized first: a big tear on a big scan must not run a phone out of memory)
+function patch(dst,W,H,w,h,rep){const fx=W/w,fy=H/h,M=rep.idx.length,at=new Int32Array(w*h).fill(-1),G=[[0,0,1],[1,0,.4],[-1,0,.4],[0,1,.4],[0,-1,.4]],X0=i=>Math.ceil(i%w*fx),X1=i=>Math.min(W,Math.ceil((i%w+1)*fx)),Y0=i=>Math.ceil((i/w|0)*fy),Y1=i=>Math.min(H,Math.ceil(((i/w|0)+1)*fy));
+  let n=0;for(let k=0;k<M;k++){const i=rep.idx[k];at[i]=k;n+=Math.max(0,X1(i)-X0(i))*Math.max(0,Y1(i)-Y0(i))}
+  const val=new Uint8ClampedArray(n*3),ox=new Int32Array(5),oy=new Int32Array(5),ou=new Float64Array(5);let z=0;
+  for(let k=0;k<M;k++){const i=rep.idx[k],x=i%w,y=i/w|0,x1=X1(i),y1=Y1(i);let c=0;
+    for(const[dx,dy,u]of G){const X=x+dx,j=i+dy*w+dx;if(X<0||X>=w||j<0||j>=at.length)continue;const q=at[j];if(q<0)continue;const f=rep.from[q];ox[c]=Math.round((f%w-X)*fx);oy[c]=Math.round(((f/w|0)-y-dy)*fy);ou[c++]=u}
+    for(let Y=Y0(i);Y<y1;Y++)for(let X=X0(i);X<x1;X++){let a=0,b=0,e=0,m=0;for(let q=0;q<c;q++){const j=(Math.min(H-1,Math.max(0,Y+oy[q]))*W+Math.min(W-1,Math.max(0,X+ox[q])))*4,u=ou[q];a+=dst[j]*u;b+=dst[j+1]*u;e+=dst[j+2]*u;m+=u}
+      val[z++]=a/m+rep.tone[k*3];val[z++]=b/m+rep.tone[k*3+1];val[z++]=e/m+rep.tone[k*3+2]}}
+  z=0;for(let k=0;k<M;k++){const i=rep.idx[k],x1=X1(i),y1=Y1(i);for(let Y=Y0(i);Y<y1;Y++)for(let X=X0(i);X<x1;X++){const o=(Y*W+X)*4;dst[o]=val[z++];dst[o+1]=val[z++];dst[o+2]=val[z++]}}}
 
 // Undo soft focus: find the sharper picture that would give this one when blurred by sigma (Richardson-Lucy), brightness only.
 // Returns what to add to each pixel. It can only bring up detail that is still there.
@@ -218,7 +226,8 @@ function deblur(d,w,h,sg){const n=w*h,Y=lum(d,n);for(let i=0;i<n;i++)Y[i]+=4;let
   // grain level of this print, so flat areas are left alone; and no bright or dark outlines
   const m=blur(Y,w,h,2),v=new Float32Array(n);for(let i=0;i<n;i++)v[i]=(Y[i]-m[i])**2;const V=blur(v,w,h,Math.max(2,Math.round(sg*1.5))),some=[];for(let i=0;i<n;i+=97)some.push(V[i]);some.sort((a,b)=>a-b);const g=Math.max(.6,some[some.length*.25|0]);
   const r=Math.max(1,Math.round(sg*1.2)),lo=new Float32Array(Y),hi=new Float32Array(Y);
-  for(const[o,s]of[[1,1],[w,0]]){const a=new Float32Array(lo),b=new Float32Array(hi);for(let i=0;i<n;i++){const x=i%w;for(let k=1;k<=r;k++){for(const j of[i-k*o,i+k*o]){if(j<0||j>=n||s&&(j/w|0)!==(i/w|0))continue;if(a[j]<lo[i])lo[i]=a[j];if(b[j]>hi[i])hi[i]=b[j]}}}}
+  for(const down of[false,true]){const a=new Float32Array(lo),b=new Float32Array(hi),o=down?w:1,e=down?h:w;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,p=down?y:x;let l=a[i],g=b[i];
+    for(let k=1;k<=r;k++){if(p>=k){const j=i-k*o;if(a[j]<l)l=a[j];if(b[j]>g)g=b[j]}if(p+k<e){const j=i+k*o;if(a[j]<l)l=a[j];if(b[j]>g)g=b[j]}}lo[i]=l;hi[i]=g}}
   const D=new Float32Array(n);for(let i=0;i<n;i++){const e=(hi[i]-lo[i])*.12,z=Math.min(hi[i]+e,Math.max(lo[i]-e,X[i]));D[i]=(z-Y[i])*V[i]/(V[i]+2.2*g)}
   return D}
 function sharpen(d,w,h,sg){const f=Math.max(1,Math.floor(sg/1.25));if(f<2)return{D:deblur(d,w,h,sg),w,h};
@@ -340,7 +349,13 @@ function analyse(d,w,h){
   // No clean white in the picture (sunset, dark room): trust the brightest colour less
   if(!border){const top=Math.max(...white);for(let c=0;c<3;c++)white[c]=Math.max(white[c],top*.62)}
   for(let c=0;c<3;c++)kept[c]=Math.min(1,Math.max(.3,Math.log((black[c]+2)/white[c])/Math.log(.045)));
-  const a={white,black,kept,bw,tint,border,gam:[1,1,1],lift:1,fade:1-Math.min(...kept)};
+  // How sure is it that this print has faded? Weak blacks say so, and so do pink whites, which no daylight makes.
+  const lw=white.map(v=>Math.log(v/255)),pinkness=(lw[0]+lw[2])/2-lw[1],loss=(3-kept[0]-kept[1]-kept[2])/3,ramp=(v,a,b)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};
+  const sure=bw?1:.4+.6*Math.max(ramp(loss,.15,.45),ramp(pinkness,0,.05));
+  // Yellow or blue may only be sunset or shade, and green is never fading, so a little of those is left alone. Pink is always taken out.
+  const ease=(v,td,tg)=>{const m=(v[0]+v[1]+v[2])/3,day=(v[0]-v[2])/2,pink=(v[0]+v[2])/2-v[1],d=day*day*day/(day*day+td*td),p=pink<0?pink*pink*pink/(pink*pink+tg*tg):pink;return[m+p/3+d,m-2*p/3,m+p/3-d]};
+  const sun=1-.85*ramp(pinkness,.01,.06);if(!border&&!bw){ease(lw,.1*sun,.1).forEach((v,c)=>{white[c]=Math.min(255,255*Math.exp(v))});ease(kept,.15*sun,.0001).forEach((v,c)=>{kept[c]=Math.min(1,Math.max(.3,v))})}
+  const a={sure,white,black,kept,bw,tint,border,gam:[1,1,1],lift:1,fade:1-Math.min(...kept)};
   // Where the middle tones land with that correction
   const T=tables(a,1,0,0),sum=[0,0,0];let m=0;const M=new Float64Array(256);
   for(let y=my;y<h-my;y++)for(let x=mx;x<w-mx;x++){const i=(y*w+x)*4,r=T[0][d[i]],g=T[1][d[i+1]],b=T[2][d[i+2]],l=luma(r,g,b);M[l|0]++;
@@ -354,7 +369,7 @@ function analyse(d,w,h){
 
 // One lookup table per colour. strength 0..1.3, warmth -1..1, light -1..1, fix = gains from tapping something white or grey
 function tables(a,strength,warmth,light,fix){
-  return[0,1,2].map(c=>{const T=new Uint8ClampedArray(256),s=Math.min(strength,1.3);
+  return[0,1,2].map(c=>{const T=new Uint8ClampedArray(256),s=strength<1?strength*a.sure:a.sure+(Math.min(strength,1.3)-1)/.3*(1.3-a.sure);
     const W=255-(255-a.white[c])*Math.min(1,s),k=1-(1-a.kept[c])*s*.5,B=Math.pow(Math.max(.002,(a.black[c]*.8)/a.white[c]),1/k)*Math.min(1,s);
     const g=Math.pow(a.gam[c]*a.lift,Math.min(1,s))*Math.pow(2,-light*.8)*Math.pow(2,(c==0?-1:c==2?1:0)*warmth*.4)*(fix?fix.gam[c]:1),f=fix?fix.gain[c]:1;
     for(let i=0;i<256;i++){const v=Math.pow(Math.min(1.2,i*f/W),1/k);const o=Math.pow(Math.min(1,Math.max(0,(v-B)/(1-B))),g);T[i]=Math.round(255*(o+a.fade*Math.min(1,s)*.9*o*(1-o)**3))}
@@ -368,7 +383,7 @@ function neutral(a,strength,warmth,light,rgb){
   return fix}
 
 // Colour strength after the tables. Faded dyes also lose richness, so give a little back, less where colour is already strong
-const richness=(a,s)=>a.bw?0:1+.45*a.fade*Math.min(1.3,s);
+const richness=(a,s)=>a.bw?0:1+.45*a.fade*a.sure*Math.min(1.3,s);
 function paint(d,T,sat,bw){const[R,G,B]=T;
   for(let i=0;i<d.length;i+=4){const r=R[d[i]],g=G[d[i+1]],b=B[d[i+2]],l=.3*r+.59*g+.11*b;
     if(bw){d[i]=d[i+1]=d[i+2]=l;continue}
@@ -420,7 +435,7 @@ const sides=(q,W,H)=>{const l=(a,b)=>Math.hypot((a[0]-b[0])*W,(a[1]-b[1])*H);ret
 
 const $=i=>document.getElementById(i),SAMPLE="sample.jpg",MAX=16e6,FULL=[[0,0],[1,0],[1,1],[0,1]];
 const HINT="Drag the line to compare.",LOOK="If some table shows around the print, tap Crop and drag the corners. ";
-const photos=[];let cur=null,frame=0,busy=false,mode="",job=0,tool="smart";
+const photos=[];let cur=null,seen=false,frame=0,busy=false,mode="",job=0,tool="smart";
 const say=t=>{$("note").textContent=t};
 
 // Heavy work runs beside the page so it never freezes; if that isn't allowed it runs here instead
@@ -481,6 +496,7 @@ async function focus(p){const me=++want;if(!p.b){p.det=null;p.look=p.base;if(p==
 const tab=p=>tables({...p.fix},p.s/100,p.w/100,p.l/100,p.neu),rich=p=>p.bw?0:1+.45*p.fix.fade*Math.min(1.3,p.s/100);
 const bwOn=p=>p.bw&&p.s>0;
 function draw(){frame=0;if(!cur?.px)return;const d=new ImageData(new Uint8ClampedArray(cur.look),cur.px.width,cur.px.height);paint(d.data,tab(cur),rich(cur),bwOn(cur));
+  if(seen)for(let i=0,m=cur.mask;i<m.length;i++)if(m[i]){const j=i*4;d.data[j]=d.data[j]*.3+178;d.data[j+1]=d.data[j+1]*.3+66;d.data[j+2]=d.data[j+2]*.3+110}
   $("after").getContext("2d").putImageData(d,0,0);for(const k of"swl")$(k+"o").textContent=cur[k]}
 const later=()=>{if(!frame)frame=requestAnimationFrame(draw)};
 function box(el,r){const W=$("stage").clientWidth-32,H=Math.max(250,innerHeight*.54),w=Math.min(W,H*r);el.style.width=w+"px";el.style.height=w/r+"px"}
@@ -489,15 +505,16 @@ function lay(){const p=cur;straighten(p);for(const i of["after","before","marks"
   $("before").getContext("2d").putImageData(p.px,0,0);fit();draw();dyes();if(p.b)focus(p);$("b").value=$("bo").textContent=p.b;$("work").hidden=true;autofix(p);$("bw").setAttribute("aria-pressed",p.bw)}
 async function show(p){const me=++job;await big(p);if(me!==job)return;cur=p;setMode("");for(const k of"swl")$(k).value=p[k];lay();split(50);strip()}
 function dyes(){const p=cur;$("dh").textContent=p.bw?"A black and white print":"What is left of the color in this print";
-  $("dp").textContent=p.bw?"The yellow or brown tint is taken out and the contrast brought back. If it was really a color print, turn B&W off.":"Color prints are built from three dyes that fade at different speeds. These are estimates from the photo, compared with a fresh print.";
+  $("dp").textContent=p.bw?"The yellow or brown tint is taken out and the contrast brought back. If it was really a color print, turn B&W off.":"Color prints are built from three dyes that fade at different speeds. These are rough estimates read from the photo, not a lab measurement.";
   $("dyes").innerHTML=p.bw?"":["Cyan","Magenta","Yellow"].map((n,c)=>{const v=Math.round(p.fix.kept[c]*100);return`<div class="dye"><span>${n}</span><div role="img" aria-label="${n} dye about ${v} percent left"><i style="width:${v}%;background:var(--${"cmy"[c]})"></i></div><b>${v}% left</b></div>`}).join("")}
-function strip(){const own=photos.filter(p=>!p.sample),s=$("strip");s.hidden=own.length<2;s.textContent="";
+function strip(){const own=photos.filter(p=>!p.sample),s=$("strip");s.hidden=own.length<2;$("remove").hidden=!cur||!!cur.sample;s.textContent="";
   own.forEach((p,i)=>{const b=document.createElement("button"),c=document.createElement("canvas"),[d,w,h]=p.thumb;c.width=w;c.height=h;const im=new ImageData(new Uint8ClampedArray(d),w,h);paint(im.data,tab(p),rich(p),bwOn(p));c.getContext("2d").putImageData(im,0,0);
     b.setAttribute("aria-label","Print "+(i+1));b.setAttribute("aria-pressed",p===cur);b.append(c);b.onclick=()=>show(p).then(()=>say(HINT));s.append(b)})}
 
 // Modes: "" compare, "tap" pick a white, "trim" crop
 let draft=null;
-function setMode(m){mode=m;$("view").hidden=m==="trim";$("trim").hidden=$("trimtools").hidden=m!=="trim";$("panel").hidden=$("tools").hidden=m==="trim"||m==="mend";$("mendbox").hidden=m!=="mend";$("view").classList.toggle("mend",m==="mend");zoom(1,0,0);
+function showFixes(on){seen=on;$("seen").setAttribute("aria-pressed",on);later()}
+function setMode(m){if(seen)showFixes(false);mode=m;$("view").hidden=m==="trim";$("trim").hidden=$("trimtools").hidden=m!=="trim";$("panel").hidden=$("tools").hidden=m==="trim"||m==="mend";$("mendbox").hidden=m!=="mend";$("view").classList.toggle("mend",m==="mend");zoom(1,0,0);
   $("view").classList.toggle("tap",m==="tap");$("tap").setAttribute("aria-pressed",m==="tap")}
 const grips=[0,1,2,3].map(i=>{const b=document.createElement("button");b.className="grip";b.setAttribute("aria-label",["Top left","Top right","Bottom right","Bottom left"][i]+" corner. Use the arrow keys to move it.");$("trim").append(b);
   let off=null;const move=(x,y)=>{const was=draft[i];draft[i]=[Math.min(1,Math.max(0,x)),Math.min(1,Math.max(0,y))];if(!sound(draft))draft[i]=was;edge()};
@@ -516,6 +533,9 @@ $("full").onclick=()=>{const t=recrop(cur);cur.quad=FULL;study(cur);setMode("");
 $("more").onclick=async()=>{const o=cur;recrop(o);o.quad=draft;study(o);const p={...o,s:100,w:0,l:0,b:0,neu:null,rep:null,undo:[],mask:null,base:null,look:null,from:null,tone:null,det:null,got:null,looking:null,turn:0,bwset:undefined,quad:FULL,orig:null,px:null};study(p);photos.splice(photos.indexOf(o)+1,0,p);await show(p);trim();say("The first print is kept. Now drag the dots around the next one.")};
 $("turn").onclick=()=>{const n=cur.neu;spin(cur);cur.mask=null;cur.turn=(cur.turn+1)%4;study(cur);cur.neu=n;lay();strip()};
 $("bw").onclick=()=>{cur.bw=!cur.bw;cur.bwset=1;$("bw").setAttribute("aria-pressed",cur.bw);draw();dyes();strip()};
+// Take a print off the page and give its memory back
+$("remove").onclick=async()=>{const p=cur;if(busy||p.sample)return;const i=photos.indexOf(p);photos.splice(i,1);const own=photos.filter(o=>!o.sample),next=photos[i]&&!photos[i].sample?photos[i]:own[own.length-1]||photos[0];
+  if(!photos.some(o=>o.src===p.src))URL.revokeObjectURL(p.src);await show(next);p.orig=p.px=p.base=p.look=p.mask=p.from=p.tone=p.det=p.got=p.rep=p.small=p.thumb=null;p.undo=[];say("Removed from this page. The photo on your device is still there.")};
 $("tap").onclick=()=>{if(mode==="tap"){setMode("");say(HINT)}else{setMode("tap");say("Tap something that was white or gray when the print was new: a shirt, a wall, a cloud.")}};
 function pick(e){const r=$("after").getBoundingClientRect(),{width:w,height:h,data:d}=cur.px,X=Math.round((e.clientX-r.left)/r.width*w),Y=Math.round((e.clientY-r.top)/r.height*h),R=Math.max(2,Math.round(w/220)),s=[0,0,0];let n=0;
   for(let y=Math.max(0,Y-R);y<=Math.min(h-1,Y+R);y++)for(let x=Math.max(0,X-R);x<=Math.min(w-1,X+R);x++){const i=(y*w+x)*4;for(let c=0;c<3;c++)s[c]+=d[i+c];n++}
@@ -556,6 +576,7 @@ async function mendOne(p,l){if(p!==cur||!p.px)return;const w=p.px.width,h=p.px.h
 $("auto").onclick=()=>{const p=cur;p.auto=!p.auto;p.undo=[];$("auto").setAttribute("aria-pressed",p.auto);if(p.got){chain=chain.then(()=>{if(p===cur&&p.px)useFix(p,p.auto)});say(p.auto?status(p):"Automatic repair is off for this print.")}else autofix(p)};
 $("mend").onclick=()=>{setMode("mend");$("undo").disabled=!cur.undo.length;say("Anything it missed? Tap a scratch or tear, or rub over small spots. Use Put back if it fixed something it shouldn't have. "+(matchMedia("(pointer:coarse)").matches?"Pinch":"Scroll")+" to zoom.")};
 $("mended").onclick=()=>{chain.then(()=>{setMode("");say(HINT)})};
+$("seen").onclick=()=>{showFixes(!seen);say(seen?cur.mask.includes(1)?"Everything repaired is shown in pink. Check faces and hands, and use Put back on anything it shouldn't have touched.":"Nothing has been repaired on this print.":"Repairs are no longer marked.")};
 $("undo").onclick=()=>{chain=chain.then(()=>{const p=cur,u=p.undo.pop();if(!u)return;if(u.cut)drop(p,u.cut);else put(p,u.add);p.look=p.base;if(p.b)focus(p);else draw();$("undo").disabled=!p.undo.length;say("Undone.")})};
 for(const b of document.querySelectorAll("[data-t]"))b.onclick=()=>{tool=b.dataset.t;for(const o of document.querySelectorAll("[data-t]"))o.setAttribute("aria-pressed",o===b);say({smart:"Tap a scratch or tear, or rub along small spots. Only the damage under your finger is changed.",brush:"Paint over the damage. Everything you paint is replaced.",back:"Rub over a repair to bring the original back."}[tool])};
 $("z").oninput=()=>{$("zo").textContent=$("z").value};

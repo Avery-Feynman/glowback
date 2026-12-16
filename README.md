@@ -4,32 +4,33 @@ Free glow-ups for old photos. Brings back faded color and repairs scratches and 
 
 **Try it: https://avery-feynman.github.io/glowback/**
 
-No account, no ads. Photos are worked on inside your own device and never uploaded.
+No account, no ads. Photos are worked on inside your own device and never uploaded. The page also tells your browser to block connections to any other site.
 
 ![Before and after](share.jpg)
 
 ## Use it
 
 1. Lay the print flat near a window and take a photo of it, or choose one you already have.
-2. Tap **Add prints**. It finds the print, straightens it, corrects the fading and repairs the damage it can find.
+2. Tap **Restore a photo**. It finds the print, straightens it, corrects the fading and repairs the damage it can find.
 3. Drag the line to compare.
 4. Tap **Save photo**.
 
-Want to adjust it? **Tap a white** fixes the color from something that used to be white. **Touch up** repairs a spot it missed or puts the original back. **Fix damage** turns the automatic repair on or off.
+Want to adjust it? **Tap a white** fixes the color from something that used to be white. **Touch up** repairs a spot it missed or puts the original back, and **Show repairs** marks everything it changed. **Fix damage** turns the automatic repair on or off.
 
 To keep it as an app on iPhone, open the link in Safari, tap Share, then **Add to Home Screen**. On Android, choose **Install** or **Add to Home screen** in the browser menu. After that it works offline.
 
 ## How it works
 
-Color prints are made of three dyes that fade at different speeds. Glowback estimates how much of each is left and reverses the loss. A small detector, trained for this app and running on your device, marks scratches, cracks and tears. Each one is then filled by copying nearby parts of the same photo. Nothing generates new faces.
+Color prints are made of three dyes that fade at different speeds. Glowback estimates how much of each is left from the photo itself, judges how sure it is that the print has faded, and reverses the loss to match. The percentages it shows are rough estimates, not measurements. A small detector, trained for this app and running on your device, marks scratches, cracks and tears. Each one is then filled by copying nearby parts of the same photo. Nothing generates new faces.
 
 ## Limits
 
-- Photos with no clear white in them can come out too bright or too cool.
+- It works best on prints that have turned pink or red. Yellowed prints are harder, because it can look the same as warm light: use Warmth, Strength or Tap a white.
+- Photos that haven't faded don't need this, and it will still change them a little.
 - The detector can miss damage, or mark something that isn't damage. Look twice at faces and hands.
 - Large tears look good at normal size and smudgy up close.
 - Deblur helps soft focus, not motion blur.
-- Saved copies leave out the date and location, and very large photos are saved slightly smaller. Keep your originals.
+- Saved copies leave out the date and location, and very large photos are saved smaller: up to 16 megapixels, or 12 when something was repaired or deblurred. Keep your originals.
 
 ## Help test it
 

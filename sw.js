@@ -1,6 +1,6 @@
 // Keeps a copy of the app on the device so it works without signal.
 // Change the version whenever any file changes.
-const CACHE = "glowback-1.0.0";
+const CACHE = "glowback-1.1.0";
 const FILES = ["./", "index.html", "manifest.webmanifest", "sample.jpg", "caveat.woff2", "figtree.woff2", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: "reload"})))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith("glowback-") && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));

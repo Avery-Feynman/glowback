@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'sha256-kGDRgowP1scPXBiqMXbU0hRevpcMdbFIqiy8BEaQruo=' 'sha256-/j6C0dMxjF+fb0+smOKe3nn0hIHgimhCAiDvOg7/Tto='; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'sha256-kGDRgowP1scPXBiqMXbU0hRevpcMdbFIqiy8BEaQruo=' 'sha256-eLlRRBKzHl6g5whCta+5whyxNuj7hJCiHsw1t5WLHgE='; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Glowback: free old photo restoration</title>
 <meta name="description" content="Restore the photograph. Preserve the memory. For free. Glowback brings back faded color and repairs scratches and tears. No account, and your photos stay on your device.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -208,7 +208,7 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
 <figure id="fig"><div id="figd" style="display:grid;gap:18px"></div><figcaption>What’s left of the color in the beach photo. These are rough estimates read from the photo, not a lab measurement.</figcaption></figure></section>
 <section id="know" class="s"><div><h3>Nothing is invented</h3><p>No new faces are drawn. The repair can still miss damage, or mark something that isn’t damage, so turn on Show repairs and check faces and hands.</p></div><div><h3>Photographing a print</h3><p>Lay it flat near a window, out of direct sun, with the flash off. Use a plain table, and hold the phone straight above it.</p></div><div><h3>Keep your originals</h3><p>Saved copies leave out the date and location, and very large photos come out smaller. Never throw away the print.</p></div><div><h3>Keep it on your phone</h3><p id="add"></p></div></section>
 <section id="contact"><a class="mail" aria-label="Email us at averyfeynman@gmail.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg><span>averyfeynman@gmail.com</span></a></section>
-<footer><span id="ver">Version 1.2.2</span><span>Example photos: Russell Lee (Library of Congress), US National Archives and Chang Tsai, public domain.</span></footer>
+<footer><span id="ver">Version 1.2.3</span><span>Example photos: Russell Lee (Library of Congress), US National Archives and Chang Tsai, public domain.</span></footer>
 </div>
 <dialog id="pack" aria-labelledby="pt"><form method="dialog"><div class="pic"><canvas id="pv" role="img" aria-label="Preview of the restored photo"></canvas></div><div class="set"><h2 id="pt">Export your photo</h2>
 <div class="opt"><span id="o1">Format</span><div class="seg" role="group" aria-labelledby="o1"><button type="button" data-x="type" data-v="jpeg" aria-pressed="true">JPEG</button><button type="button" data-x="type" data-v="png" aria-pressed="false">PNG</button></div></div>
@@ -573,7 +573,7 @@ async function add(name,src,sample){const img=await load(src),c=sized(img,420,2e
   p.small=pixels(c);p.W=img.naturalWidth;p.H=img.naturalHeight;p.found=sample?null:findPrint(p.small.data,c.width,c.height);p.quad=p.found||FULL;study(p);p.was=snap(p);photos.push(p);return p}
 // Only the photo on screen keeps a large copy, so a whole album does not fill the phone's memory
 async function big(p){if(p.orig)return;const c=sized(await load(p.src),1700,2.4e6);for(const o of photos)if(o!==p){stow(o);o.orig=o.px=o.base=o.look=o.mask=o.from=o.tone=o.det=null}p.orig=pixels(c);c.width=c.height=1}
-function straighten(p){const{q,w,h}=cut(p.orig,p,1.7e6);p.px=new ImageData(flatten(p.orig.data,p.orig.width,p.orig.height,q,w,h),w,h);open(p)}
+function straighten(p){stow(p);const{q,w,h}=cut(p.orig,p,1.7e6);p.px=new ImageData(flatten(p.orig.data,p.orig.width,p.orig.height,q,w,h),w,h);open(p)}
 
 // Repairs: for every damaged pixel, where its replacement is copied from and how much to shift its tone
 function open(p){const n=p.px.width*p.px.height;p.mask=new Uint8Array(n);p.from=new Int32Array(n);p.tone=new Float32Array(n*3);p.base=new Uint8ClampedArray(p.px.data);p.det=null;

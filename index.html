@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'sha256-kGDRgowP1scPXBiqMXbU0hRevpcMdbFIqiy8BEaQruo=' 'sha256-eLlRRBKzHl6g5whCta+5whyxNuj7hJCiHsw1t5WLHgE='; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'sha256-kGDRgowP1scPXBiqMXbU0hRevpcMdbFIqiy8BEaQruo=' 'sha256-xExdjCpWfy/WiFPp3gszw7aZ41Wkx3qJ2drpqupiCQ0='; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Glowback: free old photo restoration</title>
 <meta name="description" content="Restore the photograph. Preserve the memory. For free. Glowback brings back faded color and repairs scratches and tears. No account, and your photos stay on your device.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -207,8 +207,8 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
 <section id="why" class="s"><div><h2>Some memories deserve a second life</h2><p>Color prints are made of three dyes: cyan, magenta and yellow. They fade at different speeds, which is why so many photos from the 1970s have turned pink. Glowback estimates how much of each dye is left and puts back what is missing.</p><p>Then it looks for scratches, cracks and tears, and fills each one by copying nearby parts of the same photo.</p></div>
 <figure id="fig"><div id="figd" style="display:grid;gap:18px"></div><figcaption>What’s left of the color in the beach photo. These are rough estimates read from the photo, not a lab measurement.</figcaption></figure></section>
 <section id="know" class="s"><div><h3>Nothing is invented</h3><p>No new faces are drawn. The repair can still miss damage, or mark something that isn’t damage, so turn on Show repairs and check faces and hands.</p></div><div><h3>Photographing a print</h3><p>Lay it flat near a window, out of direct sun, with the flash off. Use a plain table, and hold the phone straight above it.</p></div><div><h3>Keep your originals</h3><p>Saved copies leave out the date and location, and very large photos come out smaller. Never throw away the print.</p></div><div><h3>Keep it on your phone</h3><p id="add"></p></div></section>
-<section id="contact"><a class="mail" aria-label="Email us at averyfeynman@gmail.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg><span>averyfeynman@gmail.com</span></a></section>
-<footer><span id="ver">Version 1.2.4</span><span>Example photos: Russell Lee (Library of Congress), US National Archives and Chang Tsai, public domain.</span></footer>
+<section id="contact"><a class="mail" aria-label="Email us at hello@feynmanstudio.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg><span>hello@feynmanstudio.com</span></a></section>
+<footer><span id="ver">Version 1.2.5</span><span>Example photos: Russell Lee (Library of Congress), US National Archives and Chang Tsai, public domain.</span></footer>
 </div>
 <dialog id="pack" aria-labelledby="pt"><form method="dialog"><div class="pic"><canvas id="pv" role="img" aria-label="Preview of the restored photo"></canvas></div><div class="set"><h2 id="pt">Export your photo</h2>
 <div class="opt"><span id="o1">Format</span><div class="seg" role="group" aria-labelledby="o1"><button type="button" data-x="type" data-v="jpeg" aria-pressed="true">JPEG</button><button type="button" data-x="type" data-v="png" aria-pressed="false">PNG</button></div></div>
@@ -796,7 +796,7 @@ new ResizeObserver(fit).observe($("stage"));addEventListener("resize",fit);
 const home=matchMedia("(display-mode:standalone)").matches||navigator.standalone,ios=/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 $("add").textContent=home?"It’s on your Home Screen, so it works without a connection.":ios?"In Safari, tap Share, then Add to Home Screen. It then opens like an app and works without a connection.":"Open your browser’s menu and choose Install or Add to Home screen. It then works without a connection.";
 if(WEB&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-for(const a of all$(".mail"))a.href="mailto:averyfeynman@gmail.com?subject="+encodeURIComponent("Glowback "+$("ver").textContent);
+for(const a of all$(".mail"))a.href="mailto:hello@feynmanstudio.com?subject="+encodeURIComponent("Glowback "+$("ver").textContent);
 // One opening move: the line crosses the first example to show what the app does
 (async()=>{for(const[src,name,set]of SAMPLES)try{const p=await add(name,src,true);Object.assign(p,set);p.was=snap(p);
   if(src===SAMPLES[1][0])$("figd").innerHTML=bars(p.fix.kept);if(cur){if(cur.sample)strip();continue}

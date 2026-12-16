@@ -1,6 +1,6 @@
 // Keeps a copy of the app on the device so it works without signal.
 // Change the version whenever any file changes.
-const CACHE = "glowback-1.2.4";
+const CACHE = "glowback-1.2.5";
 const FRESH = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 // These are large and rarely change. ?h= is the start of the file's SHA-256, so a copy already on the device is reused, and a wrong one never is.
 const KEEP = ["family.jpg?h=90765874d81f", "sample.jpg?h=258ee3193592", "portrait.jpg?h=e8ada846ed79", "boat.jpg?h=a3c36d08d2fd", "hotels.jpg?h=085fd8488ded", "detector.js?h=49c42ab52525", "serif.woff2?h=c9e2c9ebf73e", "figtree.woff2?h=4ba7d3d09669", "mono.woff2?h=7eb3f237a5a8"];

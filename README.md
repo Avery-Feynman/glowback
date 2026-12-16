@@ -36,7 +36,7 @@ Color prints are made of three dyes that fade at different speeds. Glowback esti
 
 ## Help test it
 
-Email averyfeynman@gmail.com about photos that look wrong, or that won't open or save, with your phone model and browser.
+Email hello@feynmanstudio.com about photos that look wrong, or that won't open or save, with your phone model and browser.
 
 ## Files
 

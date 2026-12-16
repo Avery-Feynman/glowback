@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'sha256-i2cnhlL/whjr8n5S4gHaYbz2IiK4SCUpTEoE2xAWmv4=' 'sha256-sPLaFie6sbo9wAzUObgSNWUAq7WnkMY+CHYbs/WLe14='; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'sha256-RRSn8EJT1pELfVtTZwxDIwy3SCvzFoG5kgbMowfZbQA=' 'sha256-ZZBkPoeyxatGmvm63J5wcEzuYXExYfHWbrMh6V5FaY4='; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Glowback: free old photo restoration</title>
-<meta name="description" content="Restore the photograph, preserve the memory. Free glow-ups for old photos: brings back faded color and repairs scratches and tears. No account, and your photos stay on your device.">
+<meta name="description" content="Restore the photograph. Preserve the memory. For free. Glowback brings back faded color and repairs scratches and tears. No account, and your photos stay on your device.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#121110"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Glowback"><meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta property="og:title" content="Glowback"><meta property="og:description" content="Free glow-ups for old photos. Your photos stay on your device."><meta property="og:image" content="https://avery-feynman.github.io/glowback/share.jpg"><meta property="og:url" content="https://avery-feynman.github.io/glowback/"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Glowback"><meta property="og:description" content="Restore the photograph. Preserve the memory. For free. Your photos stay on your device."><meta property="og:image" content="https://avery-feynman.github.io/glowback/share.jpg"><meta property="og:url" content="https://avery-feynman.github.io/glowback/"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 @font-face{font-family:"Instrument Serif";src:url(serif.woff2) format("woff2");font-display:swap}@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}@font-face{font-family:"IBM Plex Mono";src:url(mono.woff2) format("woff2");font-display:swap}
@@ -133,7 +133,7 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
  /* start: words on the left, the photograph on the right */
  [data-mode=start] #app{min-height:calc(100svh - var(--top));display:grid;grid-template:"say pic" minmax(0,1fr) "say cap" auto "say film" auto/minmax(360px,5fr) minmax(0,7fr);max-width:1560px;margin:auto;padding-bottom:26px}
  [data-mode=start] #stage{grid-area:pic;height:auto;min-height:420px;margin:30px 28px 0 0;align-items:end}[data-mode=start] #note{grid-area:cap}[data-mode=start] #film{grid-area:film}[data-mode=start] #strip{justify-content:center}
- #start{grid-area:say;align-self:center;padding:24px 40px 24px clamp(28px,4vw,72px)}#start h1{font-size:clamp(44px,min(5.1vw,9.6svh),84px);line-height:.98}#start p{font-size:18px;margin-top:22px}#start .go{display:flex;align-items:center;gap:10px;margin-top:30px}#start .fine{font-size:15px;justify-content:start;margin-top:22px}#start .btn.gold{min-height:54px;padding:0 26px;font-size:17px}
+ #start{grid-area:say;align-self:center;padding:24px 40px 24px clamp(28px,4vw,72px)}#start h1{font-size:clamp(34px,min(4.1vw,9.6svh),60px);line-height:1.04}#start p{font-size:18px;margin-top:22px}#start .go{display:flex;align-items:center;gap:10px;margin-top:30px}#start .fine{font-size:15px;justify-content:start;margin-top:22px}#start .btn.gold{min-height:54px;padding:0 26px;font-size:17px}
  /* edit */
  [data-mode=edit] #app{display:grid;grid-template:"nav panel" auto "pic panel" minmax(0,1fr) "cap panel" auto "tools panel" auto "film panel" auto/minmax(0,1fr) 336px;transition:grid-template-columns var(--ease)}[data-mode=edit].slim #app{grid-template-columns:minmax(0,1fr) 0}.slim #panel{visibility:hidden;padding-inline:0}
  #nav{grid-area:nav;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 0 4px;font-size:14px}#count{color:var(--mute);margin-left:12px}
@@ -181,7 +181,7 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
 <p id="note" role="status"></p>
 <div id="tools" class="e"><div><button class="sq" id="orig" aria-label="Hold to see the original"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></svg></button><button class="sq" id="cmp" aria-pressed="true" aria-label="Before and after line"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500v17M9 6H4.500v12H9M15 6h4.500v12H15"/></svg></button></div><div><button class="sq" id="out1" aria-label="Zoom out"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 12h13"/></svg></button><button class="sq" id="pc" aria-label="Back to full view">100%</button><button class="sq" id="in1" aria-label="Zoom in"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500v13M5.500 12h13"/></svg></button></div><div><button class="sq" id="focus" aria-pressed="false" aria-label="Show only the photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500H4.500V9M15 4.500h4.500V9M9 19.500H4.500V15M15 19.500h4.500V15"/></svg></button></div></div>
 <div id="film"><div id="strip" role="group" aria-label="Photos"><label for="file" class="e" aria-label="Add photos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500v13M5.500 12h13"/></svg></label></div></div>
-<section id="start" class="s"><h1><span>Restore the photograph.</span><span>Preserve the memory.</span></h1><p>Old prints fade, crack and turn pink. Glowback brings back the color and repairs the scratches and tears. It’s free, and nobody’s face gets redrawn.</p>
+<section id="start" class="s"><h1><span>Restore the photograph.</span><span>Preserve the memory.</span><span>For free.</span></h1><p>Old prints fade, crack and turn pink. Glowback brings back the color and repairs the scratches and tears. It never draws new faces.</p>
 <div class="go"><label for="file" class="btn gold">Restore a photo</label><button class="btn gold" id="mine" hidden>Back to your photos</button><button class="btn plain" id="try">Try it on this one</button></div>
 <p class="fine"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.500" y="10.500" width="13" height="9.500" rx="2"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/></svg>No account. Your photos never leave your device.</p></section>
 <section id="panel" class="e" aria-label="Tools"><button id="grab" aria-label="Hide the tools" aria-expanded="true"></button>
@@ -208,7 +208,7 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
 <figure id="fig"><div id="figd" style="display:grid;gap:18px"></div><figcaption>What’s left of the color in the beach photo. These are rough estimates read from the photo, not a lab measurement.</figcaption></figure></section>
 <section id="know" class="s"><div><h3>Nothing is invented</h3><p>No new faces are drawn. The repair can still miss damage, or mark something that isn’t damage, so turn on Show repairs and check faces and hands.</p></div><div><h3>Photographing a print</h3><p>Lay it flat near a window, out of direct sun, with the flash off. Use a plain table, and hold the phone straight above it.</p></div><div><h3>Keep your originals</h3><p>Saved copies leave out the date and location, and very large photos come out smaller. Never throw away the print.</p></div><div><h3>Keep it on your phone</h3><p id="add"></p></div></section>
 <section id="contact"><a class="mail" aria-label="Email us at averyfeynman@gmail.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg><span>averyfeynman@gmail.com</span></a></section>
-<footer><span id="ver">Version 1.2.0</span><span>Example photos: US National Archives and Chang Tsai, public domain.</span></footer>
+<footer><span id="ver">Version 1.2.1</span><span>Example photos: Russell Lee (Library of Congress), US National Archives and Chang Tsai, public domain.</span></footer>
 </div>
 <dialog id="pack" aria-labelledby="pt"><form method="dialog"><div class="pic"><canvas id="pv" role="img" aria-label="Preview of the restored photo"></canvas></div><div class="set"><h2 id="pt">Export your photo</h2>
 <div class="opt"><span id="o1">Format</span><div class="seg" role="group" aria-labelledby="o1"><button type="button" data-x="type" data-v="jpeg" aria-pressed="true">JPEG</button><button type="button" data-x="type" data-v="png" aria-pressed="false">PNG</button></div></div>
@@ -388,6 +388,9 @@ function find(d,w,h){const L=Math.max(w,h),k=Math.min(1,1300/L),W=Math.round(w*k
     if(t<.16||left>Math.max(7,step*.24))return null;
     // a large bare patch really is bare paper
     if(N>200&&N/D.length>1.6&&bare<N*.62)return null;
+    // Pale skin, a white dress or a sunlit arm can pass every test above, so anything large also needs the detector to be sure all over.
+    // A mark left unrepaired is easy to fix by hand; a face that gets replaced is not.
+    if(N>250){let p=0;for(const j of c)p+=P[j];if(p/N<(N/D.length>3?.85:.8))return null}
     sx/=N;sy/=N;const u=sxx/N-sx*sx,v=syy/N-sy*sy,z=sxy/N-sx*sy,e=(u+v)/2,f=Math.sqrt((u-v)**2/4+z*z);return{c,x:sx,y:sy,N,long:Math.sqrt(12*(e+f)),thin:Math.sqrt(12*Math.max(0,e-f)+1),t}}
   const parts=[];
   // A clump that fails may be a crack stuck to something pale beside it: keep only its surest parts and judge them one by one
@@ -539,7 +542,7 @@ const sides=(q,W,H)=>{const l=(a,b)=>Math.hypot((a[0]-b[0])*W,(a[1]-b[1])*H);ret
 const WEB=true;
 const $=i=>document.getElementById(i),all$=q=>[...document.querySelectorAll(q)],MAX=16e6,FULL=[[0,0],[1,0],[1,1],[0,1]],body=document.body,press=(el,on,a="aria-pressed")=>el.setAttribute(a,!!on);
 const calm=matchMedia("(prefers-reduced-motion:reduce)"),fade=(el,from,ms)=>{if(!calm.matches&&el.animate)el.animate([{opacity:from},{opacity:1}],{duration:ms,easing:"ease-out"})};
-const HINT="Drag the line to compare.",SAMPLES=[["sample.jpg", "Luquillo Beach, Puerto Rico, 1970s", {}], ["portrait.jpg", "Studio portrait, Taiwan, 1920s", {"bw": true, "bwset": 1}], ["boat.jpg", "Boat launch, Puerto Rico, 1970s", {}], ["hotels.jpg", "Beachfront, Puerto Rico, 1970s", {}]];
+const HINT="Drag the line to compare.",SAMPLES=[["family.jpg", "Homestead family, New Mexico, 1940", {}], ["sample.jpg", "Luquillo Beach, Puerto Rico, 1970s", {}], ["portrait.jpg", "Studio portrait, Taiwan, 1920s", {"bw": true, "bwset": 1}], ["boat.jpg", "Boat launch, Puerto Rico, 1970s", {}], ["hotels.jpg", "Beachfront, Puerto Rico, 1970s", {}]];
 const SET={s:100,w:0,l:0,b:0},KEYS=Object.keys(SET),LIMIT=30;
 const photos=[];let cur=null,seen=false,frame=0,busy=false,loading=false,mode="",tab="restore",job=0,saver=null,tool="smart",away=false,tried=false,last=null;
 const say=t=>{$("note").textContent=t},work=t=>{if(t){body.dataset.busy=1;say(t)}else delete body.dataset.busy};
@@ -794,7 +797,7 @@ if(WEB&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").c
 for(const a of all$(".mail"))a.href="mailto:averyfeynman@gmail.com?subject="+encodeURIComponent("Glowback "+$("ver").textContent);
 // One opening move: the line crosses the first example to show what the app does
 (async()=>{for(const[src,name,set]of SAMPLES)try{const p=await add(name,src,true);Object.assign(p,set);p.was=snap(p);
-  if(src===SAMPLES[0][0])$("figd").innerHTML=bars(p.fix.kept);if(cur){if(cur.sample)strip();continue}
+  if(src===SAMPLES[1][0])$("figd").innerHTML=bars(p.fix.kept);if(cur){if(cur.sample)strip();continue}
   await show(p);if(!calm.matches&&cur===p){const t0=performance.now(),move=t=>{const q=Math.min(1,Math.max(0,(t-t0-300)/1400)),e=1-Math.pow(1-q,3);split(92-42*e);sweep=q<1?requestAnimationFrame(move):0};split(92);sweep=requestAnimationFrame(move)}}catch(_){}})();
 
 }

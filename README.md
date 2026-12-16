@@ -1,8 +1,8 @@
 # Glowback
 
-**Restore the photograph. Preserve the memory.**
+**Restore the photograph. Preserve the memory. For free.**
 
-Free glow-ups for old photos. Brings back faded color and repairs scratches and tears.
+Brings back faded color and repairs scratches and tears.
 
 **Try it: https://avery-feynman.github.io/glowback/**
 
@@ -46,6 +46,7 @@ Plain HTML and JavaScript with no build step: `index.html` is the whole app and 
 
 Example photos, all public domain:
 
+- [Homestead family, New Mexico, October 1940](https://commons.wikimedia.org/wiki/File:Jack_Whinery,_homesteader,_and_his_family,_Pie_Town,_New_Mexico,_1a34098u.tif), by Russell Lee for the Farm Security Administration, Library of Congress. Cropped to leave out the slide mount.
 - Puerto Rico in the 1970s, from the EPA's Documerica project, US National Archives: [Luquillo Beach](https://commons.wikimedia.org/wiki/File:LUGUILLO_BEACH_-_NARA_-_546413.jpg), [boat launch](https://commons.wikimedia.org/wiki/File:BOAT_LAUNCHING_FROM_LUGUILLO_BEACH_-_NARA_-_546397.jpg), [beachfront](https://commons.wikimedia.org/wiki/File:LUGUILLO_BEACH_-_NARA_-_546408.jpg)
 - [Studio portrait, 1920s](https://commons.wikimedia.org/wiki/File:Woman_in_Pongee_clothes_1920s.jpg), by Chang Tsai (張才)
 

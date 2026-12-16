@@ -1,7 +1,7 @@
 {
   "name": "Glowback",
   "short_name": "Glowback",
-  "description": "Restore the photograph. Preserve the memory. Free.",
+  "description": "Restore the photograph. Preserve the memory. For free.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

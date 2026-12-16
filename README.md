@@ -48,7 +48,7 @@ Email hello@feynmanstudio.com about photos that look wrong, or that won't open o
 
 ## Files
 
-Plain HTML and JavaScript, no frameworks. `index.html` holds all the code, `detector.js` holds only the damage detector's trained numbers, and `sw.js` makes it work offline. `color-1.bin` to `color-3.bin` are the color model cut in three, `enlarge.onnx` is the enlarging model, and `ort.*` is [ONNX Runtime Web](https://onnxruntime.ai/) 1.31.1, which runs both. `bus-color.webp` is the color this app gave the school bus example. `repairs.bin` holds the repairs it found in the examples, so if the detector or an example photo changes, it has to be made again.
+Plain HTML and JavaScript, no frameworks. `index.html` holds all the code, `detector.js` holds only the damage detector's trained numbers, and `sw.js` makes it work offline. `color-1.bin` to `color-3.bin` are the color model cut in three, `enlarge.onnx` is the enlarging model, and `ort.*` is [ONNX Runtime Web](https://onnxruntime.ai/) 1.31.1, which runs both. The `-color.webp` files are the colors this app gave the black and white examples. `repairs.bin` holds the repairs it found in the examples, so if the detector or an example photo changes, it has to be made again.
 
 If you edit it yourself:
 
@@ -61,6 +61,7 @@ If you edit it yourself:
 Example photos, all public domain:
 
 - [School bus, Rupert, Idaho, July 1942](https://www.loc.gov/pictures/item/2017819579/), by Russell Lee for the Farm Security Administration, Library of Congress. Cropped to leave out the film edge.
+- Also for the Farm Security Administration and Office of War Information, Library of Congress, each cropped to leave out the film edge: [grandmother and her quilt](https://www.loc.gov/pictures/item/2017759614/), Kern County, California, February 1936, by Dorothea Lange; [boys at the carnival](https://www.loc.gov/pictures/item/2017759991/), Roswell, New Mexico, April 1936, [Sergeant Franklin Williams with his family](https://www.loc.gov/pictures/item/2017829596/), Baltimore, March 1942, and [a singing game](https://www.loc.gov/pictures/item/2017774954/), West Virginia, December 1941, by Arthur Rothstein; [young couple dancing](https://www.loc.gov/pictures/item/2017785620/), San Angelo, Texas, March 1940, and [doll buggies](https://www.loc.gov/pictures/item/2017743925/), Caldwell, Idaho, summer 1941, by Russell Lee
 - [Homestead family, New Mexico, October 1940](https://commons.wikimedia.org/wiki/File:Jack_Whinery,_homesteader,_and_his_family,_Pie_Town,_New_Mexico,_1a34098u.tif), by Russell Lee for the Farm Security Administration, Library of Congress. Cropped to leave out the slide mount.
 - Puerto Rico in the 1970s, from the EPA's Documerica project, US National Archives: [Luquillo Beach](https://commons.wikimedia.org/wiki/File:LUGUILLO_BEACH_-_NARA_-_546413.jpg), [boat launch](https://commons.wikimedia.org/wiki/File:BOAT_LAUNCHING_FROM_LUGUILLO_BEACH_-_NARA_-_546397.jpg), [beachfront](https://commons.wikimedia.org/wiki/File:LUGUILLO_BEACH_-_NARA_-_546408.jpg)
 - [Studio portrait, 1920s](https://commons.wikimedia.org/wiki/File:Woman_in_Pongee_clothes_1920s.jpg), by Chang Tsai (張才)

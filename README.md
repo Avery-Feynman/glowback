@@ -4,7 +4,7 @@
 
 Brings back faded color and repairs scratches and tears.
 
-**Try it: https://avery-feynman.github.io/glowback/**
+**Try it: https://glowback.feynmanstudio.com/**
 
 No account, no ads. Photos are worked on inside your own device and never uploaded. The page also tells your browser to block connections to any other site.
 

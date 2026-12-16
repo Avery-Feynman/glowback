@@ -1,5 +1,7 @@
 # Glowback
 
+**Restore the photograph. Preserve the memory.**
+
 Free glow-ups for old photos. Brings back faded color and repairs scratches and tears.
 
 **Try it: https://avery-feynman.github.io/glowback/**
@@ -13,9 +15,9 @@ No account, no ads. Photos are worked on inside your own device and never upload
 1. Lay the print flat near a window and take a photo of it, or choose one you already have.
 2. Tap **Restore a photo**. It finds the print, straightens it, corrects the fading and repairs the damage it can find.
 3. Drag the line to compare.
-4. Tap **Save photo**.
+4. Tap **Export**, then **Save photo**. You can pick JPEG or PNG, full size or a smaller copy for sharing.
 
-Want to adjust it? **Tap a white** fixes the color from something that used to be white. **Touch up** repairs a spot it missed or puts the original back, and **Show repairs** marks everything it changed. **Fix damage** turns the automatic repair on or off.
+Want to adjust it? The tools are in four groups. **Crop** straightens and rotates, or pulls another print out of the same photo. **Restore** holds Strength, Tap a white and black and white. **Repair** turns the automatic repair on or off, shows what it changed, and lets you touch up by hand. **Adjust** holds Warmth, Light and Deblur. Undo and redo are at the top.
 
 To keep it as an app on iPhone, open the link in Safari, tap Share, then **Add to Home Screen**. On Android, choose **Install** or **Add to Home screen** in the browser menu. After that it works offline.
 
@@ -34,7 +36,7 @@ Color prints are made of three dyes that fade at different speeds. Glowback esti
 
 ## Help test it
 
-Report problems under [Issues](https://github.com/Avery-Feynman/glowback/issues), with your phone model and browser. Issues are public, so only attach photos you're happy for anyone to see.
+Email averyfeynman@gmail.com about photos that look wrong, or that won't open or save, with your phone model and browser.
 
 ## Files
 
@@ -42,4 +44,9 @@ Plain HTML and JavaScript with no build step: `index.html` is the whole app and 
 
 ## Credits
 
-Example photo: Luquillo Beach, Puerto Rico, 1970s, from the EPA's Documerica project. Public domain, US National Archives, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:LUGUILLO_BEACH_-_NARA_-_546413.jpg). Fonts: Caveat and Figtree, under the SIL Open Font License (`FONT-LICENSES.txt`).
+Example photos, all public domain:
+
+- Puerto Rico in the 1970s, from the EPA's Documerica project, US National Archives: [Luquillo Beach](https://commons.wikimedia.org/wiki/File:LUGUILLO_BEACH_-_NARA_-_546413.jpg), [boat launch](https://commons.wikimedia.org/wiki/File:BOAT_LAUNCHING_FROM_LUGUILLO_BEACH_-_NARA_-_546397.jpg), [beachfront](https://commons.wikimedia.org/wiki/File:LUGUILLO_BEACH_-_NARA_-_546408.jpg)
+- [Studio portrait, 1920s](https://commons.wikimedia.org/wiki/File:Woman_in_Pongee_clothes_1920s.jpg), by Chang Tsai (張才)
+
+Fonts: Instrument Serif, Figtree and IBM Plex Mono, under the SIL Open Font License (`FONT-LICENSES.txt`).

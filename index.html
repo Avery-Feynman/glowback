@@ -1,118 +1,221 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'sha256-i2cnhlL/whjr8n5S4gHaYbz2IiK4SCUpTEoE2xAWmv4=' 'sha256-Kziqvn3UX7Tu7pjTTlhggOJiFtfXcH3lrHgcNuGYQ8g='; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Glowback: free old photo fixer</title>
-<meta name="description" content="Free glow-ups for old photos. Brings back faded color and repairs scratches and tears. No account, works offline, and your photos stay on your device.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'sha256-i2cnhlL/whjr8n5S4gHaYbz2IiK4SCUpTEoE2xAWmv4=' 'sha256-sPLaFie6sbo9wAzUObgSNWUAq7WnkMY+CHYbs/WLe14='; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Glowback: free old photo restoration</title>
+<meta name="description" content="Restore the photograph, preserve the memory. Free glow-ups for old photos: brings back faded color and repairs scratches and tears. No account, and your photos stay on your device.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#2d2c2b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Glowback"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#121110"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Glowback"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta property="og:title" content="Glowback"><meta property="og:description" content="Free glow-ups for old photos. Your photos stay on your device."><meta property="og:image" content="https://avery-feynman.github.io/glowback/share.jpg"><meta property="og:url" content="https://avery-feynman.github.io/glowback/"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
-@font-face{font-family:Caveat;src:url(caveat.woff2) format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-/* A black album page: white pencil title, photo corners, and the three dyes as the only colours */
-:root{color-scheme:dark;--bg:#2d2c2b;--deep:#201f1e;--line:#55524e;--ink:#f6f3ee;--soft:#c6c0b7;--c:#3fc4e8;--m:#ff5f9e;--y:#f8d24a}
+@font-face{font-family:"Instrument Serif";src:url(serif.woff2) format("woff2");font-display:swap}@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}@font-face{font-family:"IBM Plex Mono";src:url(mono.woff2) format("woff2");font-display:swap}
+/* Warm Obsidian: a quiet room for looking at photographs. Gold marks the one thing to press or the tool in use, nothing else. */
+:root{color-scheme:dark;--bg:#121110;--deep:#0c0b0a;--panel:#1b1917;--raise:#26221e;--line:#38322c;--gold:#c8ac84;--text:#f2ede5;--dim:#a69b8d;--mute:#786f64;--good:#8ca58d;--hurt:#b77b65;
+ --ease:.2s cubic-bezier(.2,.7,.3,1);--top:calc(56px + env(safe-area-inset-top));--gut:max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-button,input{font:inherit;color:inherit}
-button,.pick{min-height:46px;padding:0 18px;border:0;border-radius:8px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-:focus-visible,.pick:focus-within{outline:3px solid var(--c);outline-offset:2px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;min-height:100svh}
+button,input{font:inherit;color:inherit}button,label[for=file]{cursor:pointer}
+h1,h2,h3,p,figure{margin:0}h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.012em;text-wrap:balance}p{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<style>
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;max-width:1240px;margin:auto}
-h1{font:700 38px/.95 Caveat,cursive;margin:0;white-space:nowrap}#tag{margin:5px 0 0;font-size:14px;line-height:1.3;color:var(--soft)}
-.pick{background:var(--ink);color:#201f1e;position:relative;white-space:nowrap}
-.pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
-main{max-width:1240px;margin:auto}
-#stage{background:var(--deep);display:grid;place-items:center;padding:22px 16px;user-select:none;-webkit-user-select:none}
-#view{--x:50%;position:relative;line-height:0;cursor:ew-resize;touch-action:pan-y;box-shadow:0 3px 14px #0009}
-#view canvas{display:block;width:100%;height:100%}
-#before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-#bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff}
-#knob{position:absolute;left:50%;bottom:16px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fff;color:#201f1e;padding:0;min-height:0;cursor:ew-resize}
-.tag{position:absolute;top:12px;line-height:1;font-size:14px;padding:7px 10px;border-radius:5px;background:#201f1ecc;pointer-events:none}
-.tag:nth-of-type(1){left:26px}.tag:nth-of-type(2){right:26px}
-.mount{position:absolute;width:34px;height:34px;background:linear-gradient(135deg,#f6f3ee,#cfc9bf);clip-path:polygon(0 0,100% 0,0 100%);pointer-events:none;z-index:2}
-.mount:nth-of-type(1){left:-7px;top:-7px}.mount:nth-of-type(2){right:-7px;top:-7px;rotate:90deg}.mount:nth-of-type(3){right:-7px;bottom:-7px;rotate:180deg}.mount:nth-of-type(4){left:-7px;bottom:-7px;rotate:270deg}
-#pan{width:100%;height:100%;position:relative;transform-origin:0 0}#marks{position:absolute;inset:0;opacity:.6;pointer-events:none}
-#work{position:absolute;left:50%;top:50%;translate:-50% -50%;line-height:1.2;white-space:nowrap;padding:12px 16px;border-radius:8px;background:#201f1ee6;pointer-events:none;z-index:3}
-#view.tap,#view.mend{cursor:crosshair}#view:is(.tap,.mend) :is(#before,#bar,.tag){display:none}#view.mend{overflow:hidden;touch-action:none}#view.mend .mount{display:none}
-#trim{position:relative;line-height:0;touch-action:none}
-#trim canvas{display:block;width:100%;height:100%}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;letter-spacing:-.01em}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.btn{min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:11px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--raise);white-space:nowrap;transition:background var(--ease),border-color var(--ease),opacity var(--ease)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1a1611}.btn.plain{background:none;border-color:#0000;color:var(--dim)}
+.btn:disabled,.sq:disabled{opacity:.36;cursor:default}
+.sq{width:44px;height:44px;border:0;border-radius:11px;background:none;display:grid;place-items:center;padding:0;flex:none;color:var(--text);transition:background var(--ease),color var(--ease),opacity var(--ease)}
+.sq[aria-pressed=true]{color:var(--gold)}
+@media(hover:hover){.btn:hover:not(:disabled){background:#312b26}.btn.gold:hover:not(:disabled){background:#d6bd98}.btn.plain:hover{background:none;color:var(--text)}.sq:hover:not(:disabled){background:var(--raise)}}
+
+header{position:relative;z-index:5;display:flex;align-items:center;gap:2px;height:var(--top);padding:env(safe-area-inset-top) calc(var(--gut) - 6px) 0 var(--gut)}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto;min-height:44px;color:inherit;text-decoration:none;font:400 27px/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}.brand svg{width:27px;height:27px;stroke-width:1.4;color:var(--gold)}
+.what,.safe,#save,#side{display:none}
+#menu{position:absolute;right:var(--gut);top:calc(100% - 2px);min-width:216px;padding:6px;border-radius:16px;border:1px solid var(--line);background:var(--raise);box-shadow:0 16px 40px #0007}
+#menu>*{display:flex;align-items:center;width:100%;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:none;color:inherit;text-decoration:none;text-align:left}#menu>*:hover{background:#312b26}
+#file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+body:has(#file:focus-visible) label[for=file]{outline:2px solid var(--gold);outline-offset:2px}
+[data-mode=edit] .s,[data-mode=start] .e{display:none!important}
+
+/* The photograph */
+#app{display:flex;flex-direction:column}
+#nav,.arrow{display:none}
+#stage{position:relative;display:grid;place-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;margin:0 var(--gut);height:min(64vw,46svh);flex:none}
+#stage.near,[data-tool=mend] #stage,[data-tool=trim] #stage{touch-action:none}
+#view{position:relative;line-height:0;--x:50%;--tf:none;overflow:hidden;border-radius:4px;cursor:ew-resize}.near #view{cursor:grab}
+#view canvas{display:block;width:100%;height:100%;transform:var(--tf);transform-origin:0 0}#view.glide canvas{transition:transform .22s cubic-bezier(.2,.7,.3,1)}
+#bw{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}#marks{position:absolute;inset:0;opacity:.7;pointer-events:none}
+#bar{position:absolute;top:0;bottom:0;left:var(--x);width:1.5px;margin-left:-.75px;background:var(--text)}
+#knob{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;display:grid;place-items:center;padding:0;cursor:ew-resize}
+#knob::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--text);box-shadow:0 1px 6px #0006;transition:transform var(--ease)}#stage:active #knob::before{transform:scale(.92)}#knob svg{position:relative;color:#2a2520}
+.tag{position:absolute;top:12px;line-height:1;font-size:13px;padding:7px 11px;border-radius:8px;background:#0c0b0ab3;color:var(--text);pointer-events:none;transition:opacity var(--ease)}#tb{left:12px}#ta{right:12px}
+.solo :is(#bar,.tag),[data-tool=tap] :is(#bar,.tag,#bw),[data-tool=mend] :is(#bar,.tag,#bw){display:none}.tiny .tag{display:none}:is([data-tool=tap],[data-tool=mend]) #view{cursor:crosshair}
+[data-tool=trim] #view,body:not([data-tool=trim]) #trim{display:none}
+#trim{position:relative;line-height:0;touch-action:none}#trim canvas{display:block;width:100%;height:100%;border-radius:4px}
 #trim svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.grip{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;min-height:0;padding:0;border-radius:50%;background:#0003;border:3px solid #fff;box-shadow:0 0 0 2px #0008;touch-action:none;cursor:grab}
-.grip::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--m)}
-</style>
-<header><div><h1>Glowback</h1><p id="tag">Free glow-ups for old photos.</p></div><label class="pick">Restore a photo<input id="file" type="file" accept="image/*" multiple></label></header>
-<main>
-<div id="stage">
-<div id="view"><i><b class="mount"></b><b class="mount"></b><b class="mount"></b><b class="mount"></b></i><div id="pan"><canvas id="after" role="img" aria-label="Print with its color brought back"></canvas><canvas id="before" role="img" aria-label="Print as it looks today"></canvas><canvas id="marks" aria-hidden="true"></canvas></div>
-<u style="text-decoration:none"><span class="tag">Today</span><span class="tag">Restored</span></u>
-<span id="work" role="status" hidden>Fixing scratches and tears</span><div id="bar"><button id="knob" role="slider" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 1 7l6 6M15 1l6 6-6 6"/></svg></button></div></div>
-<div id="trim" hidden><canvas id="whole" role="img" aria-label="The whole photo, with the crop drawn on it"></canvas><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="shade" fill="#000a" fill-rule="evenodd"/><path id="edge" fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
-</div>
-<style>
-#strip{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 0}
-#strip button{flex:none;width:62px;height:62px;min-height:0;padding:0;border-radius:6px;overflow:hidden;border:3px solid transparent;background:var(--deep)}
-#strip button[aria-pressed=true]{border-color:var(--m)}
-#strip canvas{width:100%;height:100%;object-fit:cover;display:block}
-.tools{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 0}
-.tools button{background:var(--deep);border:1px solid var(--line);padding:0 14px}
-.tools button[aria-pressed=true]{background:var(--ink);color:#201f1e;border-color:var(--ink)}
-.tools .go{background:var(--m);color:#33000f;border-color:var(--m)}
-#sizerow{margin:6px 16px 0;max-width:560px}#undo:disabled{opacity:.5}#mendbox .tools:last-child{padding-top:4px}
-#note{margin:0;padding:12px 16px 0;color:var(--soft);min-height:60px;max-width:72ch}
-#panel{display:grid;gap:26px 48px;padding:6px 16px 32px}
-.row{display:grid;grid-template-columns:76px minmax(0,1fr) 44px;align-items:center;gap:12px;min-height:44px}
-.row output{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#77726b}
-input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#77726b}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--ink);border:0}
-input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--ink);border:0}
-.acts{display:flex;gap:10px;margin-top:8px}
-#save{flex:1;background:var(--m);color:#33000f}#save:disabled{opacity:.6}
-#reset{background:none;border:1px solid var(--line)}
-h2{font-size:19px;line-height:1.25;margin:0 0 4px}
-#panel p{margin:0;color:var(--soft);max-width:62ch}
-.dye{display:grid;grid-template-columns:72px minmax(0,1fr) 72px;gap:12px;align-items:center;margin-top:12px}
-.dye div{height:18px;border-radius:3px;background:var(--deep);overflow:hidden}.dye i{display:block;height:100%}
-.dye b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-#tips{background:var(--deep)}#tips>div{max-width:1240px;margin:auto;padding:26px 16px 34px;display:grid;gap:18px 48px}
-#tips ul{margin:0;padding-left:20px;color:var(--soft)}#tips li{margin-top:6px}#tips p{margin:0;color:var(--soft)}
-@media(min-width:820px){#panel,#tips>div{grid-template-columns:1.2fr 1fr}}
-</style>
-<div id="strip" aria-label="Your prints" hidden></div>
-<div class="tools" id="tools"><button id="crop">Crop</button><button id="auto" aria-pressed="true">Fix damage</button><button id="mend">Touch up</button><button id="turn">Turn</button><button id="tap" aria-pressed="false">Tap a white</button><button id="bw" aria-pressed="false" aria-label="Black and white print">B&amp;W</button><button id="remove" hidden>Remove</button></div>
-<div class="tools" id="trimtools" hidden><button class="go" id="done">Use this crop</button><button id="full">Whole photo</button><button id="more">Crop another print</button></div>
-<div id="mendbox" hidden><div class="tools"><button data-t="smart" aria-pressed="true">Tap damage</button><button data-t="brush" aria-pressed="false">Brush over</button><button data-t="back" aria-pressed="false">Put back</button></div>
-<div class="row" id="sizerow"><label for="z">Size</label><input id="z" type="range" min="5" max="44" value="16"><output id="zo">16</output></div>
-<div class="tools"><button id="undo" disabled>Undo</button><button id="seen" aria-pressed="false">Show repairs</button><button class="go" id="mended">Done</button></div></div>
-<p id="note" role="status">Example: a beach in Puerto Rico, 1970s. Public domain, US National Archives. Tap Restore a photo to start with one of yours.</p>
-<section id="panel">
-<div>
-<div class="row"><label for="s">Strength</label><input id="s" type="range" min="0" max="130" value="100"><output id="so">100</output></div>
-<div class="row"><label for="w">Warmth</label><input id="w" type="range" min="-100" max="100" value="0"><output id="wo">0</output></div>
-<div class="row"><label for="l">Light</label><input id="l" type="range" min="-100" max="100" value="0"><output id="lo">0</output></div>
-<div class="row"><label for="b">Deblur</label><input id="b" type="range" min="0" max="100" value="0"><output id="bo">0</output></div>
-<div class="acts"><button id="reset">Reset</button><button id="save">Save photo</button></div>
-</div>
-<div><h2 id="dh">What is left of the color in this print</h2><p id="dp"></p><div id="dyes"></div></div>
-</section>
+.grip{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;padding:0;border:0;border-radius:50%;background:none;touch-action:none;cursor:grab}
+.grip::after{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--text);border:5px solid var(--gold);box-shadow:0 1px 6px #0008}
+/* While it works: one thin line travelling under the photo */
+#stage::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;border-radius:1px;opacity:0;transition:opacity var(--ease);background:linear-gradient(90deg,#0000,var(--gold),#0000) 0/40% 100% no-repeat}
+[data-busy] #stage::after{opacity:1;animation:run 1.5s linear infinite}@keyframes run{from{background-position:-70% 0}to{background-position:170% 0}}
+#note{min-height:36px;padding:12px var(--gut) 0;font-size:14px;line-height:1.35;color:var(--dim);text-align:center}
+#tools{display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--gut) - 8px)}#tools>div{display:flex;align-items:center}
+#pc{width:54px;font-size:14px;font-variant-numeric:tabular-nums}
+#film{display:flex;align-items:center}
+#strip{display:flex;gap:8px;overflow-x:auto;padding:6px var(--gut);scrollbar-width:none;flex:1}#strip::-webkit-scrollbar{display:none}
+#strip>*{flex:none;width:48px;height:48px;padding:0;border:0;border-radius:8px;overflow:hidden;background:var(--panel)}
+#strip label{display:grid;place-items:center;border:1px solid var(--line);color:var(--dim)}
+#strip canvas{width:100%;height:100%;object-fit:cover;display:block;opacity:.62;transition:opacity var(--ease)}
+#strip button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--gold)}#strip button[aria-pressed=true] canvas,#strip button:hover canvas{opacity:1}
+
+/* Start */
+#start{padding:14px var(--gut) 44px}
+#start h1{font-size:clamp(36px,10.4vw,46px);line-height:1.02}#start h1 span{display:block;text-wrap:balance}
+#start p{color:var(--dim);margin-top:14px;max-width:34em}#start .go{display:grid;gap:4px;margin-top:22px}#start .fine{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px;justify-content:center}.fine svg{width:17px;height:17px}
+
+/* Editing. On a phone this is a sheet that can be pulled down out of the way. */
+[data-mode=edit] #app{height:calc(100svh - var(--top));min-height:520px}[data-mode=edit] #stage{height:auto;flex:1 1 0;min-height:0}
+#panel{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-width:1px 0 0;border-radius:18px 18px 0 0;padding:0 var(--gut) calc(6px + env(safe-area-inset-bottom))}
+#grab{align-self:center;width:72px;height:22px;border:0;background:none;padding:0;display:grid;place-items:center}#grab::before{content:"";width:36px;height:4px;border-radius:2px;background:var(--line)}
+#rows{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--ease)}#rows>div{overflow:hidden;visibility:visible;transition:visibility var(--ease)}.slim #rows{grid-template-rows:0fr}.slim #rows>div{visibility:hidden}
+#rows section{height:168px;display:grid;align-content:start;overflow:hidden auto;scrollbar-width:none}#rows section>*{min-height:48px}
+.row{display:grid;grid-template-columns:22px 78px minmax(0,1fr) 54px;align-items:center;gap:10px;font-size:15px}.row>.i{width:20px;height:20px;color:var(--dim)}
+.row.wide{grid-template-columns:22px minmax(0,1fr) auto}.row small{display:block;color:var(--dim);font-size:12px;line-height:1.3}
+.val{justify-self:end;min-width:44px;height:40px;border:0;background:none;padding:0;text-align:right;font-variant-numeric:tabular-nums;color:var(--dim)}.val.on{color:var(--gold)}.row.off{opacity:.36}.row.off *{cursor:default}
+.act{min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--raise);font-size:15px;transition:background var(--ease),color var(--ease),border-color var(--ease)}.act:hover{background:#312b26}.act:disabled{opacity:.4}.act[aria-pressed=true]{color:var(--gold);border-color:#6b5b45}
+.sw{width:46px;height:40px;padding:0;border:0;background:none;display:grid;place-items:center}.sw::before{content:"";grid-area:1/1;width:44px;height:26px;border-radius:13px;background:#4a423a;transition:background var(--ease)}.sw::after{content:"";grid-area:1/1;width:20px;height:20px;border-radius:50%;background:var(--text);transform:translateX(-9px);transition:transform var(--ease)}
+.sw[aria-checked=true]::before{background:#8b7759}.sw[aria-checked=true]::after{transform:translateX(9px)}
+.three{display:flex;gap:8px;align-items:center}.three>*{flex:1;padding:0 3px;white-space:nowrap}
+.seg{display:flex;align-self:center;min-height:40px!important;padding:3px;border-radius:11px;background:var(--deep)}.seg button{flex:1;border:0;border-radius:8px;background:none;min-height:34px;padding:0 6px;font-size:15px;color:var(--dim);transition:background var(--ease),color var(--ease)}.seg button[aria-pressed=true]{background:var(--raise);color:var(--gold)}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:40px;margin:0;cursor:pointer;touch-action:pan-y;background:none;--x:calc(8px + (100% - 16px)*var(--p,.5));--o:calc(8px + (100% - 16px)*var(--z,0));
+ --t:linear-gradient(90deg,var(--line) min(var(--o),var(--x)),#d9cfc1 min(var(--o),var(--x)) max(var(--o),var(--x)),var(--line) max(var(--o),var(--x)))}
+input[type=range]::-webkit-slider-runnable-track{height:2px;border-radius:1px;background:var(--t)}input[type=range]::-moz-range-track{height:2px;border-radius:1px;background:var(--t)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-7px;border-radius:50%;background:var(--text);box-shadow:0 0 0 4px var(--panel);transition:transform var(--ease)}input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--text);box-shadow:0 0 0 4px var(--panel)}
+#dock{display:flex;align-items:center;gap:8px;padding-top:6px}
+#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1}
+#rows section:has(#look:not([hidden])){-webkit-mask:linear-gradient(#000 78%,#0003);mask:linear-gradient(#000 78%,#0003)}#rows section.end{-webkit-mask:none!important;mask:none!important}
+#tabs button{position:relative;border:0;background:none;border-radius:11px;min-height:52px;padding:4px 0;display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;line-height:1.2;color:var(--dim);transition:color var(--ease),background var(--ease)}
+#tabs button[aria-pressed=true]{color:var(--gold)}#tabs button:hover{color:var(--text)}#tabs button[aria-pressed=true]:hover{color:var(--gold)}
+#savem{min-height:52px;padding:0 16px}
+.look{border:0;background:none;padding:0;text-align:left;color:var(--dim);display:flex;align-items:center;gap:6px;font-size:15px}.look .i{width:18px;height:18px;transition:transform var(--ease)}.look[aria-expanded=true] .i{transform:rotate(90deg)}
+#dyes{display:grid;gap:8px;align-content:center}.dye{display:grid;grid-template-columns:68px minmax(0,1fr) 44px;gap:12px;align-items:center;min-height:0}.dye div{height:3px;border-radius:2px;background:var(--line);overflow:hidden}.dye i{display:block;height:100%;border-radius:2px}.dye b{font-weight:400;text-align:right}.dye span{color:var(--dim)}
+#foot2{display:none}
+
+/* Below the fold */
+.in{max-width:1120px;margin:auto;padding:0 var(--gut)}.in h2{font-size:clamp(34px,8.6vw,54px);line-height:1.04}.in p{color:var(--dim);max-width:36em}
+#why{display:grid;gap:32px;padding-block:40px 64px;border-top:1px solid var(--line)}#why p{margin-top:16px}
+#fig{display:grid;gap:18px;align-content:center}#fig .dye{grid-template-columns:76px minmax(0,1fr) 48px}#fig figcaption{font-size:14px;color:var(--dim)}
+#know{display:grid;gap:26px;padding-block:0 60px}#know h3{font-size:17px;font-weight:500;line-height:1.35;margin-bottom:4px}
+#contact{display:flex;justify-content:center;padding-block:8px 44px}[data-mode=edit] #contact{padding-top:44px}#contact a{display:flex;align-items:center;gap:12px;min-height:48px;color:var(--text);text-decoration:none;font-size:clamp(17px,4.6vw,20px)}#contact a:hover span{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--gold)}#contact .i{color:var(--gold)}
+footer{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;padding-block:0 calc(26px + env(safe-area-inset-bottom));font-size:13px;color:var(--dim)}
+
+dialog{border:1px solid var(--line);padding:0;background:var(--panel);color:var(--text);border-radius:20px;width:min(94vw,420px);max-height:94svh;overflow:auto}dialog::backdrop{background:#0c0b0ad9}
+dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opacity:0;transform:translateY(12px)}}
+#pack h2{font-size:30px;line-height:1.1}#pack .pic{background:var(--deep);display:grid;place-items:center;padding:16px;min-height:130px}#pack .pic canvas{display:block;max-width:100%;max-height:min(31svh,380px);border-radius:3px}
+#pack .set{padding:16px 20px 18px;display:grid;gap:12px;align-content:start}#pack .opt{display:grid;gap:6px;font-size:14px;color:var(--dim)}#size{min-height:20px;color:var(--dim)}#pack .fine{font-size:14px;color:var(--dim)}
+#pack .do{display:flex;gap:8px}#pack .do .gold{flex:1}
+#sheet{padding:20px}#sheet p{font-size:17px;line-height:1.4}#sheet img{display:block;max-width:100%;max-height:56svh;margin:16px auto;border-radius:3px;-webkit-touch-callout:default}#sheet .btn{width:100%}
+
+/* Just the photograph */
+.focus header,.focus #film,.focus #nav,.focus #panel,.focus #note{display:none!important}[data-mode=edit].focus #app{height:100svh;min-height:0;padding-bottom:env(safe-area-inset-bottom)}.focus #stage{margin:12px}.focus{background:var(--deep)}
+
+@media(max-width:359px){#tabs button{font-size:12px}#savem{padding:0 11px}#savem .i{display:none}.row{grid-template-columns:20px 66px minmax(0,1fr) 46px;gap:8px}}
+@media(max-width:899px){[data-mode=edit] .brand span{display:none}}
+@media(max-height:640px) and (max-width:899px){#rows section{height:146px}[data-mode=edit] #film{display:none}}
+@media(min-width:900px){
+ :root{--gut:28px;--top:64px}
+ header{padding:0 20px 0 28px;border-bottom:1px solid var(--line)}.brand{margin-right:0}.brand svg{width:29px;height:29px}.brand{font-size:29px}
+ .safe{display:flex;align-items:center;gap:9px;margin-left:auto;margin-right:14px;font-size:14px;color:var(--dim)}.safe svg{width:18px;height:18px}
+ #save.e{display:inline-flex;min-height:42px;margin-left:10px}#side.e{display:grid}#savem,#grab{display:none}
+ /* start: words on the left, the photograph on the right */
+ [data-mode=start] #app{min-height:calc(100svh - var(--top));display:grid;grid-template:"say pic" minmax(0,1fr) "say cap" auto "say film" auto/minmax(360px,5fr) minmax(0,7fr);max-width:1560px;margin:auto;padding-bottom:26px}
+ [data-mode=start] #stage{grid-area:pic;height:auto;min-height:420px;margin:30px 28px 0 0;align-items:end}[data-mode=start] #note{grid-area:cap}[data-mode=start] #film{grid-area:film}[data-mode=start] #strip{justify-content:center}
+ #start{grid-area:say;align-self:center;padding:24px 40px 24px clamp(28px,4vw,72px)}#start h1{font-size:clamp(44px,min(5.1vw,9.6svh),84px);line-height:.98}#start p{font-size:18px;margin-top:22px}#start .go{display:flex;align-items:center;gap:10px;margin-top:30px}#start .fine{font-size:15px;justify-content:start;margin-top:22px}#start .btn.gold{min-height:54px;padding:0 26px;font-size:17px}
+ /* edit */
+ [data-mode=edit] #app{display:grid;grid-template:"nav panel" auto "pic panel" minmax(0,1fr) "cap panel" auto "tools panel" auto "film panel" auto/minmax(0,1fr) 336px;transition:grid-template-columns var(--ease)}[data-mode=edit].slim #app{grid-template-columns:minmax(0,1fr) 0}.slim #panel{visibility:hidden;padding-inline:0}
+ #nav{grid-area:nav;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 0 4px;font-size:14px}#count{color:var(--mute);margin-left:12px}
+ [data-mode=edit] #stage{grid-area:pic;margin:4px 40px 0}[data-mode=edit] #note{grid-area:cap}#tools{grid-area:tools;padding:0 24px}[data-mode=edit] #film{grid-area:film}
+ #strip{padding:10px 28px 18px;justify-content:safe center;gap:10px}#strip>*{width:64px;height:64px;border-radius:10px}
+ #panel{grid-area:panel;overflow:hidden auto;border-width:0 0 0 1px;border-radius:0;padding:16px 22px 18px;scrollbar-width:thin;scrollbar-color:var(--line) #0000;transition:visibility var(--ease)}
+ #dock{order:-1;padding:0 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px}#tabs button{min-height:62px;gap:5px;font-size:14px}#tabs .i{width:24px;height:24px}
+ #rows,.slim #rows{grid-template-rows:1fr}#rows section{height:auto;gap:4px}
+ .row:not(.wide){grid-template-columns:22px 1fr auto;gap:0 12px;min-height:72px;align-content:center}.row:not(.wide) label{grid-column:2}.row:not(.wide) .val{grid-column:3;grid-row:1;height:32px}.row:not(.wide) input{grid-column:2/-1;grid-row:2;height:28px}
+ #rows section{-webkit-mask:none!important;mask:none!important}.row.wide{min-height:54px;gap:12px}.three .act{font-size:14px}#rows section>p{padding-top:8px}
+ #dyes{gap:13px}
+ #foot2{display:flex;margin-top:auto;padding-top:20px}#foot2 .btn{flex:1}
+ #why{grid-template-columns:1.1fr 1fr;gap:90px;align-items:center;padding-block:90px}#why p{font-size:17px}#know{grid-template-columns:repeat(4,1fr);gap:40px;padding-bottom:84px}
+ #pack{width:min(94vw,860px)}#pack>form{display:grid;grid-template-columns:minmax(0,1.25fr) 340px}#pack .pic canvas{max-height:min(66svh,560px)}#pack .set{padding:28px 26px}
+ .focus #stage{margin:24px!important}[data-mode=edit].focus #app{grid-template:"pic" minmax(0,1fr) "tools" auto/minmax(0,1fr)}
+}
+@media(min-width:1180px){.what{display:block;margin-left:22px;padding:4px 0 4px 24px;border-left:1px solid var(--line);font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}}
+@media(min-width:900px) and (max-height:700px){[data-mode=edit] #film{display:none}}
+
+/* Tablet held upright, and a phone held sideways */
+@media(min-width:600px) and (max-width:899px){#start .go{max-width:360px}#start .fine{justify-content:start}#tabs,#rows section{max-width:640px;margin-inline:auto;width:100%}}
+@media(max-height:500px) and (min-width:560px) and (max-width:1023px){
+ :root{--top:calc(46px + env(safe-area-inset-top))}
+ [data-mode=start] #app{display:grid;grid-template:"pic say" minmax(0,1fr) "cap say" auto/minmax(0,1.15fr) minmax(0,1fr);min-height:calc(100svh - var(--top));padding-bottom:10px}[data-mode=start] #stage{grid-area:pic;height:auto;min-height:0;margin:0 0 0 var(--gut);align-items:center}[data-mode=start] #note{grid-area:cap;padding-top:8px;min-height:28px}[data-mode=start] #film{display:none}
+ #start{grid-area:say;align-self:center;padding:0 var(--gut) 0 28px}#start h1{font-size:34px}#start p{font-size:15px;margin-top:8px}#start .go{margin-top:12px;display:flex}#start .fine{font-size:13px;margin-top:8px}
+ [data-mode=edit] #app{display:grid;grid-template:"pic panel" minmax(0,1fr) "tools panel" auto/minmax(0,1fr) 336px;height:calc(100svh - var(--top));min-height:0}[data-mode=edit] #stage{grid-area:pic;margin:0 0 0 var(--gut)}#tools{grid-area:tools;padding-right:8px}[data-mode=edit] #film,[data-mode=edit] #nav,[data-mode=edit] #note,#grab,#foot2,#savem{display:none!important}
+ #save.e{display:inline-flex;min-height:38px;margin-left:6px}#panel{grid-area:panel;overflow:auto;border-width:1px 0 0 1px;border-radius:16px 0 0 0;padding:6px var(--gut) 8px 16px;margin-left:12px}#dock{order:-1;padding:0}#tabs button{min-height:50px}#rows section{height:auto;min-height:150px}
+ [data-mode=edit].slim #app{grid-template-columns:minmax(0,1fr) 0}.slim #panel{visibility:hidden}[data-mode=edit].focus #app{grid-template:"pic" minmax(0,1fr) "tools" auto/minmax(0,1fr);height:100svh}
+ #side.e{display:grid}#pack{width:min(94vw,640px)}#pack>form{display:grid;grid-template-columns:1fr 320px}#pack h2{font-size:24px}#pack .pic canvas{max-height:70svh}#pack .fine{display:none}
+}
+
+</style></head><body data-mode="start">
+<header><a class="brand" href="#top" aria-label="Glowback, start page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 5H6.300A1.8 1.8 0 0 0 4.500 6.800v11.400A1.8 1.8 0 0 0 6.300 20h11.400a1.8 1.8 0 0 0 1.800-1.800V12"/><path d="M18 2.200c.5 2.900 1.100 3.500 4 4-2.900.5-3.500 1.100-4 4-.5-2.900-1.100-3.500-4-4 2.900-.5 3.500-1.100 4-4z" fill="currentColor" stroke="none"/></svg><span>Glowback</span></a><span class="what">Photo restoration</span>
+<span class="safe"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.500" y="10.500" width="13" height="9.500" rx="2"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/></svg>Your photos stay on this device</span>
+<input id="file" type="file" accept="image/*" multiple aria-label="Restore a photo">
+<button class="sq e" id="undo" aria-label="Undo" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 14 4.500 10l4-4"/><path d="M4.500 10h9.500a5 5 0 0 1 0 10h-3"/></svg></button><button class="sq e" id="redo" aria-label="Redo" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.500 14 4-4-4-4"/><path d="M19.500 10H10a5 5 0 0 0 0 10h3"/></svg></button><button class="sq e" id="side" aria-label="Hide the tools" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="2.500"/><path d="M14.500 5v14"/></svg></button>
+<button class="sq" id="dots" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="2.600"/></svg></button><button class="btn gold e" id="save" data-save><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.500M8 11l4 4 4-4M4.500 19h15"/></svg>Export</button>
+<div id="menu" hidden><label for="file">Add photos</label><button id="reset" class="e">Reset this photo</button><button id="remove" class="e">Remove this photo</button><button id="clear" class="e">Clear all photos</button><a class="s" href="#why">How it works</a><a class="mail">Contact us</a></div></header>
+<main id="app">
+<div id="nav" class="e"><button class="sq" id="prev" aria-label="Previous photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 6-6 6 6 6"/></svg></button><span><span id="name"></span><span id="count"></span></span><button class="sq" id="next" aria-label="Next photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div>
+<div id="stage"><div id="view"><canvas id="after" role="img" aria-label="Photo, restored"></canvas><div id="bw"><canvas id="before" role="img" aria-label="Photo as it is today"></canvas></div><canvas id="marks" aria-hidden="true"></canvas>
+<span class="tag" id="tb">Today</span><span class="tag" id="ta">Restored</span>
+<div id="bar"><button id="knob" role="slider" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg width="18" height="10" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1 1 7l6 6M17 1l6 6-6 6"/></svg></button></div></div>
+<div id="trim"><canvas id="whole" role="img" aria-label="The whole photo, with the crop drawn on it"></canvas><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="shade" fill="#0c0b0ab3" fill-rule="evenodd"/><path id="edge" fill="none" stroke="#c8ac84" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div></div>
+<p id="note" role="status"></p>
+<div id="tools" class="e"><div><button class="sq" id="orig" aria-label="Hold to see the original"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></svg></button><button class="sq" id="cmp" aria-pressed="true" aria-label="Before and after line"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500v17M9 6H4.500v12H9M15 6h4.500v12H15"/></svg></button></div><div><button class="sq" id="out1" aria-label="Zoom out"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 12h13"/></svg></button><button class="sq" id="pc" aria-label="Back to full view">100%</button><button class="sq" id="in1" aria-label="Zoom in"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500v13M5.500 12h13"/></svg></button></div><div><button class="sq" id="focus" aria-pressed="false" aria-label="Show only the photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500H4.500V9M15 4.500h4.500V9M9 19.500H4.500V15M15 19.500h4.500V15"/></svg></button></div></div>
+<div id="film"><div id="strip" role="group" aria-label="Photos"><label for="file" class="e" aria-label="Add photos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500v13M5.500 12h13"/></svg></label></div></div>
+<section id="start" class="s"><h1><span>Restore the photograph.</span><span>Preserve the memory.</span></h1><p>Old prints fade, crack and turn pink. Glowback brings back the color and repairs the scratches and tears. It’s free, and nobody’s face gets redrawn.</p>
+<div class="go"><label for="file" class="btn gold">Restore a photo</label><button class="btn gold" id="mine" hidden>Back to your photos</button><button class="btn plain" id="try">Try it on this one</button></div>
+<p class="fine"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.500" y="10.500" width="13" height="9.500" rx="2"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/></svg>No account. Your photos never leave your device.</p></section>
+<section id="panel" class="e" aria-label="Tools"><button id="grab" aria-label="Hide the tools" aria-expanded="true"></button>
+<div id="rows"><div>
+<section data-for="crop" hidden><div class="three"><button class="act" id="turn">Rotate</button><button class="act" id="full">Whole photo</button><button class="act" id="more">Another print</button></div><p id="croptip" class="look">Drag each dot to a corner of the print.</p><div class="three"><button class="btn" id="cutno">Cancel</button><button class="btn gold" id="done">Use this crop</button></div></section>
+<section data-for="restore"><div class="row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c.9 5.300 2.700 7.100 8 8-5.300.9-7.100 2.700-8 8-.9-5.300-2.700-7.100-8-8 5.300-.9 7.100-2.700 8-8z"/></svg><label for="s">Strength</label><input id="s" type="range" min="0" max="130" value="100"><button class="val" id="so"></button></div>
+<div class="row wide"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m13.500 6.500 4 4M14.500 5.500l1-1a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3l-1 1zM13.500 7.500 5 16v3h3l8.500-8.500"/></svg><span id="tl">True white</span><button class="act" id="tap" aria-pressed="false" aria-describedby="tl">Tap a white</button></div>
+<div class="row wide"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg><span id="bwl">Black and white print</span><button class="sw" id="bwon" role="switch" aria-checked="false" aria-labelledby="bwl"></button></div>
+<button class="look" id="look" aria-expanded="false" aria-controls="dyes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg><span id="lookt">Color left in this print</span></button><div id="dyes" hidden></div></section>
+<section data-for="repair" hidden><div class="row wide"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.800" y="8" width="18.400" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M12 10.500v.01M10.500 12v.01M13.500 12v.01M12 13.500v.01" stroke-width="1.900"/></svg><span><span id="al">Fix damage for me</span><small class="mono" id="found"></small></span><button class="sw" id="auto" role="switch" aria-checked="true" aria-labelledby="al"></button></div>
+<div class="row wide"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></svg><span id="sl">Show repairs</span><button class="sw" id="seen" role="switch" aria-checked="false" aria-labelledby="sl"></button></div>
+<div class="row wide"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 4.500 11 13M9.500 13.500c-2.300 0-3.500 1.600-3.500 3.300 0 1.200-.8 2.200-2 2.700 4.500 1 8-.5 8-3.500 0-1.500-1-2.500-2.500-2.500z"/></svg><span id="ml">Repair by hand</span><button class="act" id="mend" aria-describedby="ml">Touch up</button></div></section>
+<section data-for="mend" hidden><div class="seg" role="group" aria-label="Repair tool"><button data-t="smart" aria-pressed="true">Tap damage</button><button data-t="brush" aria-pressed="false">Brush over</button><button data-t="back" aria-pressed="false">Put back</button></div>
+<div class="row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 12h.01" stroke-width="3"/></svg><label for="z">Size</label><input id="z" type="range" min="5" max="44" value="16"><button class="val" id="zo"></button></div><button class="btn" id="mended">Done</button></section>
+<section data-for="adjust" hidden><div class="row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.600"/><path d="M12 3.500v2M12 18.500v2M3.500 12h2M18.500 12h2M6 6l1.400 1.400M16.600 16.600 18 18M18 6l-1.400 1.400M7.400 16.600 6 18"/></svg><label for="w">Warmth</label><input id="w" type="range" min="-100" max="100" value="0"><button class="val" id="wo"></button></div>
+<div class="row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M12 8h5.500M12 12h8M12 16h5.500"/></svg><label for="l">Light</label><input id="l" type="range" min="-100" max="100" value="0"><button class="val" id="lo"></button></div>
+<div class="row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 14.500H4z"/><path d="M12 4v14.500"/></svg><label for="b">Deblur</label><input id="b" type="range" min="0" max="100" value="0"><button class="val" id="bo"></button></div></section>
+</div></div>
+<div id="dock"><div id="tabs" role="group" aria-label="Tools"><button data-tab="crop" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v14h14M3 7h14v14"/></svg>Crop</button><button data-tab="restore" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c.9 5.300 2.700 7.100 8 8-5.300.9-7.100 2.700-8 8-.9-5.300-2.700-7.100-8-8 5.300-.9 7.100-2.700 8-8z"/></svg>Restore</button><button data-tab="repair" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.800" y="8" width="18.400" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M12 10.500v.01M10.500 12v.01M13.500 12v.01M12 13.500v.01" stroke-width="1.900"/></svg>Repair</button><button data-tab="adjust" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h9M17 7.500h3M4 16.500h3M11 16.500h9"/><circle cx="15" cy="7.500" r="2"/><circle cx="9" cy="16.500" r="2"/></svg>Adjust</button></div><button class="btn gold" id="savem" data-save>Export</button></div>
+<div id="foot2"><button class="btn plain" id="reset2">Reset this photo</button></div></section>
 </main>
-<section id="tips"><div>
-<div><h2>Getting a good shot of a print</h2><ul><li>Lay it flat near a window, out of direct sun, and turn the flash off.</li><li>Use a plain table that is darker or lighter than the print's edge.</li><li>Hold the phone straight above it. Shine from plastic sleeves can't be removed afterward.</li></ul></div>
-<div><h2>What this does and doesn't do</h2><p>Nothing here draws a new face. Color, light and Deblur only bring up what the print still holds. A small detector looks for scratches and tears, and each one is filled by copying nearby parts of the same photo. It can miss some or pick something that isn't damage, so look twice at faces and hands. Touch up lets you add a repair or put the original back. Your photos are worked on inside this page and aren't uploaded.</p></div>
-<div id="foot"><p id="add"></p><p>Something look wrong? <a href="https://github.com/Avery-Feynman/glowback/issues">Report it on GitHub</a>. Reports are public, so only attach photos you're happy for anyone to see.</p><p>Version 1.1.0</p></div>
-</div></section>
-<style>
-#foot{grid-column:1/-1;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px}#foot a{color:var(--ink)}
-#sheet{border:0;padding:16px;background:var(--bg);color:var(--ink);border-radius:12px;width:min(94vw,640px);max-height:92vh}
-#sheet::backdrop{background:#000c}#sheet img{display:block;max-width:100%;max-height:60vh;margin:12px auto;-webkit-touch-callout:default}
-#sheet p{margin:0}#close{width:100%;background:var(--ink);color:#201f1e}
-</style>
-<dialog id="sheet"><p>Press and hold the photo, then choose Save to Photos. On a computer, right-click it and choose Save image.</p><img id="out" alt="Your restored print"><button id="close">Done</button></dialog>
+<div class="in">
+<section id="why" class="s"><div><h2>Some memories deserve a second life</h2><p>Color prints are made of three dyes: cyan, magenta and yellow. They fade at different speeds, which is why so many photos from the 1970s have turned pink. Glowback estimates how much of each dye is left and puts back what is missing.</p><p>Then it looks for scratches, cracks and tears, and fills each one by copying nearby parts of the same photo.</p></div>
+<figure id="fig"><div id="figd" style="display:grid;gap:18px"></div><figcaption>What’s left of the color in the beach photo. These are rough estimates read from the photo, not a lab measurement.</figcaption></figure></section>
+<section id="know" class="s"><div><h3>Nothing is invented</h3><p>No new faces are drawn. The repair can still miss damage, or mark something that isn’t damage, so turn on Show repairs and check faces and hands.</p></div><div><h3>Photographing a print</h3><p>Lay it flat near a window, out of direct sun, with the flash off. Use a plain table, and hold the phone straight above it.</p></div><div><h3>Keep your originals</h3><p>Saved copies leave out the date and location, and very large photos come out smaller. Never throw away the print.</p></div><div><h3>Keep it on your phone</h3><p id="add"></p></div></section>
+<section id="contact"><a class="mail" aria-label="Email us at averyfeynman@gmail.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg><span>averyfeynman@gmail.com</span></a></section>
+<footer><span id="ver">Version 1.2.0</span><span>Example photos: US National Archives and Chang Tsai, public domain.</span></footer>
+</div>
+<dialog id="pack" aria-labelledby="pt"><form method="dialog"><div class="pic"><canvas id="pv" role="img" aria-label="Preview of the restored photo"></canvas></div><div class="set"><h2 id="pt">Export your photo</h2>
+<div class="opt"><span id="o1">Format</span><div class="seg" role="group" aria-labelledby="o1"><button type="button" data-x="type" data-v="jpeg" aria-pressed="true">JPEG</button><button type="button" data-x="type" data-v="png" aria-pressed="false">PNG</button></div></div>
+<div class="opt"><span id="o2">Size</span><div class="seg" role="group" aria-labelledby="o2"><button type="button" data-x="side" data-v="0" aria-pressed="true">Full size</button><button type="button" data-x="side" data-v="2048" aria-pressed="false">For sharing</button></div></div>
+<div class="opt" id="qrow"><span id="o3">Quality</span><div class="seg" role="group" aria-labelledby="o3"><button type="button" data-x="q" data-v="0.8" aria-pressed="false">Smaller file</button><button type="button" data-x="q" data-v="0.94" aria-pressed="true">High</button><button type="button" data-x="q" data-v="1" aria-pressed="false">Best</button></div></div>
+<p id="size" class="mono" role="status"></p><div class="do"><button class="btn" id="nogo">Cancel</button><button type="button" class="btn gold" id="go">Save photo</button></div><p class="fine">The copy leaves out the date and location.</p></div></form></dialog>
+<dialog id="sheet"><p>Press and hold the photo, then choose Save to Photos. On a computer, right-click it and choose Save image.</p><img id="out" alt="Your restored photo"><button class="btn gold" id="close">Done</button></dialog>
 <script id="engine">
 // Repairs work from the print itself: a damaged spot is filled with the best matching pieces found nearby.
 const dilate=(m,w,h,r)=>{const a=new Uint8Array(m.length),b=new Uint8Array(m.length);
@@ -433,10 +536,13 @@ function flatten(src,sw,sh,quad,w,h,y0=0,rows=h){
   return out}
 const sides=(q,W,H)=>{const l=(a,b)=>Math.hypot((a[0]-b[0])*W,(a[1]-b[1])*H);return[(l(q[0],q[1])+l(q[3],q[2]))/2,(l(q[0],q[3])+l(q[1],q[2]))/2]};
 
-const $=i=>document.getElementById(i),SAMPLE="sample.jpg",MAX=16e6,FULL=[[0,0],[1,0],[1,1],[0,1]];
-const HINT="Drag the line to compare.",LOOK="If some table shows around the print, tap Crop and drag the corners. ";
-const photos=[];let cur=null,seen=false,frame=0,busy=false,mode="",job=0,tool="smart";
-const say=t=>{$("note").textContent=t};
+const WEB=true;
+const $=i=>document.getElementById(i),all$=q=>[...document.querySelectorAll(q)],MAX=16e6,FULL=[[0,0],[1,0],[1,1],[0,1]],body=document.body,press=(el,on,a="aria-pressed")=>el.setAttribute(a,!!on);
+const calm=matchMedia("(prefers-reduced-motion:reduce)"),fade=(el,from,ms)=>{if(!calm.matches&&el.animate)el.animate([{opacity:from},{opacity:1}],{duration:ms,easing:"ease-out"})};
+const HINT="Drag the line to compare.",SAMPLES=[["sample.jpg", "Luquillo Beach, Puerto Rico, 1970s", {}], ["portrait.jpg", "Studio portrait, Taiwan, 1920s", {"bw": true, "bwset": 1}], ["boat.jpg", "Boat launch, Puerto Rico, 1970s", {}], ["hotels.jpg", "Beachfront, Puerto Rico, 1970s", {}]];
+const SET={s:100,w:0,l:0,b:0},KEYS=Object.keys(SET),LIMIT=30;
+const photos=[];let cur=null,seen=false,frame=0,busy=false,loading=false,mode="",tab="restore",job=0,saver=null,tool="smart",away=false,tried=false,last=null;
+const say=t=>{$("note").textContent=t},work=t=>{if(t){body.dataset.busy=1;say(t)}else delete body.dataset.busy};
 
 // Heavy work runs beside the page so it never freezes; if that isn't allowed it runs here instead
 let helper=null,calls=new Map,tick=0;
@@ -457,15 +563,16 @@ function cut(im,p,area){const q=turned(p);let[w,h]=sides(q,im.width,im.height);c
 // Straighten the small copy, read the fading from it, and make the thumbnail
 function study(p){const{q,w,h}=cut(p.small,p,9e4),d=flatten(p.small.data,p.small.width,p.small.height,q,w,h);
   p.fix=analyse(d,w,h);if(p.bwset===undefined)p.bw=p.fix.bw;p.neu=null;p.thumb=[d,w,h]}
-async function add(name,src,sample){const img=await load(src),c=sized(img,420,2e5),p={name,src,sample,turn:0,s:100,w:0,l:0,b:0,neu:null,rep:null,undo:[],auto:true,got:null};
-  p.small=pixels(c);p.W=img.naturalWidth;p.H=img.naturalHeight;p.found=sample?null:findPrint(p.small.data,c.width,c.height);p.quad=p.found||FULL;study(p);photos.push(p);return p}
-// Only the print on screen keeps a large copy, so a whole album does not fill the phone's memory
+const fresh=()=>({...SET,turn:0,neu:null,rep:null,hist:[],at:0,auto:true,got:null});
+async function add(name,src,sample){const img=await load(src),c=sized(img,420,2e5),p={name,src,sample,...fresh()};
+  p.small=pixels(c);p.W=img.naturalWidth;p.H=img.naturalHeight;p.found=sample?null:findPrint(p.small.data,c.width,c.height);p.quad=p.found||FULL;study(p);p.was=snap(p);photos.push(p);return p}
+// Only the photo on screen keeps a large copy, so a whole album does not fill the phone's memory
 async function big(p){if(p.orig)return;const c=sized(await load(p.src),1700,2.4e6);for(const o of photos)if(o!==p){stow(o);o.orig=o.px=o.base=o.look=o.mask=o.from=o.tone=o.det=null}p.orig=pixels(c);c.width=c.height=1}
 function straighten(p){const{q,w,h}=cut(p.orig,p,1.7e6);p.px=new ImageData(flatten(p.orig.data,p.orig.width,p.orig.height,q,w,h),w,h);open(p)}
 
 // Repairs: for every damaged pixel, where its replacement is copied from and how much to shift its tone
 function open(p){const n=p.px.width*p.px.height;p.mask=new Uint8Array(n);p.from=new Int32Array(n);p.tone=new Float32Array(n*3);p.base=new Uint8ClampedArray(p.px.data);p.det=null;
-  if(p.rep&&p.rep.w===p.px.width&&p.rep.h===p.px.height)put(p,p.rep);else{p.rep=null;p.undo=[]}p.look=p.base}
+  if(p.rep&&p.rep.w===p.px.width&&p.rep.h===p.px.height)put(p,p.rep);else{p.rep=null;forget(p)}p.look=p.base}
 function put(p,r){for(let k=0;k<r.idx.length;k++){const i=r.idx[k];p.mask[i]=1;p.from[i]=r.from[k];for(let c=0;c<3;c++)p.tone[i*3+c]=r.tone[k*3+c]}
   // read from the untouched print, so order never matters
   const part=new Uint8ClampedArray(p.px.data);patch(part,p.px.width,p.px.height,p.px.width,p.px.height,r);for(const i of r.idx)for(let c=0;c<3;c++)p.base[i*4+c]=part[i*4+c]}
@@ -473,19 +580,21 @@ function take(p,list){const r={w:p.px.width,h:p.px.height,idx:Int32Array.from(li
 function drop(p,list){for(const i of list){p.mask[i]=0;for(let c=0;c<3;c++)p.base[i*4+c]=p.px.data[i*4+c]}}
 function all(p){const a=[];for(let i=0;i<p.mask.length;i++)if(p.mask[i])a.push(i);return a}
 function stow(p){if(p.mask){const a=all(p);p.rep=a.length?take(p,a):null}}
-function spin(p){stow(p);p.undo=[];for(const r of[p.rep,p.got])if(r){const{w,h}=r,q=i=>(i%w)*h+(h-1-(i/w|0));r.idx=r.idx.map(q);r.from=r.from.map(q);r.w=h;r.h=w}}
-const status=p=>(p.found?"Found the print and straightened it. ":p.quad===FULL&&!p.sample?LOOK:"")+(p.auto&&p.got?.idx.length?"Fixed the scratches and tears it could find. ":"")+HINT;
+function spin(p){stow(p);forget(p);for(const r of[p.rep,p.got])if(r){const{w,h}=r,q=i=>(i%w)*h+(h-1-(i/w|0));r.idx=r.idx.map(q);r.from=r.from.map(q);r.w=h;r.h=w}}
+const status=p=>p.sample&&!tried?p.name:[p.found?"Found the print and straightened it.":"",p.auto&&p.got?.idx.length?"Repaired the damage it could find.":""].join(" ").trim()||HINT;
+const none=(w,h)=>({w,h,spots:0,idx:new Int32Array(0),from:new Int32Array(0),tone:new Float32Array(0)});
 // Automatic repair: find the damage, then fill all of it. Runs once for each print and crop.
-function autofix(p){const px=p.px;$("auto").setAttribute("aria-pressed",p.auto);if(!p.auto||p.got||p.looking===px)return;p.looking=px;$("work").hidden=false;
+function autofix(p){const px=p.px;if(!p.auto||p.got||p.looking===px)return;p.looking=px;work("Looking for scratches and tears");
   const gone=()=>p.px!==px||p!==cur;
   chain=chain.then(async()=>{if(gone()||!p.auto)return;const w=px.width,h=px.height,f=await run("find",px.data,w,h);if(gone())return;
     const todo=new Uint8Array(w*h),bad=new Uint8Array(p.mask);let n=0;for(const i of f.px)if(!p.mask[i]){todo[i]=bad[i]=1;n++}
-    if(!n||n>w*h*.35){p.got={w,h,idx:new Int32Array(0),from:new Int32Array(0),tone:new Float32Array(0)};return}
-    const r=await run("heal",p.base,w,h,bad,todo);if(gone())return;p.got={...r,w,h};if(p.auto)useFix(p,true)})
-  .catch(()=>{if(!gone())p.got={w:px.width,h:px.height,idx:new Int32Array(0),from:new Int32Array(0),tone:new Float32Array(0)}})
-  .then(()=>{if(p.looking===px)p.looking=null;if(p===cur&&!p.looking){$("work").hidden=true;if(mode==="")say(status(p))}})}
+    if(!n||n>w*h*.35){p.got=none(w,h);return}
+    work("Repairing the damage");const r=await run("heal",p.base,w,h,bad,todo);if(gone())return;p.got={...r,w,h,spots:f.spots};if(p.auto)useFix(p,true)})
+  .catch(()=>{if(!gone())p.got=none(px.width,px.height)})
+  .then(()=>{if(p.looking===px)p.looking=null;if(p===cur&&!p.looking){work("");if(mode==="")say(status(p));sync()}})}
 function useFix(p,on){if(!p.got||!p.mask)return;if(on){const a=[];p.got.idx.forEach((i,k)=>{if(!p.mask[i])a.push(k)});const r={w:p.got.w,h:p.got.h,idx:Int32Array.from(a,k=>p.got.idx[k]),from:Int32Array.from(a,k=>p.got.from[k]),tone:new Float32Array(a.length*3)};a.forEach((k,j)=>{for(let c=0;c<3;c++)r.tone[j*3+c]=p.got.tone[k*3+c]});put(p,r)}
-  else drop(p,p.got.idx.filter(i=>p.mask[i]));p.look=p.base;if(p.b)focus(p);else draw()}
+  else drop(p,p.got.idx.filter(i=>p.mask[i]));relook(p)}
+const relook=p=>{p.look=p.base;if(p.b)focus(p);else draw()};
 
 // Deblur is worked out once for the size on screen, then scaled up when saving
 const soft=p=>Math.max(p.px.width,p.px.height)/1600*(.5+p.b/100*2.9);
@@ -493,31 +602,64 @@ let want=0;
 async function focus(p){const me=++want;if(!p.b){p.det=null;p.look=p.base;if(p===cur)later();return}
   const d=await run("sharpen",p.base,p.px.width,p.px.height,soft(p));if(me!==want||p!==cur||!p.base)return;p.det=d;const v=new Uint8ClampedArray(p.base);addDetail(v,p.px.width,0,p.px.height,p.px.height,d.D,d.w,d.h);p.look=v;later()}
 
-const tab=p=>tables({...p.fix},p.s/100,p.w/100,p.l/100,p.neu),rich=p=>p.bw?0:1+.45*p.fix.fade*Math.min(1.3,p.s/100);
-const bwOn=p=>p.bw&&p.s>0;
-function draw(){frame=0;if(!cur?.px)return;const d=new ImageData(new Uint8ClampedArray(cur.look),cur.px.width,cur.px.height);paint(d.data,tab(cur),rich(cur),bwOn(cur));
-  if(seen)for(let i=0,m=cur.mask;i<m.length;i++)if(m[i]){const j=i*4;d.data[j]=d.data[j]*.3+178;d.data[j+1]=d.data[j+1]*.3+66;d.data[j+2]=d.data[j+2]*.3+110}
-  $("after").getContext("2d").putImageData(d,0,0);for(const k of"swl")$(k+"o").textContent=cur[k]}
+const tabl=p=>tables({...p.fix},p.s/100,p.w/100,p.l/100,p.neu),rich=p=>p.bw?0:1+.45*p.fix.fade*Math.min(1.3,p.s/100),bwOn=p=>p.bw&&p.s>0;
+function draw(){frame=0;if(!cur?.px||!cur.look)return;const d=new ImageData(new Uint8ClampedArray(cur.look),cur.px.width,cur.px.height);paint(d.data,tabl(cur),rich(cur),bwOn(cur));
+  // tint what was repaired, so people can check faces and hands
+  if(seen)for(let i=0,m=cur.mask;i<m.length;i++)if(m[i]){const j=i*4;d.data[j]=d.data[j]*.2+166;d.data[j+1]=d.data[j+1]*.2+92;d.data[j+2]=d.data[j+2]*.2+66}
+  $("after").getContext("2d").putImageData(d,0,0);values()}
 const later=()=>{if(!frame)frame=requestAnimationFrame(draw)};
-function box(el,r){const W=$("stage").clientWidth-32,H=Math.max(250,innerHeight*.54),w=Math.min(W,H*r);el.style.width=w+"px";el.style.height=w/r+"px"}
-function fit(){if(cur?.px)box($("view"),cur.px.width/cur.px.height);if(cur?.orig)box($("trim"),cur.orig.width/cur.orig.height)}
-function lay(){const p=cur;straighten(p);for(const i of["after","before","marks"]){$(i).width=p.px.width;$(i).height=p.px.height}
-  $("before").getContext("2d").putImageData(p.px,0,0);fit();draw();dyes();if(p.b)focus(p);$("b").value=$("bo").textContent=p.b;$("work").hidden=true;autofix(p);$("bw").setAttribute("aria-pressed",p.bw)}
-async function show(p){const me=++job;await big(p);if(me!==job)return;cur=p;setMode("");for(const k of"swl")$(k).value=p[k];lay();split(50);strip()}
-function dyes(){const p=cur;$("dh").textContent=p.bw?"A black and white print":"What is left of the color in this print";
-  $("dp").textContent=p.bw?"The yellow or brown tint is taken out and the contrast brought back. If it was really a color print, turn B&W off.":"Color prints are built from three dyes that fade at different speeds. These are rough estimates read from the photo, not a lab measurement.";
-  $("dyes").innerHTML=p.bw?"":["Cyan","Magenta","Yellow"].map((n,c)=>{const v=Math.round(p.fix.kept[c]*100);return`<div class="dye"><span>${n}</span><div role="img" aria-label="${n} dye about ${v} percent left"><i style="width:${v}%;background:var(--${"cmy"[c]})"></i></div><b>${v}% left</b></div>`}).join("")}
-function strip(){const own=photos.filter(p=>!p.sample),s=$("strip");s.hidden=own.length<2;$("remove").hidden=!cur||!!cur.sample;s.textContent="";
-  own.forEach((p,i)=>{const b=document.createElement("button"),c=document.createElement("canvas"),[d,w,h]=p.thumb;c.width=w;c.height=h;const im=new ImageData(new Uint8ClampedArray(d),w,h);paint(im.data,tab(p),rich(p),bwOn(p));c.getContext("2d").putImageData(im,0,0);
-    b.setAttribute("aria-label","Print "+(i+1));b.setAttribute("aria-pressed",p===cur);b.append(c);b.onclick=()=>show(p).then(()=>say(HINT));s.append(b)})}
 
-// Modes: "" compare, "tap" pick a white, "trim" crop
-let draft=null;
-function showFixes(on){seen=on;$("seen").setAttribute("aria-pressed",on);later()}
-function setMode(m){if(seen)showFixes(false);mode=m;$("view").hidden=m==="trim";$("trim").hidden=$("trimtools").hidden=m!=="trim";$("panel").hidden=$("tools").hidden=m==="trim"||m==="mend";$("mendbox").hidden=m!=="mend";$("view").classList.toggle("mend",m==="mend");zoom(1,0,0);
-  $("view").classList.toggle("tap",m==="tap");$("tap").setAttribute("aria-pressed",m==="tap")}
+// The page decides how big the stage is; the photo fills as much of it as it can
+function fit(){const S=$("stage"),W=S.clientWidth,H=S.clientHeight,box=(el,r)=>{const w=Math.min(W,H*r);el.style.width=w+"px";el.style.height=w/r+"px";el.classList.toggle("tiny",w<215)};if(!W||!H)return;
+  if(cur?.px){box($("view"),cur.px.width/cur.px.height);pan(0,0)}if(cur?.orig)box($("trim"),cur.orig.width/cur.orig.height)}
+function lay(){const p=cur;straighten(p);for(const i of["after","before","marks"]){$(i).width=p.px.width;$(i).height=p.px.height}
+  $("before").getContext("2d").putImageData(p.px,0,0);work("");zoom(1);fit();draw();if(p.b)focus(p);sync();autofix(p)}
+const own=()=>photos.filter(p=>!p.sample),shown=()=>{const o=own();return o.length&&!away?o:photos.filter(p=>p.sample)};
+async function show(p){const me=++job;stop();await big(p);if(me!==job)return;const old=cur;cur=p;if(!p.sample){away=false;last=p}
+  const m=p.sample&&!tried?"start":"edit";if(body.dataset.mode!==m){body.dataset.mode=m;lone(false);scrollTo({top:0,behavior:"instant"})}
+  setMode("");if(mode==="trim")setMode("");lay();if(old&&old!==p)fade($("view"),.3,200);split(solo?0:50);strip();if(!body.dataset.busy)say(status(p))}
+// Everything on screen that depends on the photo's settings
+const ZP={s:100/130,w:.5,l:.5,b:0};
+function values(){for(const k of KEYS){const i=$(k),o=$(k+"o"),v=cur[k];i.value=v;i.style.setProperty("--p",(v-i.min)/(i.max-i.min));i.style.setProperty("--z",k==="s"?0:ZP[k]);o.textContent=(k==="w"||k==="l")&&v>0?"+"+v:String(v).replace("-","−");const on=v!==SET[k];o.classList.toggle("on",on);o.disabled=!on;o.setAttribute("aria-label",i.labels[0].textContent+" "+v+(on?". Reset":""))}}
+function sync(){const p=cur;if(!p)return;values();press($("bwon"),p.bw,"aria-checked");press($("auto"),p.auto,"aria-checked");press($("seen"),seen,"aria-checked");press($("tap"),mode==="tap");
+  $("undo").disabled=!p.at;$("redo").disabled=p.at>=p.hist.length;dyes();
+  const g=p.got,n=p.mask?p.mask.reduce((a,v)=>a+v,0):0;if(!p.mask)return;$("found").textContent=p.looking?"Looking":!p.auto?"Automatic repair is off":g&&g.spots?`${g.spots} spot${g.spots>1?"s":""}, ${(100*n/p.mask.length).toFixed(1)}% of the photo`:n?`${(100*n/p.mask.length).toFixed(1)}% of the photo repaired`:g?"No damage found":""}
+const bars=k=>["Cyan","Magenta","Yellow"].map((n,c)=>{const v=Math.round(k[c]*100);return`<div class="dye"><span>${n}</span><div role="img" aria-label="${n} about ${v} percent left"><i style="width:${v}%;background:${["#6fa3ae","#b46c86","#d0ae5e"][c]}"></i></div><b class="mono">${v}%</b></div>`}).join("");
+function dyes(){const p=cur;$("look").hidden=p.bw;$("w").disabled=bwOn(p);$("w").parentNode.classList.toggle("off",bwOn(p));$("dyes").innerHTML=p.bw?"":bars(p.fix.kept);$("dyes").hidden=p.bw||$("look").getAttribute("aria-expanded")!=="true"}
+{const s=$("look").parentNode;s.addEventListener("scroll",()=>s.classList.toggle("end",s.scrollTop+s.clientHeight>s.scrollHeight-12),{passive:true})}
+$("look").onclick=()=>{press($("look"),$("look").getAttribute("aria-expanded")!=="true","aria-expanded");dyes();if(!$("dyes").hidden)$("dyes").scrollIntoView({block:"nearest",behavior:"smooth"})};
+function strip(){const o=own(),n=away?0:o.length,list=shown(),at=list.indexOf(cur),el=$("strip");$("mine").hidden=!away;$("mine").textContent=o.length>1?`Back to your ${o.length} photos`:"Back to your photo";document.querySelector("#start label").hidden=away;$("remove").hidden=!n;$("clear").hidden=n<2;
+  $("name").textContent=cur.name;$("count").textContent=`${at+1} of ${list.length}`;$("prev").disabled=at<1;$("next").disabled=at>=list.length-1;
+  for(const b of el.querySelectorAll("button"))b.remove();
+  list.forEach((p,i)=>{const b=document.createElement("button"),c=document.createElement("canvas"),[d,w,h]=p.thumb;c.width=w;c.height=h;const im=new ImageData(new Uint8ClampedArray(d),w,h);paint(im.data,tabl(p),rich(p),bwOn(p));c.getContext("2d").putImageData(im,0,0);
+    b.setAttribute("aria-label",(n?"Photo ":"Example ")+(i+1)+": "+p.name);press(b,p===cur);b.append(c);b.onclick=()=>{if(!loading&&p!==cur)leave(()=>show(p))};el.append(b);if(p===cur)requestAnimationFrame(()=>{el.scrollLeft=b.offsetLeft-(el.clientWidth-b.offsetWidth)/2})})}
+const step=n=>{const l=shown(),p=l[l.indexOf(cur)+n];if(p)leave(()=>show(p))};$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+
+// Undo and redo. Settings are remembered as before and after; repairs as the pixels they touched.
+const snap=p=>({s:p.s,w:p.w,l:p.l,b:p.b,bw:p.bw,bwset:p.bwset,neu:p.neu});
+function push(p,e){p.hist.length=p.at;p.hist.push(e);if(p.hist.length>60)p.hist.shift();p.at=p.hist.length}
+// a crop, a turn or switching automatic repair moves the pixels, so older repair steps no longer fit
+function forget(p){const k=p.hist.slice(0,p.at).filter(e=>e.a).length;p.hist=p.hist.filter(e=>e.a);p.at=k}
+function commit(){const p=cur,now=snap(p);if(KEYS.some(k=>now[k]!==p.was[k])||now.bw!==p.was.bw||now.neu!==p.was.neu){push(p,{a:p.was,b:now});p.was=now}sync();strip()}
+function go(d){chain=chain.then(()=>{const p=cur;if(!p?.px||mode==="trim")return;const e=d<0?p.hist[p.at-1]:p.hist[p.at];if(!e)return;p.at+=d;
+  if(e.a){const b=p.b;Object.assign(p,d<0?e.a:e.b);p.was=snap(p);if(p.b!==b)focus(p);draw();strip()}
+  else{if((d<0)===!!e.fill)drop(p,(e.fill||e.back).idx);else put(p,e.fill||e.back);relook(p)}
+  sync();say(d<0?"Undone.":"Done again.")})}
+$("undo").onclick=()=>go(-1);$("redo").onclick=()=>go(1);
+
+// Tools. "" compare, "tap" pick a white, "trim" crop, "mend" repair by hand
+let draft=null,moved=false;
+function setMode(m){mode=m;body.dataset.tool=m;if(m!=="mend")zoom(1);if(m==="trim"||m==="mend")slim(false);const s=m==="trim"?"crop":m==="mend"?"mend":tab;for(const e of all$("#rows section"))if(e.hidden!==(e.dataset.for!==s)){e.hidden=e.dataset.for!==s;if(!e.hidden)fade(e,0,200)}
+  for(const b of all$("[data-tab]"))press(b,b.dataset.tab===(m==="trim"?"crop":tab));if(cur)sync();fit()}
+// Leaving the crop by any other way than Cancel keeps it
+function leave(next){if(mode==="trim"&&moved)useCrop(draft);else if(mode!=="")setMode("");next()}
+for(const b of all$("[data-tab]"))b.onclick=()=>{const t=b.dataset.tab;const same=()=>{if($("grab").offsetParent)slim()};if(t==="crop"){if(mode!=="trim")trim();else same();return}if(mode===""&&t===tab)return same();leave(()=>{tab=t;setMode("");slim(false);say(t==="repair"&&cur.got?.idx.length?"Turn on Show repairs to check what was changed.":body.dataset.busy?$("note").textContent:HINT)})};
+const slim=on=>{on=on??!body.classList.contains("slim");body.classList.toggle("slim",on);press($("grab"),!on,"aria-expanded");press($("side"),on);$("side").setAttribute("aria-label",on?"Show the tools":"Hide the tools")};
+$("side").onclick=$("grab").onclick=()=>slim();
+{let y=0;$("panel").addEventListener("touchstart",e=>{y=e.target.closest("input,.seg,section")?0:e.touches[0].clientY},{passive:true});$("panel").addEventListener("touchend",e=>{const d=y&&e.changedTouches[0].clientY-y;if(d>40)slim(true);else if(d<-40)slim(false)},{passive:true})}
+
 const grips=[0,1,2,3].map(i=>{const b=document.createElement("button");b.className="grip";b.setAttribute("aria-label",["Top left","Top right","Bottom right","Bottom left"][i]+" corner. Use the arrow keys to move it.");$("trim").append(b);
-  let off=null;const move=(x,y)=>{const was=draft[i];draft[i]=[Math.min(1,Math.max(0,x)),Math.min(1,Math.max(0,y))];if(!sound(draft))draft[i]=was;edge()};
+  let off=null;const move=(x,y)=>{const was=draft[i];draft[i]=[Math.min(1,Math.max(0,x)),Math.min(1,Math.max(0,y))];if(!sound(draft))draft[i]=was;moved=true;edge()};
   b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);const r=$("trim").getBoundingClientRect();off=[e.clientX-r.left-draft[i][0]*r.width,e.clientY-r.top-draft[i][1]*r.height]};
   b.onpointermove=e=>{if(off){const r=$("trim").getBoundingClientRect();move((e.clientX-r.left-off[0])/r.width,(e.clientY-r.top-off[1])/r.height)}};
   b.onpointerup=b.onpointercancel=()=>{off=null};
@@ -525,43 +667,31 @@ const grips=[0,1,2,3].map(i=>{const b=document.createElement("button");b.classNa
 // corners must stay a proper four-sided shape
 function sound(q){for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4],c=q[(i+2)%4];if((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0])<.004)return false}return true}
 function edge(){const s=draft.map(([x,y])=>(x*100).toFixed(2)+" "+(y*100).toFixed(2)).join("L");$("edge").setAttribute("d","M"+s+"Z");$("shade").setAttribute("d","M0 0H100V100H0ZM"+s+"Z");grips.forEach((g,i)=>{g.style.left=draft[i][0]*100+"%";g.style.top=draft[i][1]*100+"%"})}
-function trim(){draft=(cur.quad===FULL?[[.06,.06],[.94,.06],[.94,.94],[.06,.94]]:cur.quad).map(v=>[...v]);const c=$("whole");c.width=cur.orig.width;c.height=cur.orig.height;c.getContext("2d").putImageData(cur.orig,0,0);setMode("trim");fit();edge();say("Drag each dot to a corner of the print.")}
-$("crop").onclick=trim;
-const recrop=p=>{const had=p.mask&&p.mask.includes(1);p.mask=p.rep=p.got=null;p.undo=[];return had?"The crop changed, so repairs start over. ":""};
-$("done").onclick=()=>{const t=recrop(cur);cur.quad=draft;study(cur);setMode("");lay();strip();say(t+HINT)};
-$("full").onclick=()=>{const t=recrop(cur);cur.quad=FULL;study(cur);setMode("");lay();strip();say(t+HINT)};
-$("more").onclick=async()=>{const o=cur;recrop(o);o.quad=draft;study(o);const p={...o,s:100,w:0,l:0,b:0,neu:null,rep:null,undo:[],mask:null,base:null,look:null,from:null,tone:null,det:null,got:null,looking:null,turn:0,bwset:undefined,quad:FULL,orig:null,px:null};study(p);photos.splice(photos.indexOf(o)+1,0,p);await show(p);trim();say("The first print is kept. Now drag the dots around the next one.")};
-$("turn").onclick=()=>{const n=cur.neu;spin(cur);cur.mask=null;cur.turn=(cur.turn+1)%4;study(cur);cur.neu=n;lay();strip()};
-$("bw").onclick=()=>{cur.bw=!cur.bw;cur.bwset=1;$("bw").setAttribute("aria-pressed",cur.bw);draw();dyes();strip()};
-// Take a print off the page and give its memory back
-$("remove").onclick=async()=>{const p=cur;if(busy||p.sample)return;const i=photos.indexOf(p);photos.splice(i,1);const own=photos.filter(o=>!o.sample),next=photos[i]&&!photos[i].sample?photos[i]:own[own.length-1]||photos[0];
-  if(!photos.some(o=>o.src===p.src))URL.revokeObjectURL(p.src);await show(next);p.orig=p.px=p.base=p.look=p.mask=p.from=p.tone=p.det=p.got=p.rep=p.small=p.thumb=null;p.undo=[];say("Removed from this page. The photo on your device is still there.")};
-$("tap").onclick=()=>{if(mode==="tap"){setMode("");say(HINT)}else{setMode("tap");say("Tap something that was white or gray when the print was new: a shirt, a wall, a cloud.")}};
+function trim(){if(!cur?.orig)return;draft=(cur.quad===FULL?[[.06,.06],[.94,.06],[.94,.94],[.06,.94]]:cur.quad).map(v=>[...v]);moved=false;const c=$("whole");c.width=cur.orig.width;c.height=cur.orig.height;c.getContext("2d").putImageData(cur.orig,0,0);setMode("trim");edge();say("Only the area inside the dots is kept.")}
+const recrop=p=>{const had=p.mask&&p.hist.some(e=>!e.a);p.mask=p.rep=p.got=null;forget(p);return had?"The crop changed, so repairs by hand start over. ":""};
+function useCrop(q){const t=recrop(cur);cur.quad=q;study(cur);cur.was=snap(cur);setMode("");lay();strip();if(t)say(t)}
+$("done").onclick=()=>useCrop(draft);$("full").onclick=()=>useCrop(FULL);$("cutno").onclick=()=>{setMode("");say(status(cur))};
+$("more").onclick=async()=>{const o=cur;recrop(o);o.quad=draft;study(o);const p={...o,...fresh(),mask:null,base:null,look:null,from:null,tone:null,det:null,looking:null,bwset:undefined,quad:FULL,orig:null,px:null};study(p);p.was=snap(p);photos.splice(photos.indexOf(o)+1,0,p);await show(p);trim();say("The first print is kept. Now drag the dots around the next one.")};
+$("turn").onclick=()=>{const n=cur.neu,t=mode==="trim";spin(cur);cur.mask=null;cur.turn=(cur.turn+1)%4;study(cur);cur.neu=n;setMode("");lay();strip()};
+
+$("bwon").onclick=()=>{cur.bw=!cur.bw;cur.bwset=1;draw();commit()};
+$("tap").onclick=()=>{if(mode==="tap"){setMode("");say(HINT)}else{setMode("tap");say("Tap something that was white or gray when the photo was new: a shirt, a wall, a cloud.")}};
 function pick(e){const r=$("after").getBoundingClientRect(),{width:w,height:h,data:d}=cur.px,X=Math.round((e.clientX-r.left)/r.width*w),Y=Math.round((e.clientY-r.top)/r.height*h),R=Math.max(2,Math.round(w/220)),s=[0,0,0];let n=0;
   for(let y=Math.max(0,Y-R);y<=Math.min(h-1,Y+R);y++)for(let x=Math.max(0,X-R);x<=Math.min(w-1,X+R);x++){const i=(y*w+x)*4;for(let c=0;c<3;c++)s[c]+=d[i+c];n++}
-  if(!n)return;cur.neu=neutral(cur.fix,cur.s/100,cur.w/100,cur.l/100,s.map(v=>v/n));setMode("");draw();strip();say("That spot is now neutral. Not right? Tap a white again and pick another spot, or press Reset.")}
+  if(!n)return;cur.neu=neutral(cur.fix,cur.s/100,cur.w/100,cur.l/100,s.map(v=>v/n));setMode("");draw();commit();say("That spot is now neutral. Not right? Undo, then pick another spot.")}
 
-// Repair mode: tap or rub damage; two fingers or the scroll wheel zoom in
-let Z={k:1,x:0,y:0},touch=new Map,line=null,pinch=null,chain=Promise.resolve(),waiting=0;
-function zoom(k,x,y){const r=$("view"),W=r.clientWidth,H=r.clientHeight;k=Math.min(8,Math.max(1,k));Z={k,x:Math.min(0,Math.max(W-W*k,x)),y:Math.min(0,Math.max(H-H*k,y))};$("pan").style.transform=k===1?"":`translate(${Z.x}px,${Z.y}px) scale(${k})`}
-const zoomAt=(f,cx,cy)=>{const r=$("view").getBoundingClientRect(),x=cx-r.left,y=cy-r.top,k=Math.min(8,Math.max(1,Z.k*f));zoom(k,x-(x-Z.x)*k/Z.k,y-(y-Z.y)*k/Z.k)};
-$("view").addEventListener("wheel",e=>{if(mode!=="mend")return;e.preventDefault();zoomAt(Math.exp(-e.deltaY*.0022),e.clientX,e.clientY)},{passive:false});
+// Repair by hand
+let line=null,chain=Promise.resolve(),waiting=0;
 const spot=e=>{const r=$("after").getBoundingClientRect();return[(e.clientX-r.left)/r.width*cur.px.width,(e.clientY-r.top)/r.height*cur.px.height]},unit=()=>cur.px.width/$("after").getBoundingClientRect().width;
 const ink=$("marks").getContext("2d"),wipe=()=>ink.clearRect(0,0,$("marks").width,$("marks").height);
-function trace(pts,r){ink.strokeStyle=ink.fillStyle=tool==="back"?"#3fc4e8":"#ff5f9e";ink.lineWidth=r*2;ink.lineCap=ink.lineJoin="round";ink.beginPath();ink.moveTo(...pts[0]);for(const p of pts)ink.lineTo(...p);if(pts.length===1)ink.lineTo(pts[0][0]+.01,pts[0][1]);ink.stroke()}
-function mendDown(e){try{$("view").setPointerCapture(e.pointerId)}catch(_){}touch.set(e.pointerId,[e.clientX,e.clientY]);
-  if(touch.size===2){line=null;if(!waiting)wipe();const[a,b]=[...touch.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),x:(a[0]+b[0])/2,y:(a[1]+b[1])/2};return}
-  if(touch.size>2||pinch)return;line={pts:[spot(e)],at:[e.clientX,e.clientY],moved:false,r:+$("z").value*unit(),tool}}
-function mendMove(e){if(!touch.has(e.pointerId))return;touch.set(e.pointerId,[e.clientX,e.clientY]);
-  if(pinch&&touch.size===2){const[a,b]=[...touch.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;zoomAt(d/pinch.d,x,y);zoom(Z.k,Z.x+x-pinch.x,Z.y+y-pinch.y);pinch={d,x,y};return}
-  if(!line)return;if(Math.hypot(e.clientX-line.at[0],e.clientY-line.at[1])>7)line.moved=true;if(line.moved){line.pts.push(spot(e));trace(line.pts.slice(-2),line.r)}}
-function mendUp(e){touch.delete(e.pointerId);if(pinch){if(!touch.size)pinch=null;return}const l=line;line=null;if(!l||e.type==="pointercancel"){if(!waiting)wipe();return}
-  if(!l.moved)trace(l.pts,l.r);waiting++;const p=cur;chain=chain.then(()=>mendOne(p,l)).catch(()=>say("That repair didn't work. Try a smaller spot.")).then(()=>{if(!--waiting)wipe();$("undo").disabled=!cur.undo.length})}
+function trace(pts,r){ink.strokeStyle=ink.fillStyle=tool==="back"?"#8ca58d":"#d18a6c";ink.lineWidth=r*2;ink.lineCap=ink.lineJoin="round";ink.beginPath();ink.moveTo(...pts[0]);for(const p of pts)ink.lineTo(...p);if(pts.length===1)ink.lineTo(pts[0][0]+.01,pts[0][1]);ink.stroke()}
+function lineUp(e){const l=line;line=null;if(!l||e.type==="pointercancel"){if(!waiting)wipe();return}
+  if(!l.moved)trace(l.pts,l.r);waiting++;const p=cur;chain=chain.then(()=>mendOne(p,l)).catch(()=>say("That repair didn't work. Try a smaller spot.")).then(()=>{if(!--waiting)wipe();work("");sync()})}
 function under(p,l){const w=p.px.width,h=p.px.height,m=new Uint8Array(w*h),R=l.r;let last=null;const dot=(X,Y)=>{for(let y=Math.max(0,Math.ceil(Y-R));y<=Math.min(h-1,Y+R);y++)for(let x=Math.max(0,Math.ceil(X-R));x<=Math.min(w-1,X+R);x++)if((x-X)**2+(y-Y)**2<=R*R)m[y*w+x]=1};
   for(const[x,y]of l.pts){if(last){const n=Math.ceil(Math.hypot(x-last[0],y-last[1])/Math.max(1,R*.4));for(let k=1;k<n;k++)dot(last[0]+(x-last[0])*k/n,last[1]+(y-last[1])*k/n)}dot(x,y);last=[x,y]}return m}
 async function mendOne(p,l){if(p!==cur||!p.px)return;const w=p.px.width,h=p.px.height;
-  if(l.tool==="back"){const m=under(p,l),a=all(p).filter(i=>m[i]);if(!a.length)return say("No repair there to put back.");p.undo.push({add:take(p,a)});drop(p,a);say("Put back as it was.")}
-  else{say("Repairing");let m;
+  if(l.tool==="back"){const m=under(p,l),a=all(p).filter(i=>m[i]);if(!a.length)return say("No repair there to put back.");push(p,{back:take(p,a)});drop(p,a);say("Put back as it was.")}
+  else{work("Repairing");let m;
     if(l.tool==="brush")m=under(p,l);
     else{const far=[];let q=null;for(const s of l.pts)if(!q||Math.hypot(s[0]-q[0],s[1]-q[1])>l.r*.4){far.push(s);q=s}
       // fill the steps between the recorded points of a fast stroke
@@ -571,54 +701,101 @@ async function mendOne(p,l){if(p!==cur||!p.px)return;const w=p.px.width,h=p.px.h
       m=new Uint8Array(w*h);for(const i of g.px)m[i]=1}
     const todo=new Uint8Array(w*h),bad=new Uint8Array(p.mask);let n=0;for(let i=0;i<m.length;i++)if(m[i]&&!p.mask[i]){todo[i]=bad[i]=1;n++}
     if(!n)return say("That spot is already repaired.");if(n>w*h*.3)return say("That's too much to fill from the rest of the photo. Try a smaller area.");
-    const r=await run("fill",p.base,w,h,bad,todo);if(p!==cur||!p.px)return;put(p,{...r,w,h});p.undo.push({cut:r.idx});say("Filled in. If it looks wrong, press Undo, or use Put back on part of it.")}
-  p.look=p.base;if(p.b)focus(p);else draw()}
-$("auto").onclick=()=>{const p=cur;p.auto=!p.auto;p.undo=[];$("auto").setAttribute("aria-pressed",p.auto);if(p.got){chain=chain.then(()=>{if(p===cur&&p.px)useFix(p,p.auto)});say(p.auto?status(p):"Automatic repair is off for this print.")}else autofix(p)};
-$("mend").onclick=()=>{setMode("mend");$("undo").disabled=!cur.undo.length;say("Anything it missed? Tap a scratch or tear, or rub over small spots. Use Put back if it fixed something it shouldn't have. "+(matchMedia("(pointer:coarse)").matches?"Pinch":"Scroll")+" to zoom.")};
+    const r=await run("fill",p.base,w,h,bad,todo);if(p!==cur||!p.px)return;const fill={...r,w,h};put(p,fill);push(p,{fill});say("Filled in. If it looks wrong, undo it, or use Put back on part of it.")}
+  relook(p)}
+$("auto").onclick=()=>{const p=cur;p.auto=!p.auto;forget(p);if(p.got){chain=chain.then(()=>{if(p===cur&&p.px){useFix(p,p.auto);sync()}});say(p.auto?status(p):"Automatic repair is off for this photo.")}else autofix(p);sync()};
+$("seen").onclick=()=>{seen=!seen;later();sync();say(seen?cur.mask.includes(1)?"Everything repaired is tinted. Check faces and hands.":"Nothing has been repaired on this photo.":HINT)};
+$("mend").onclick=()=>{setMode("mend");say("Tap a scratch or tear. "+(matchMedia("(pointer:coarse)").matches?"Pinch":"Scroll")+" to zoom in.")};
 $("mended").onclick=()=>{chain.then(()=>{setMode("");say(HINT)})};
-$("seen").onclick=()=>{showFixes(!seen);say(seen?cur.mask.includes(1)?"Everything repaired is shown in pink. Check faces and hands, and use Put back on anything it shouldn't have touched.":"Nothing has been repaired on this print.":"Repairs are no longer marked.")};
-$("undo").onclick=()=>{chain=chain.then(()=>{const p=cur,u=p.undo.pop();if(!u)return;if(u.cut)drop(p,u.cut);else put(p,u.add);p.look=p.base;if(p.b)focus(p);else draw();$("undo").disabled=!p.undo.length;say("Undone.")})};
-for(const b of document.querySelectorAll("[data-t]"))b.onclick=()=>{tool=b.dataset.t;for(const o of document.querySelectorAll("[data-t]"))o.setAttribute("aria-pressed",o===b);say({smart:"Tap a scratch or tear, or rub along small spots. Only the damage under your finger is changed.",brush:"Paint over the damage. Everything you paint is replaced.",back:"Rub over a repair to bring the original back."}[tool])};
-$("z").oninput=()=>{$("zo").textContent=$("z").value};
+for(const b of all$("[data-t]"))b.onclick=()=>{tool=b.dataset.t;for(const o of all$("[data-t]"))press(o,o===b);say({smart:"Tap a scratch or tear, or rub along small spots.",brush:"Paint over the damage. Everything you paint is replaced.",back:"Rub over a repair to bring the original back."}[tool])};
+const size=()=>{const i=$("z");$("zo").textContent=i.value;$("zo").disabled=true;i.style.setProperty("--p",(i.value-i.min)/(i.max-i.min))};$("z").oninput=size;size();
 
-function split(v){v=Math.min(100,Math.max(0,v));$("view").style.setProperty("--x",v+"%");$("knob").setAttribute("aria-valuenow",Math.round(v))}
-const at=e=>{const r=$("view").getBoundingClientRect();split((e.clientX-r.left)/r.width*100)};
-let drag=false;
-$("view").addEventListener("pointerdown",e=>{if(mode==="mend")return mendDown(e);if(mode==="tap")return;drag=true;try{$("view").setPointerCapture(e.pointerId)}catch(_){}at(e)});
-$("view").addEventListener("pointermove",e=>{if(mode==="mend")return mendMove(e);if(drag)at(e)});
-for(const n of["pointerup","pointercancel"])$("view").addEventListener(n,e=>{drag=false;if(mode==="mend")mendUp(e)});
-$("view").addEventListener("click",e=>{if(mode==="tap")pick(e)});
-$("knob").addEventListener("keydown",e=>{const d={ArrowLeft:-5,ArrowRight:5,Home:-100,End:100}[e.key];if(d){e.preventDefault();split(+$("knob").getAttribute("aria-valuenow")+d)}});
-for(const k of"swl"){$(k).addEventListener("input",()=>{cur[k]=+$(k).value;later()});$(k).addEventListener("change",strip)}
-let pause=0;$("b").addEventListener("input",()=>{cur.b=+$("b").value;$("bo").textContent=cur.b;clearTimeout(pause);pause=setTimeout(()=>focus(cur),140)});
-$("reset").onclick=()=>{cur.b=0;$("b").value=0;$("bo").textContent=0;focus(cur);cur.s=100;cur.w=cur.l=0;cur.neu=null;cur.bwset=undefined;cur.bw=cur.fix.bw;for(const k of"swl")$(k).value=cur[k];$("bw").setAttribute("aria-pressed",cur.bw);draw();dyes();strip()};
+// Compare line, zoom and pan
+let z=1,ox=0,oy=0,solo=false,sweep=0;const stop=()=>{cancelAnimationFrame(sweep);sweep=0};
+function split(v){v=Math.min(100,Math.max(0,v));$("view").style.setProperty("--x",v+"%");$("knob").setAttribute("aria-valuenow",Math.round(v));$("tb").style.opacity=v<24?0:1;$("ta").style.opacity=v>76?0:1}
+const place=()=>+$("knob").getAttribute("aria-valuenow");
+function zoom(n,cx,cy){const V=$("view"),W=V.clientWidth,H=V.clientHeight;n=Math.min(8,Math.max(1,n));cx=cx??W/2;cy=cy??H/2;ox=cx-(cx-ox)*n/z;oy=cy-(cy-oy)*n/z;z=n;pan(0,0)}
+function pan(dx,dy){const V=$("view");ox=Math.min(0,Math.max(V.clientWidth*(1-z),ox+dx));oy=Math.min(0,Math.max(V.clientHeight*(1-z),oy+dy));
+  V.style.setProperty("--tf",z===1?"none":`translate(${ox}px,${oy}px) scale(${z})`);$("stage").classList.toggle("near",z>1);$("pc").textContent=Math.round(z*100)+"%";$("out1").disabled=z<=1;$("in1").disabled=z>=8}
+const STOPS=[1,1.5,2,3,4,6,8],glide=()=>{const V=$("view");V.classList.add("glide");clearTimeout(glide.t);glide.t=setTimeout(()=>V.classList.remove("glide"),260)};
+$("in1").onclick=()=>{glide();zoom(STOPS.find(s=>s>z+.01)||8)};$("out1").onclick=()=>{glide();zoom([...STOPS].reverse().find(s=>s<z-.01)||1)};$("pc").onclick=()=>{glide();zoom(1)};
+const at=e=>{const r=$("view").getBoundingClientRect();split((e.clientX-r.left)/r.width*100)},pts=new Map;let act="",pinch=null;
+const two=()=>{const[a,b]=[...pts.values()],r=$("view").getBoundingClientRect();return{d:Math.hypot(a.x-b.x,a.y-b.y),x:(a.x+b.x)/2-r.left,y:(a.y+b.y)/2-r.top}};
+$("stage").addEventListener("pointerdown",e=>{if(mode==="trim"||!cur?.px)return;stop();pts.set(e.pointerId,{x:e.clientX,y:e.clientY});try{$("stage").setPointerCapture(e.pointerId)}catch(_){}
+  if(pts.size===2){line=null;if(!waiting)wipe();act="pinch";pinch={...two(),z};return}if(pts.size>2)return;
+  if(mode==="mend"){act="line";line={pts:[spot(e)],at:[e.clientX,e.clientY],moved:false,r:+$("z").value*unit(),tool};return}if(mode==="tap"){act="tap";return}
+  const r=$("view").getBoundingClientRect(),near=Math.abs(e.clientX-r.left-r.width*place()/100)<30;act=solo?(z>1?"pan":""):z>1&&!near?"pan":"split";if(act==="split")at(e)});
+$("stage").addEventListener("pointermove",e=>{const o=pts.get(e.pointerId);if(!o)return;const dx=e.clientX-o.x,dy=e.clientY-o.y;o.x=e.clientX;o.y=e.clientY;
+  if(act==="split")at(e);else if(act==="pan")pan(dx,dy);else if(act==="line"&&line){if(Math.hypot(e.clientX-line.at[0],e.clientY-line.at[1])>7)line.moved=true;if(line.moved){line.pts.push(spot(e));trace(line.pts.slice(-2),line.r)}}
+  else if(act==="pinch"&&pts.size===2){const t=two();$("view").classList.remove("glide");pan(t.x-pinch.x,t.y-pinch.y);pinch.x=t.x;pinch.y=t.y;zoom(pinch.z*t.d/Math.max(20,pinch.d),t.x,t.y)}});
+for(const n of["pointerup","pointercancel"])$("stage").addEventListener(n,e=>{if(!pts.delete(e.pointerId))return;if(act==="line")lineUp(e);else if(act==="tap"&&n==="pointerup")pick(e);if(!pts.size||act!=="pinch")act=""});
+$("stage").addEventListener("wheel",e=>{if(mode==="trim"||!e.ctrlKey&&mode!=="mend")return;e.preventDefault();const r=$("view").getBoundingClientRect();zoom(z*Math.exp(-e.deltaY*(e.ctrlKey?.008:.0022)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+$("knob").addEventListener("keydown",e=>{const d={ArrowLeft:-5,ArrowRight:5,Home:-100,End:100}[e.key];if(d){e.preventDefault();split(place()+d)}});
+$("cmp").onclick=()=>{stop();solo=!solo;press($("cmp"),!solo);$("view").classList.toggle("solo",solo);split(solo?0:50)};
+// Hold to see the whole original
+{let was=null,t0=0;const b=$("orig"),on=()=>{if(was===null&&mode!=="trim"){stop();was=[place(),mode];body.dataset.tool="";t0=performance.now();split(100)}},off=()=>{if(was!==null){split(was[0]);body.dataset.tool=mode;was=null;if(performance.now()-t0<220)say("Hold to see the original.")}};
+ b.addEventListener("pointerdown",on);for(const n of["pointerup","pointercancel","pointerleave","blur"])b.addEventListener(n,off);b.addEventListener("contextmenu",e=>e.preventDefault());
+ b.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();on()}});b.addEventListener("keyup",off)}
+// Only the photo. Real full screen where the browser has it; on iPhone the rest of the page steps aside.
+function lone(on){body.classList.toggle("focus",on);press($("focus"),on);$("focus").setAttribute("aria-label",on?"Show the tools again":"Show only the photo");fit()}
+$("focus").onclick=()=>{const on=!body.classList.contains("focus"),d=document;lone(on);if(on){d.documentElement.requestFullscreen?.().catch(()=>{});scrollTo(0,0)}else if(d.fullscreenElement)d.exitFullscreen()};
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)lone(false)});
 
-$("file").addEventListener("change",async e=>{const files=[...e.target.files].slice(0,30);e.target.value="";if(!files.length)return;let first=null,bad=0;
-  for(let i=0;i<files.length;i++){say(files.length>1?`Opening ${i+1} of ${files.length}`:"Opening your print");await new Promise(r=>setTimeout(r));
-    const u=URL.createObjectURL(files[i]);try{const p=await add(files[i].name||"print",u,false);if(!first){first=p;await show(p)}else strip()}catch(_){bad++;URL.revokeObjectURL(u)}}
-  say(bad?`${bad===1?"One file":bad+" files"} couldn't be opened. Try a JPEG or PNG copy.`:status(first))});
+for(const k of KEYS){$(k).addEventListener("input",()=>{cur[k]=+$(k).value;if(k==="b"){values();clearTimeout(focus.t);focus.t=setTimeout(()=>focus(cur),140)}else later()});$(k).addEventListener("change",commit);
+  $(k+"o").onclick=()=>{cur[k]=SET[k];if(k==="b")focus(cur);draw();commit()}}
+$("reset").onclick=$("reset2").onclick=()=>{if(!cur)return;Object.assign(cur,SET,{neu:null,bwset:undefined,bw:cur.fix.bw});focus(cur);draw();commit();say("Back to the automatic settings.")};
 
-async function full(p){await chain;if(p.b&&!p.det)await focus(p);const list=p.mask?all(p):[],extra=list.length||p.det,c=sized(await load(p.src),1e5,MAX);let im=pixels(c);c.width=c.height=1;const{q,w,h}=cut(im,p,extra?12e6:MAX),T=tab(p),s=rich(p),rest=()=>new Promise(r=>setTimeout(r));
+// Getting around
+const menu=on=>{$("menu").hidden=!on;press($("dots"),on,"aria-expanded")};$("dots").onclick=e=>{e.stopPropagation();menu($("menu").hidden)};addEventListener("click",()=>menu(false));
+addEventListener("keydown",e=>{if($("pack").open||$("sheet").open)return;if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="z"&&body.dataset.mode==="edit"){e.preventDefault();go(e.shiftKey?1:-1)}
+  else if(e.key==="Escape"){if(!$("menu").hidden){menu(false);$("dots").focus()}else if(body.classList.contains("focus"))lone(false);else if(mode)setMode("")}});
+$("try").onclick=()=>{if(cur){tried=true;show(cur)}};
+// The logo goes home from anywhere. Nothing is closed: one button brings the photos back as they were.
+document.querySelector(".brand").onclick=e=>{e.preventDefault();if(busy||loading)return;const p=photos.find(q=>q.sample);if(p&&body.dataset.mode==="edit")leave(()=>{tried=false;away=own().length>0;show(p)});scrollTo(0,0)};
+$("mine").onclick=()=>{const o=own();if(o.length){away=false;show(o.includes(last)?last:o[0])}};
+$("file").addEventListener("change",async e=>{menu(false);const room=LIMIT-own().length,picked=[...e.target.files],files=picked.slice(0,Math.max(0,room));e.target.value="";if(!picked.length||loading||busy)return;if(!files.length)return say(`You already have ${LIMIT} photos open. Remove some to make room.`);let first=null,bad=0;loading=true;
+  for(let i=0;i<files.length;i++){work(files.length>1?`Opening ${i+1} of ${files.length}`:"Opening your photo");await new Promise(r=>setTimeout(r));
+    const u=URL.createObjectURL(files[i]);try{const p=await add(files[i].name||"photo",u,false);if(!first){first=p;tried=true;if(mode)setMode("");await show(p)}else strip()}catch(_){bad++;URL.revokeObjectURL(u)}}
+  loading=false;if(!cur?.looking)work("");if(bad)say(`${bad===1?"One file":bad+" files"} couldn't be opened. Try a JPEG or PNG copy.`);else if(cur?.looking)work("Looking for scratches and tears");else if(cur)say(picked.length>files.length?`Opened the first ${files.length}. You can have ${LIMIT} open at a time.`:status(cur))});
+// Take photos off the page and give their memory back
+async function remove(list){if(busy||loading||!list.length)return;if(mode)setMode("");const i=photos.indexOf(list[0]);for(const p of list)photos.splice(photos.indexOf(p),1);const o=own(),next=list.length===1&&photos[i]&&!photos[i].sample?photos[i]:o[o.length-1]||photos.find(p=>p.sample);
+  for(const p of list)if(!photos.some(q=>q.src===p.src))URL.revokeObjectURL(p.src);tried=o.length>0;away=false;if(next)await show(next);for(const p of list)p.orig=p.px=p.base=p.look=p.mask=p.from=p.tone=p.det=p.got=p.rep=p.small=p.thumb=null;if(!body.dataset.busy)say("Removed from this page. The photo on your device is still there.")}
+$("remove").onclick=()=>remove([cur]);$("clear").onclick=()=>remove(own());
+
+// Export. The file is made while the options are on screen, so Save only has to hand it over.
+async function full(p,o){await chain;if(p.b&&!p.det)await focus(p);const list=p.mask?all(p):[],extra=list.length||p.det,c=sized(await load(p.src),1e5,MAX);let im=pixels(c);c.width=c.height=1;const{q,w,h}=cut(im,p,extra?12e6:MAX),T=tabl(p),s=rich(p),rest=()=>new Promise(r=>setTimeout(r));
   let flat=extra?new Uint8ClampedArray(w*h*4):null;
   if(flat){for(let y=0;y<h;y+=256){const n=Math.min(256,h-y);flat.set(flatten(im.data,im.width,im.height,q,w,h,y,n),y*w*4);if(y%1024===0)await rest()}im=null;if(list.length)patch(flat,w,h,p.px.width,p.px.height,take(p,list))}
   c.width=w;c.height=h;const x=c.getContext("2d");
   for(let y=0;y<h;y+=256){const n=Math.min(256,h-y),d=flat?flat.slice(y*w*4,(y+n)*w*4):flatten(im.data,im.width,im.height,q,w,h,y,n);if(p.det)addDetail(d,w,y,n,h,p.det.D,p.det.w,p.det.h);paint(d,T,s,bwOn(p));x.putImageData(new ImageData(d,w,n),0,y);if(y%1024===0)await rest()}
-  flat=null;const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.94));c.width=c.height=1;if(!b)throw new Error("make");return{b,w,h}}
+  flat=im=null;let out=c,k=o.side/Math.max(w,h);if(o.side&&k<1){out=document.createElement("canvas");out.width=Math.round(w*k);out.height=Math.round(h*k);const g=out.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(c,0,0,out.width,out.height)}
+  const b=await new Promise(r=>out.toBlob(r,"image/"+o.type,o.q)),W=out.width,H=out.height;c.width=c.height=out.width=out.height=1;if(!b)throw new Error("make");return{b,w:W,h:H}}
+const ex={type:"jpeg",side:0,q:.94};let made=null,round=0,making=Promise.resolve();
+function make(){const me=++round,p=cur,o={...ex};made=null;$("go").disabled=true;$("size").textContent="Getting it ready";
+  making=making.then(async()=>{if(me!==round)return;busy=true;try{const r=await full(p,o);if(me!==round)return;const kb=r.b.size/1024;made={...r,name:(p.name.replace(/\.[^.]*$/,"").replace(/[^\w\- ]+/g,"_").trim()||"photo")+"_glowback."+(o.type==="png"?"png":"jpg")};$("size").textContent=`${r.w} × ${r.h}, ${kb>=1024?(kb/1024).toFixed(1)+" MB":Math.round(kb)+" KB"}`;$("go").disabled=false}
+    catch(_){if(me===round)$("size").textContent="This photo is too big for this device to finish. Close other apps, or choose For sharing."}finally{busy=false}})}
+for(const b of all$("[data-save]"))b.onclick=()=>leave(()=>{if(!cur?.px||loading)return;const keep=seen;seen=false;draw();const a=$("after"),c=$("pv"),k=Math.min(1,1000/Math.max(a.width,a.height));c.width=Math.round(a.width*k);c.height=Math.round(a.height*k);const g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(a,0,0,c.width,c.height);seen=keep;if(keep)draw();$("pack").showModal();$("go").focus();make()});
+for(const b of all$("[data-x]"))b.onclick=()=>{const k=b.dataset.x;ex[k]=k==="type"?b.dataset.v:+b.dataset.v;for(const o of all$(`[data-x=${k}]`))press(o,o===b);$("qrow").hidden=ex.type==="png";make()};
+$("pack").onclose=()=>{round++;made=null};
 function hold(b){const u=URL.createObjectURL(b);$("out").src=u;$("sheet").showModal();$("sheet").onclose=()=>{$("out").removeAttribute("src");URL.revokeObjectURL(u)}}
 $("close").onclick=()=>$("sheet").close();
-$("save").onclick=async()=>{if(busy||!cur)return;busy=true;$("save").disabled=true;say("Making your full-size photo");const p=cur;
-  try{const{b,w,h}=await full(p),filename=(p.name.replace(/\.[^.]*$/,"").replace(/[^\w\- ]+/g,"_")||"print")+"_glowback.jpg",done=`${w} × ${h}. Keep the original print, too.`;
-    const file=new File([b],filename,{type:"image/jpeg"}),finger=matchMedia("(pointer:coarse)").matches;
-    if(finger&&navigator.canShare?.({files:[file]})){
-      try{await navigator.share({files:[file]});say("Ready at "+done)}
-      catch(e){if(e.name==="AbortError")say("Not saved.");else{hold(b);say("")}}}      // the tap expired while a big photo was being made
-    else{const l=document.createElement("a");l.href=URL.createObjectURL(b);l.download=filename;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),6e4);say("Saved at "+done)}
-  }catch(_){say("That photo was too big for this device to finish. Close other apps and try again.")}
-  busy=false;$("save").disabled=false};
-const ro=new ResizeObserver(fit);ro.observe($("stage"));addEventListener("resize",fit);
+$("go").onclick=async()=>{if(!made||$("go").disabled)return;const{b,w,h,name}=made,file=new File([b],name,{type:b.type}),size=`${w} × ${h}`;$("go").disabled=true;
+  const done=t=>{$("pack").close();if(t)say(t)};
+  if(saver){try{await saver.save({filename:name,data:b});done("Saved at "+size+".")}catch(e){if(e?.code==="declined")$("size").textContent="Not saved.";else if(e?.code==="rate_limited")$("size").textContent="Wait a moment, then press Save photo again.";else{done();hold(b)}}}
+  else if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});done("Ready at "+size+".")}catch(e){if(e.name==="AbortError")$("size").textContent="Not saved.";else{done();hold(b)}}}
+  else if(WEB){const l=document.createElement("a");l.href=URL.createObjectURL(b);l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),6e4);done("Saved at "+size+".")}
+  else{done();hold(b)}
+  $("go").disabled=false};
+
+new ResizeObserver(fit).observe($("stage"));addEventListener("resize",fit);
 const home=matchMedia("(display-mode:standalone)").matches||navigator.standalone,ios=/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-$("add").textContent=home?"Works offline once it has been opened.":ios?"To keep it as an app: tap Share in Safari, then Add to Home Screen. It then works offline.":"To keep it as an app: open your browser's menu and choose Install or Add to Home screen. It then works offline.";
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-add("beach",SAMPLE,true).then(p=>{if(!cur&&photos.length===1)show(p)});
+$("add").textContent=home?"It’s on your Home Screen, so it works without a connection.":ios?"In Safari, tap Share, then Add to Home Screen. It then opens like an app and works without a connection.":"Open your browser’s menu and choose Install or Add to Home screen. It then works without a connection.";
+if(WEB&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+for(const a of all$(".mail"))a.href="mailto:averyfeynman@gmail.com?subject="+encodeURIComponent("Glowback "+$("ver").textContent);
+// One opening move: the line crosses the first example to show what the app does
+(async()=>{for(const[src,name,set]of SAMPLES)try{const p=await add(name,src,true);Object.assign(p,set);p.was=snap(p);
+  if(src===SAMPLES[0][0])$("figd").innerHTML=bars(p.fix.kept);if(cur){if(cur.sample)strip();continue}
+  await show(p);if(!calm.matches&&cur===p){const t0=performance.now(),move=t=>{const q=Math.min(1,Math.max(0,(t-t0-300)/1400)),e=1-Math.pow(1-q,3);split(92-42*e);sweep=q<1?requestAnimationFrame(move):0};split(92);sweep=requestAnimationFrame(move)}}catch(_){}})();
+
 }
 </script></body></html>

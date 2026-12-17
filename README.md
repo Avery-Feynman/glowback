@@ -17,7 +17,7 @@ No account, no ads. Photos are worked on inside your own device and never upload
 3. Drag the line to compare.
 4. Tap **Export**, then **Save photo**. You can pick JPEG or PNG, and the size: enlarged to twice the size (for photos up to 4 megapixels), original, or a smaller copy for sharing. The exact size is shown before you save.
 
-Want to adjust it? The tools are in four groups. **Crop** straightens and rotates, or pulls another print out of the same photo. **Restore** holds Strength, Add color, Tap a white and black and white. **Repair** turns the automatic repair on or off, shows what it changed, and lets you touch up by hand. **Adjust** holds Warmth, Light and Deblur. Undo and redo are at the top.
+Want to adjust it? The tools are in four groups. **Crop** straightens and rotates, or pulls another print out of the same photo. **Restore** holds Strength, Add color, Tap a white and black and white. **Repair** turns the automatic repair on or off, shows what it changed, and lets you touch up by hand. **Adjust** holds Warmth, Light and Deblur. Undo and redo are at the top, and cover cropping and rotating too.
 
 To keep it as an app on iPhone, open the link in Safari, tap Share, then **Add to Home Screen**. On Android, choose **Install** or **Add to Home screen** in the browser menu. After that it works offline. Adding color downloads about 60 MB the first time, then that works offline too.
 
@@ -25,7 +25,7 @@ The first page is a slideshow of the examples. It stops as soon as you touch any
 
 ## How it works
 
-Color prints are made of three dyes that fade at different speeds. Glowback estimates how much of each is left from the photo itself, judges how sure it is that the print has faded, and reverses the loss to match. The percentages it shows are rough estimates, not measurements. A small detector, trained for this app and running on your device, marks scratches, cracks and tears. A second, simpler check looks for dust specks, but only on large calm areas such as sky, because on a face the same dot could be an eye or a mole. Each one is then filled by copying nearby parts of the same photo. Nothing generates new faces.
+Color prints are made of three dyes that fade at different speeds. Glowback estimates how much of each is left from the photo itself, judges how sure it is that the print has faded, and reverses the loss to match. The percentages it shows are rough estimates, not measurements. A small detector, trained for this app and running on your device, marks bare paper, cracks, scratches and ink. It was trained on public domain photos from the Library of Congress with damage drawn on them. Each mark then has to pass a few plain rules before anything is repaired: a lone dot is left alone, and a dark line has to be as black as anything in the photo, or lie on a perfectly even spot. The rules are strict on purpose, because a missed scratch is easy to fix by hand and a wrongly repaired face is not. A second, simpler check looks for dust specks, but only on large calm areas such as sky, because on a face the same dot could be an eye or a mole. Each one is then filled by copying nearby parts of the same photo. Nothing generates new faces.
 
 **Add color** runs [DDColor](https://github.com/piddnad/DDColor) (the tiny model) on your device. It looks at a small gray copy of the photo and suggests a likely color for each spot. The detail and brightness stay the photo's own. It looks four times: at the whole photo, at a brighter copy, and at each half up close, so that small faces and hands get color too. The color appears after the first look and improves from there. When a photo is so rough that the model sees almost no color in it, the app looks again at softened copies, plain and mirrored, averages them, removes the overall tint and keeps the result muted. Its weights are stored in 8 bits and its last stage is reordered, which takes it from 220 MB to 56 MB and gives nearly the same colors.
 
@@ -38,7 +38,8 @@ Color prints are made of three dyes that fade at different speeds. Glowback esti
 - It works best on prints that have turned pink or red. Yellowed prints are harder, because it can look the same as warm light: use Warmth, Strength or Tap a white.
 - Photos that haven't faded don't need this, and it will still change them a little.
 - Small, heavily compressed copies, such as photos saved from social media, have lost detail that nothing here can bring back. A fresh scan or photo of the print itself gives a much better result.
-- The detector can miss damage, or mark something that isn't damage. Look twice at faces and hands.
+- The detector can miss damage, above all faint scratches and creases and large torn corners. Use **Touch up** for those.
+- It can also mark something that isn't damage. Chalk drawings look like scratches to it, and so can a thin pole. Look twice at faces and hands.
 - Large tears look good at normal size and smudgy up close.
 - Deblur helps soft focus, not motion blur.
 - Visits are counted with [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/), without cookies. It sees that the page was opened, from which country, site and kind of device, and how fast it loaded. Photos and their names are never sent. A visit made offline isn't counted.

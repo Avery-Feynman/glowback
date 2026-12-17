@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 blob: 'wasm-unsafe-eval' 'sha256-Mdcd0Fwyi8n7aW42ehAqMrGimsJbeP7j+iQS8Qwy+0Q=' 'sha256-jQ/BXGrJ4LkaJrCDT9lEkAEwqjAbIGmT2AIsAiYliJ0='; worker-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 blob: 'wasm-unsafe-eval' 'sha256-Mdcd0Fwyi8n7aW42ehAqMrGimsJbeP7j+iQS8Qwy+0Q=' 'sha256-BuuGiP8wg01euguoVOXkDMo8ZKOW5Cgzu0CJTDuN9b4='; worker-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Glowback: free old photo restoration</title>
 <meta name="description" content="Bring your memories back. Glowback restores faded color, adds color to black and white, and repairs scratches and tears. Free. No account, and your photos stay on your device.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://glowback.feynmanstudio.com/"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0d0e1c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Glowback"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta property="og:title" content="Glowback"><meta property="og:description" content="Bring your memories back. Restore, colorize and repair old photos for free. Your photos stay on your device."><meta property="og:image" content="https://glowback.feynmanstudio.com/share.jpg?v=2"><meta property="og:url" content="https://glowback.feynmanstudio.com/"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -31,6 +31,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .sq[aria-pressed=true]{color:var(--tint)}
 @media(hover:hover){.btn:hover:not(:disabled){background:#303449}.btn.key:hover:not(:disabled){background:var(--act) border-box;filter:brightness(1.12)}.btn.plain:hover:not(:disabled){background:#b9b4f024}.sq:hover:not(:disabled){background:var(--raise)}}
 
+body.over::after{content:"Drop your photos here";position:fixed;inset:14px;z-index:60;display:grid;place-items:center;border:2px dashed var(--tint);border-radius:24px;background:#0d0e1ce8;font-size:24px;font-weight:600;pointer-events:none}
 header{position:relative;z-index:5;display:flex;align-items:center;gap:2px;height:var(--top);padding:env(safe-area-inset-top) calc(var(--gut) - 6px) 0 var(--gut)}
 .brand{display:flex;align-items:center;gap:9px;margin-right:auto;min-height:44px;color:inherit;text-decoration:none;font:600 23px/1 Figtree,system-ui,sans-serif;letter-spacing:-.03em}.brand svg{width:31px;height:31px;flex:none}
 .links,.gh,.safe,#save,#side{display:none}
@@ -234,7 +235,7 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
 <figure id="fig"><div id="figd" style="display:grid;gap:18px"></div><figcaption>What’s left of the color in the beach photo. These are rough estimates read from the photo, not a lab measurement.</figcaption></figure></section>
 <section id="know" class="s"><div><h3>Faces stay as they were</h3><p>No new faces are drawn. The repair can still miss damage, or mark something that isn’t damage, so turn on Show repairs and check faces and hands.</p></div><div><h3>Added color is a guess</h3><p>Black and white film never recorded color, so Add color picks likely ones. Skies, grass and skin usually look right. A dress it paints blue may have been green.</p></div><div><h3>Photographing a print</h3><p>Lay it flat near a window, out of direct sun, with the flash off. Use a plain table, and hold the phone straight above it.</p></div><div><h3>Keep your originals</h3><p>Saved copies leave out the date and location, and very large photos come out smaller. Never throw away the print.</p></div><div><h3>Keep it on your phone</h3><p id="add"></p></div></section>
 <section id="contact"><a class="mail" aria-label="Email us at hello@feynmanstudio.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg><span>hello@feynmanstudio.com</span></a></section>
-<footer><span id="ver">Version 1.7.0</span><span>Example photos: Russell Lee, Dorothea Lange and Arthur Rothstein (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span><span>We count visits with Cloudflare, without cookies. Your photos are never part of it.</span></footer>
+<footer><span id="ver">Version 1.7.1</span><span>Example photos: Russell Lee, Dorothea Lange and Arthur Rothstein (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span><span>We count visits with Cloudflare, without cookies. Your photos are never part of it.</span></footer>
 </div>
 <dialog id="pack" aria-labelledby="pt"><form method="dialog"><div class="pic"><canvas id="pv" role="img" aria-label="Preview of the restored photo"></canvas></div><div class="set"><h2 id="pt">Export your photo</h2>
 <div class="opt"><span id="o1">Format</span><div class="seg" role="group" aria-labelledby="o1"><button type="button" data-x="type" data-v="jpeg" aria-pressed="true">JPEG</button><button type="button" data-x="type" data-v="png" aria-pressed="false">PNG</button></div></div>
@@ -526,14 +527,17 @@ function pct(a,t,p){let s=0,k=t*p;for(let i=0;i<256;i++){s+=a[i];if(s>=k&&s>0)re
 
 // d: RGBA pixels of a small, already cropped copy of the print
 function analyse(d,w,h){
-  const H=[0,1,2].map(()=>new Float64Array(256)),mx=Math.round(w*.07),my=Math.round(h*.07);let n=0;
+  const H=[0,1,2].map(()=>new Float64Array(256)),mx=Math.round(w*.07),my=Math.round(h*.07);let n=0,vivid=0;
   const L=new Float64Array(256),bins=Array.from({length:32},()=>[0,0,0,0,0]);
   for(let y=my;y<h-my;y++)for(let x=mx;x<w-mx;x++){const i=(y*w+x)*4,r=d[i],g=d[i+1],b=d[i+2],l=luma(r,g,b);
-    H[0][r]++;H[1][g]++;H[2][b]++;L[l|0]++;n++;
+    H[0][r]++;H[1][g]++;H[2][b]++;L[l|0]++;n++;vivid+=Math.max(r,g,b)-Math.min(r,g,b);
     const q=bins[l>>3],u=r-l,v=b-l;q[0]++;q[1]+=u;q[2]+=v;q[3]+=u*u;q[4]+=v*v}
   // Black and white print: at any one brightness every pixel has the same tint
   let spread=0;for(const q of bins)if(q[0]){const a=q[1]/q[0],b=q[2]/q[0];spread+=q[3]-a*a*q[0]+q[4]-b*b*q[0]}
-  const tint=Math.sqrt(spread/n),bw=tint<2.6;
+  // (rounding can leave the sum a hair below zero). A picture all in one strong color, like a red lamp, is not a black and white print.
+  n=Math.max(1,n);const tint=Math.sqrt(Math.max(0,spread)/n),bw=tint<2.6&&vivid/n<110;
+  // Nearly the same tone all over says nothing about fading, so such a picture is left as it is. Real photos are far above this.
+  const range=Math.max(...H.map(a=>pct(a,n,.995)-pct(a,n,.004)));
   // Paper white: a plain bright border around the picture tells us exactly how far the paper has yellowed
   const ring=[[],[],[]];
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const e=Math.min(x/w,y/h,1-(x+1)/w,1-(y+1)/h);
@@ -543,13 +547,13 @@ function analyse(d,w,h){
   const border=tight&&pl>150&&pl>=pct(L,n,.93)-6;
   const white=[],black=[],kept=[];
   for(let c=0;c<3;c++){white[c]=Math.max(40,pct(H[c],n,.995));if(border)white[c]=Math.max(at(ring[c],.5),Math.min(white[c],at(ring[c],.5)+10));
-    black[c]=Math.min(white[c]-24,pct(H[c],n,.004))}
+    black[c]=Math.max(0,Math.min(white[c]-24,pct(H[c],n,.004)))}
   // No clean white in the picture (sunset, dark room): trust the brightest colour less
   if(!border){const top=Math.max(...white);for(let c=0;c<3;c++)white[c]=Math.max(white[c],top*.62)}
   for(let c=0;c<3;c++)kept[c]=Math.min(1,Math.max(.3,Math.log((black[c]+2)/white[c])/Math.log(.045)));
   // How sure is it that this print has faded? Weak blacks say so, and so do pink whites, which no daylight makes.
   const lw=white.map(v=>Math.log(v/255)),pinkness=(lw[0]+lw[2])/2-lw[1],loss=(3-kept[0]-kept[1]-kept[2])/3,ramp=(v,a,b)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};
-  const sure=bw?1:.4+.6*Math.max(ramp(loss,.15,.45),ramp(pinkness,0,.05));
+  const sure=(bw?1:.4+.6*Math.max(ramp(loss,.15,.45),ramp(pinkness,0,.05)))*ramp(range,10,40);
   // Yellow or blue may only be sunset or shade, and green is never fading, so a little of those is left alone. Pink is always taken out.
   const ease=(v,td,tg)=>{const m=(v[0]+v[1]+v[2])/3,day=(v[0]-v[2])/2,pink=(v[0]+v[2])/2-v[1],d=day*day*day/(day*day+td*td),p=pink<0?pink*pink*pink/(pink*pink+tg*tg):pink;return[m+p/3+d,m-2*p/3,m+p/3-d]};
   const sun=1-.85*ramp(pinkness,.01,.06);if(!border&&!bw){ease(lw,.1*sun,.1).forEach((v,c)=>{white[c]=Math.min(255,255*Math.exp(v))});ease(kept,.15*sun,.0001).forEach((v,c)=>{kept[c]=Math.min(1,Math.max(.3,v))})}
@@ -642,7 +646,7 @@ function flatten(src,sw,sh,quad,w,h,y0=0,rows=h){
   for(let j=0;j<rows;j++){const v=(y0+j+.5)/h;for(let i=0;i<w;i++,o+=4){const u=(i+.5)/w,z=g*u+k*v+1;
     const X=Math.min(sw-1.001,Math.max(0,(a*u+b*v+x0)/z)),Y=Math.min(sh-1.001,Math.max(0,(e*u+f*v+ya)/z)),xi=X|0,yi=Y|0,p=X-xi,q=Y-yi,m=(yi*sw+xi)*4,r=m+sw*4;
     const A=(1-p)*(1-q),B=p*(1-q),C=(1-p)*q,E=p*q;
-    out[o]=src[m]*A+src[m+4]*B+src[r]*C+src[r+4]*E+.5;out[o+1]=src[m+1]*A+src[m+5]*B+src[r+1]*C+src[r+5]*E+.5;out[o+2]=src[m+2]*A+src[m+6]*B+src[r+2]*C+src[r+6]*E+.5;out[o+3]=255}}
+    out[o]=src[m]*A+src[m+4]*B+src[r]*C+src[r+4]*E;out[o+1]=src[m+1]*A+src[m+5]*B+src[r+1]*C+src[r+5]*E;out[o+2]=src[m+2]*A+src[m+6]*B+src[r+2]*C+src[r+6]*E;out[o+3]=255}}
   return out}
 const sides=(q,W,H)=>{const l=(a,b)=>Math.hypot((a[0]-b[0])*W,(a[1]-b[1])*H);return[(l(q[0],q[1])+l(q[3],q[2]))/2,(l(q[0],q[3])+l(q[1],q[2]))/2]};
 
@@ -894,10 +898,18 @@ $("try").onclick=()=>{if(cur){tried=true;show(cur)}};
 // The logo goes home from anywhere. Nothing is closed: one button brings the photos back as they were.
 document.querySelector(".brand").onclick=async e=>{e.preventDefault();if(busy)await making;if(loading)return;const p=photos.find(q=>q.sample);if(p&&body.dataset.mode==="edit")leave(()=>{tried=false;away=own().length>0;reel.touched=false;Promise.resolve(show(p)).then(begin)});scrollTo(0,0)};
 $("mine").onclick=()=>{const o=own();if(o.length){away=false;show(o.includes(last)?last:o[0])}};
-$("file").addEventListener("change",async e=>{menu(false);const room=LIMIT-own().length,picked=[...e.target.files],files=picked.slice(0,Math.max(0,room));e.target.value="";if(!picked.length)return;if(loading)return say("Still opening the last photos. Try again in a moment.");if(busy)await making;if(!files.length)return say(`You already have ${LIMIT} photos open. Remove some to make room.`);let first=null,bad=0;loading=true;
+const unopened=(n,names)=>names.some(x=>/\.hei[cf]$/i.test(x))?"This browser can't open HEIC photos, the kind iPhones take. Try Safari, or save the photo as a JPEG first.":`${n===1?"One file":n+" files"} couldn't be opened. Try a JPEG or PNG copy.`;
+$("file").addEventListener("change",e=>{const l=[...e.target.files];e.target.value="";bring(l)});
+async function bring(picked){menu(false);const room=LIMIT-own().length,files=picked.slice(0,Math.max(0,room)),no=[];if(!picked.length)return;if(loading)return say("Still opening the last photos. Try again in a moment.");if(busy)await making;if(!files.length)return say(`You already have ${LIMIT} photos open. Remove some to make room.`);let first=null,bad=0;loading=true;
   for(let i=0;i<files.length;i++){work(files.length>1?`Opening ${i+1} of ${files.length}`:"Opening your photo");await new Promise(r=>setTimeout(r));
-    const u=URL.createObjectURL(files[i]);try{const p=await add(files[i].name||"photo",u,false);if(!first){first=p;tried=true;if(mode)setMode("");await show(p)}else strip()}catch(_){bad++;URL.revokeObjectURL(u)}}
-  loading=false;if(!cur?.looking)work("");if(bad)say(`${bad===1?"One file":bad+" files"} couldn't be opened. Try a JPEG or PNG copy.`);else if(cur?.looking)work("Looking for scratches and tears");else if(cur)say(picked.length>files.length?`Opened the first ${files.length}. You can have ${LIMIT} open at a time.`:status(cur))});
+    const u=URL.createObjectURL(files[i]);try{const p=await add(files[i].name||"photo",u,false);if(!first){first=p;tried=true;if(mode)setMode("");await show(p)}else strip()}catch(_){bad++;no.push(files[i].name);URL.revokeObjectURL(u)}}
+  loading=false;if(!cur?.looking)work("");if(bad)say(unopened(bad,no));else if(cur?.looking)work("Looking for scratches and tears");else if(cur)say(picked.length>files.length?`Opened the first ${files.length}. You can have ${LIMIT} open at a time.`:status(cur))}
+// Dropping photos anywhere on the page opens them. Without this the browser would leave the page to show the file, and unsaved work would be lost.
+{let mine=false;const files=e=>!mine&&[...e.dataTransfer?.types||[]].includes("Files"),over=on=>document.body.classList.toggle("over",on);
+addEventListener("dragstart",()=>{mine=true});addEventListener("dragend",()=>{mine=false});
+addEventListener("dragover",e=>{if(!files(e))return;e.preventDefault();const ok=!document.querySelector("dialog[open]");e.dataTransfer.dropEffect=ok?"copy":"none";over(ok)});
+addEventListener("dragleave",e=>{if(!e.relatedTarget)over(false)});
+addEventListener("drop",e=>{over(false);if(!files(e))return;e.preventDefault();if(!document.querySelector("dialog[open]"))bring([...e.dataTransfer.files])})}
 // Take photos off the page and give their memory back
 let removing=false;
 async function remove(list){if(removing||loading)return;removing=true;try{if(busy)await making;await removeAll(list.filter(p=>photos.includes(p)))}finally{removing=false}}

@@ -12,7 +12,7 @@ No account, no ads. Photos are worked on inside your own device and never upload
 
 ## Use it
 
-1. Lay the print flat near a window and take a photo of it, or choose one you already have.
+1. Lay the print flat near a window and take a photo of it, or choose one you already have. On a computer you can also drop photos anywhere on the page.
 2. Tap **Restore a photo**. It finds the print, straightens it, corrects the fading and repairs the damage it can find.
 3. Drag the line to compare.
 4. Tap **Export**, then **Save photo**. You can pick JPEG or PNG, and the size: enlarged to twice the size (for photos up to 4 megapixels), original, or a smaller copy for sharing. The exact size is shown before you save.

@@ -1,6 +1,6 @@
 // Keeps a copy of the app on the device so it works without signal.
 // Change the version whenever any file changes.
-const CACHE = "glowback-1.6.1";
+const CACHE = "glowback-1.6.2";
 const FRESH = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 // These are large and rarely change. ?h= is the start of the file's SHA-256, so a copy already on the device is reused, and a wrong one never is.
 const KEEP = ["repairs.bin?h=066d04b83542", "bus.jpg?h=336aaec0cf18", "bus-color.webp?h=626f59297ae0", "quilt.jpg?h=ac311d3ee7fd", "quilt-color.webp?h=9dba351e3c89", "carnival.jpg?h=d2edc5f39418", "carnival-color.webp?h=a0a38995e3b8", "sergeant.jpg?h=6900a23db351", "sergeant-color.webp?h=2693e5631aff", "singing.jpg?h=a77a99d73edf", "singing-color.webp?h=1d58889ba1a9", "dance.jpg?h=91a5fb321547", "dance-color.webp?h=fc8de1cb9fa2", "dolls.jpg?h=593836a66f40", "dolls-color.webp?h=11c00be88f8a", "family.jpg?h=90765874d81f", "sample.jpg?h=258ee3193592", "portrait.jpg?h=e8ada846ed79", "boat.jpg?h=a3c36d08d2fd", "hotels.jpg?h=085fd8488ded", "detector.js?h=49c42ab52525", "figtree.woff2?h=4ba7d3d09669"];

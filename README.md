@@ -41,6 +41,7 @@ Color prints are made of three dyes that fade at different speeds. Glowback esti
 - The detector can miss damage, or mark something that isn't damage. Look twice at faces and hands.
 - Large tears look good at normal size and smudgy up close.
 - Deblur helps soft focus, not motion blur.
+- Visits are counted with [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/), without cookies. It sees that the page was opened, from which country, site and kind of device, and how fast it loaded. Photos and their names are never sent. A visit made offline isn't counted.
 - Saved copies leave out the date and location, and very large photos are saved smaller: up to 16 megapixels, or 12 when something was repaired or deblurred. Keep your originals.
 
 ## Help test it

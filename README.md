@@ -27,14 +27,14 @@ The first page is a slideshow of the examples. It stops as soon as you touch any
 
 Color prints are made of three dyes that fade at different speeds. Glowback estimates how much of each is left from the photo itself, judges how sure it is that the print has faded, and reverses the loss to match. The percentages it shows are rough estimates, not measurements. A small detector, trained for this app and running on your device, marks scratches, cracks and tears. Each one is then filled by copying nearby parts of the same photo. Nothing generates new faces.
 
-**Add color** runs [DDColor](https://github.com/piddnad/DDColor) (the tiny model) on your device. It looks at a small gray copy of the photo and suggests a likely color for each spot. The detail and brightness stay the photo's own. Its weights are stored in 8 bits and its last stage is reordered, which takes it from 220 MB to 56 MB and gives nearly the same colors.
+**Add color** runs [DDColor](https://github.com/piddnad/DDColor) (the tiny model) on your device. It looks at a small gray copy of the photo and suggests a likely color for each spot. The detail and brightness stay the photo's own. It looks four times: at the whole photo, at a brighter copy, and at each half up close, so that small faces and hands get color too. The color appears after the first look and improves from there. Its weights are stored in 8 bits and its last stage is reordered, which takes it from 220 MB to 56 MB and gives nearly the same colors.
 
 **Enlarged** doubles small photos. A very small model, trained for this app on public domain photos, cleans up the edges. It was trained only to match real detail, not to make any up, so the effect is gentle.
 
 ## Limits
 
 - Added color is a guess. Black and white film never recorded color, so a dress it paints blue may have been green. Please say so when you share one.
-- Adding color takes roughly 10 to 30 seconds and needs about 350 MB of free memory, so it may not work on older phones.
+- Color appears in roughly 10 to 30 seconds and takes two or three times as long to finish. It needs about 350 MB of free memory, so it may not work on older phones.
 - It works best on prints that have turned pink or red. Yellowed prints are harder, because it can look the same as warm light: use Warmth, Strength or Tap a white.
 - Photos that haven't faded don't need this, and it will still change them a little.
 - The detector can miss damage, or mark something that isn't damage. Look twice at faces and hands.

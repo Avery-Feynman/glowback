@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' 'sha256-kGDRgowP1scPXBiqMXbU0hRevpcMdbFIqiy8BEaQruo=' 'sha256-QhtfheVEk0n0bfOgiXHaBgpyghcsBks64UbQMrdyJAw='; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' 'sha256-kGDRgowP1scPXBiqMXbU0hRevpcMdbFIqiy8BEaQruo=' 'sha256-tn9V88902YD8Jp35Guhufd8l1wfFikvmmDpJQ3QoM6U='; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Glowback: free old photo restoration</title>
 <meta name="description" content="Restore the photograph. Preserve the memory. For free. Glowback brings back faded color, adds color to black and white, and repairs scratches and tears. No account, and your photos stay on your device.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -440,14 +440,34 @@ async function start(){const{base,files:f}=set;if(!self.ort){importScripts(base+
 async function grab(list,total,tell){const out=new Uint8Array(total);let n=0,last=-1;for(const u of list){const r=await fetch(set.base+u);if(!r.ok)throw new Error("get");const b=r.body.getReader();for(;;){const{done,value}=await b.read();if(done)break;if(n+value.length>total)throw new Error("size");out.set(value,n);n+=value.length;const q=Math.round(n/1e6);if(q!==last){last=q;tell(q)}}}if(n!==total)throw new Error("size");return out}
 // "disabled" keeps the weights packed until each one is needed: about 340 MB at most instead of 900, at the same speed
 const open=(b,lean)=>ort.InferenceSession.create(b,{executionProviders:["wasm"],enableCpuMemArena:false,enableMemPattern:false,graphOptimizationLevel:lean?"disabled":"all"});
-function soften(s,n,sg){const r=4,k=[];let t=0;for(let i=-r;i<=r;i++){k.push(Math.exp(-i*i/2/sg/sg));t+=k[i+r]}const a=new Float32Array(n*n),o=new Float32Array(n*n),c=v=>Math.min(n-1,Math.max(0,v));
+function soften(s,n,sg){const r=Math.ceil(3*sg),k=[];let t=0;for(let i=-r;i<=r;i++){k.push(Math.exp(-i*i/2/sg/sg));t+=k[i+r]}const a=new Float32Array(n*n),o=new Float32Array(n*n),c=v=>Math.min(n-1,Math.max(0,v));
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){let v=0;for(let i=-r;i<=r;i++)v+=s[y*n+c(x+i)]*k[i+r];a[y*n+x]=v/t}for(let y=0;y<n;y++)for(let x=0;x<n;x++){let v=0;for(let i=-r;i<=r;i++)v+=a[c(y+i)*n+x]*k[i+r];o[y*n+x]=v/t}return o}
 const J={
-  async color(g){const{files:f,size}=set;postMessage(["get",0]);let bytes=await grab(f.color,size,q=>postMessage(["get",q]));postMessage(["paint"]);await start();const s=await open(bytes,true),n=512;bytes=null;
-    const go=async g=>{const x=new Float32Array(3*n*n);x.set(g);x.set(g,n*n);x.set(g,2*n*n);const r=(await s.run({gray_rgb:new ort.Tensor("float32",x,[1,3,n,n])})).ab.data;let m=0;for(let i=0;i<n*n;i++)m+=Math.hypot(r[i],r[i+n*n]);return{r,m:m/n/n}};
+  // gs: the whole photo, then its two overlapping halves (wide: side by side, else one above the other), each a 512 x 512 gray copy
+  async color(gs,wide){const{files:f,size}=set;postMessage(["get",0]);let bytes=await grab(f.color,size,q=>postMessage(["get",q]));postMessage(["paint"]);await start();const s=await open(bytes,true),n=512,N=n*n;bytes=null;
+    const look=async g=>{const x=new Float32Array(3*N);x.set(g);x.set(g,N);x.set(g,2*N);return(await s.run({gray_rgb:new ort.Tensor("float32",x,[1,3,n,n])})).ab.data},
+      mean=r=>{let m=0;for(let i=0;i<N;i++)m+=Math.hypot(r[i],r[i+N]);return m/N},
+      each=(r,f)=>{const o=new Float32Array(2*N);for(const c of[0,N])o.set(f(r.subarray(c,c+N)),c);return o},
+      pack=r=>{const o=new Int8Array(2*N);for(let i=0;i<o.length;i++)o[i]=Math.max(-127,Math.min(127,Math.round(r[i])));return o},
+      // Where one look left a patch gray and another was sure of a color, the sure one counts for more
+      blend=l=>{const o=new Float32Array(2*N),t=new Float32Array(N);for(const r of l){const c=new Float32Array(N);for(let i=0;i<N;i++)c[i]=Math.hypot(r[i],r[i+N])+.001;const k=soften(c,n,3);for(let i=0;i<N;i++){o[i]+=r[i]*k[i];o[i+N]+=r[i+N]*k[i];t[i]+=k[i]}}for(let i=0;i<N;i++){o[i]/=t[i];o[i+N]/=t[i]}
+        const g=Math.min(1.25,Math.max(...l.slice(0,2).map(mean))/mean(o));for(let i=0;i<o.length;i++)o[i]*=g;return o};
+    // A badly faded photo gets some contrast back first, but only as much as an ordinary print has. More than that and painted metal starts to look bare.
+    {const h=Float32Array.from(gs[0]).sort(),lo=h[N*.005|0],hi=h[N*.995|0];if(hi-lo<.66)for(const g of gs)for(let i=0;i<N;i++)g[i]=Math.max(0,Math.min(1,.1+(g[i]-lo)/Math.max(hi-lo,.05)*.76))}
+    const t0=performance.now();let a=await look(gs[0]);
     // Strong film grain can make it leave a photo gray. A slightly softer copy brings the color back.
-    let a=await go(g);if(a.m<6){const b=await go(soften(g,n,1.3));if(b.m>a.m)a=b}
-    const o=new Int8Array(2*n*n);for(let i=0;i<o.length;i++)o[i]=Math.max(-127,Math.min(127,Math.round(a.r[i])));return o},
+    if(mean(a)<6){const q=gs.map(g=>soften(g,n,1.3)),b=await look(q[0]);if(mean(b)>mean(a)){a=b;gs=q}}
+    postMessage(["map",pack(a)]);const slow=performance.now()-t0>25000;
+    // A second look at a brighter copy
+    const b=await look(gs[0].map(v=>Math.pow(v,.7))),both=blend([a,b]);if(slow)return pack(both);postMessage(["map",pack(both)]);
+    // Then a closer look at each half, where people are bigger. Only the fine detail is kept: the broad colors stay with the whole photo.
+    const near=new Float32Array(2*N),W=new Float32Array(N),m=307,r=102;
+    for(const k of[0,1]){const c=await look(gs[1+k]),off=k*(n-m);
+      for(let y=0;y<n;y++)for(let x=0;x<m;x++){const u=(x+.5)*n/m-.5,p=Math.max(0,Math.floor(u)),q=Math.min(n-1,p+1),f=Math.max(0,u-p),e=k?Math.min(1,(x+.5)/r):Math.min(1,(m-x-.5)/r),d=wide?y*n+x+off:(x+off)*n+y,i0=wide?y*n+p:p*n+y,i1=wide?y*n+q:q*n+y;
+        W[d]+=e;for(const z of[0,N])near[d+z]+=(c[i0+z]*(1-f)+c[i1+z]*f)*e}}
+    for(let i=0;i<N;i++){near[i]/=W[i];near[i+N]/=W[i]}
+    const gap=new Float32Array(2*N);for(let i=0;i<gap.length;i++)gap[i]=near[i]-both[i];const wideGap=each(gap,v=>soften(v,n,18));for(let i=0;i<near.length;i++)near[i]-=wideGap[i];
+    return pack(blend([a,b,near]))},
   async enlarge(y,w,h){await start();const s=kept.up||(kept.up=await open(new Uint8Array(await(await fetch(set.base+set.files.up)).arrayBuffer())));return(await s.run({y:new ort.Tensor("float32",y,[1,1,h,w])})).add.data}};
 onmessage=async e=>{const[f,a,o]=e.data;set=o;try{postMessage(["ok",await J[f](...a)])}catch(x){postMessage(["no",String(x)])}};
 </script>
@@ -581,7 +601,7 @@ const sides=(q,W,H)=>{const l=(a,b)=>Math.hypot((a[0]-b[0])*W,(a[1]-b[1])*H);ret
 const WEB=true;
 const $=i=>document.getElementById(i),all$=q=>[...document.querySelectorAll(q)],MAX=16e6,FULL=[[0,0],[1,0],[1,1],[0,1]],body=document.body,press=(el,on,a="aria-pressed")=>el.setAttribute(a,!!on);
 const calm=matchMedia("(prefers-reduced-motion:reduce)"),fade=(el,from,ms)=>{if(!calm.matches&&el.animate)el.animate([{opacity:from},{opacity:1}],{duration:ms,easing:"ease-out"})};
-const HINT="Drag the line to compare.",SAMPLES=[["bus.jpg?h=336aaec0cf18", "School bus, Rupert, Idaho, 1942", {"bw": true, "bwset": 1, "col": true}, "bus-color.webp?h=e6726778840a"], ["quilt.jpg?h=ac311d3ee7fd", "Grandmother and her quilt, California, 1936", {"bw": true, "bwset": 1, "col": true}, "quilt-color.webp?h=2d81f86d5033"], ["sample.jpg?h=258ee3193592", "Luquillo Beach, Puerto Rico, 1970s", {}], ["carnival.jpg?h=d2edc5f39418", "At the carnival, Roswell, New Mexico, 1936", {"bw": true, "bwset": 1, "col": true}, "carnival-color.webp?h=8a3854f01442"], ["boat.jpg?h=a3c36d08d2fd", "Boat launch, Puerto Rico, 1970s", {}], ["sergeant.jpg?h=6900a23db351", "Sergeant home on leave, Baltimore, 1942", {"bw": true, "bwset": 1, "col": true}, "sergeant-color.webp?h=4e25127630c9"], ["hotels.jpg?h=085fd8488ded", "Beachfront, Puerto Rico, 1970s", {}], ["singing.jpg?h=a77a99d73edf", "Singing game, West Virginia, 1941", {"bw": true, "bwset": 1, "col": true}, "singing-color.webp?h=1649f21c208e"], ["portrait.jpg?h=e8ada846ed79", "Studio portrait, Taiwan, 1920s", {"bw": true, "bwset": 1}], ["dance.jpg?h=91a5fb321547", "Young couple dancing, Texas, 1940", {"bw": true, "bwset": 1, "col": true}, "dance-color.webp?h=4142befcb196"], ["family.jpg?h=90765874d81f", "Homestead family, New Mexico, 1940", {}], ["dolls.jpg?h=593836a66f40", "Doll buggies, Caldwell, Idaho, 1941", {"bw": true, "bwset": 1, "col": true}, "dolls-color.webp?h=3d0406a16803"]];
+const HINT="Drag the line to compare.",SAMPLES=[["bus.jpg?h=336aaec0cf18", "School bus, Rupert, Idaho, 1942", {"bw": true, "bwset": 1, "col": true}, "bus-color.webp?h=626f59297ae0"], ["quilt.jpg?h=ac311d3ee7fd", "Grandmother and her quilt, California, 1936", {"bw": true, "bwset": 1, "col": true}, "quilt-color.webp?h=9dba351e3c89"], ["sample.jpg?h=258ee3193592", "Luquillo Beach, Puerto Rico, 1970s", {}], ["carnival.jpg?h=d2edc5f39418", "At the carnival, Roswell, New Mexico, 1936", {"bw": true, "bwset": 1, "col": true}, "carnival-color.webp?h=a0a38995e3b8"], ["boat.jpg?h=a3c36d08d2fd", "Boat launch, Puerto Rico, 1970s", {}], ["sergeant.jpg?h=6900a23db351", "Sergeant home on leave, Baltimore, 1942", {"bw": true, "bwset": 1, "col": true}, "sergeant-color.webp?h=2693e5631aff"], ["hotels.jpg?h=085fd8488ded", "Beachfront, Puerto Rico, 1970s", {}], ["singing.jpg?h=a77a99d73edf", "Singing game, West Virginia, 1941", {"bw": true, "bwset": 1, "col": true}, "singing-color.webp?h=1d58889ba1a9"], ["portrait.jpg?h=e8ada846ed79", "Studio portrait, Taiwan, 1920s", {"bw": true, "bwset": 1}], ["dance.jpg?h=91a5fb321547", "Young couple dancing, Texas, 1940", {"bw": true, "bwset": 1, "col": true}, "dance-color.webp?h=fc8de1cb9fa2"], ["family.jpg?h=90765874d81f", "Homestead family, New Mexico, 1940", {}], ["dolls.jpg?h=593836a66f40", "Doll buggies, Caldwell, Idaho, 1941", {"bw": true, "bwset": 1, "col": true}, "dolls-color.webp?h=11c00be88f8a"]];
 const SET={s:100,w:0,l:0,b:0,c:100},KEYS=Object.keys(SET),LIMIT=30;
 const FILES={js:"ort.js?h=63a7b31b3c58",mjs:"ort.mjs?h=30ed0b5cd118",wasm:"ort.wasm?h=4b884c203b0f",up:"enlarge.onnx?h=58a041860283",color:["color-1.bin?h=0890367d5a89","color-2.bin?h=2b7d7c61239e","color-3.bin?h=21b95323e816"]},COLOR=56354439;
 const photos=[];let cur=null,seen=false,frame=0,busy=false,loading=false,mode="",tab="restore",job=0,saver=null,tool="smart",away=false,tried=false,last=null;
@@ -728,14 +748,17 @@ function aide(f,args,tell,moves=[]){let w,stop;const done=new Promise((ok,no)=>{
   try{w=new Worker(URL.createObjectURL(new Blob([$("painter").textContent],{type:"text/javascript"})));w.onerror=e=>{w?.terminate();no(new Error(e.message||"helper"))};
     w.onmessage=e=>{const[k,v]=e.data;if(k==="ok"){w.terminate();ok(v)}else if(k==="no"){w.terminate();no(new Error(v))}else tell?.(k,v)};w.postMessage([f,args,{base:BASE,files:FILES,size:COLOR}],moves)}catch(e){no(e)}});return{done,stop}}
 const halt=p=>{if(at1?.p===p){at1.stop();at1=null;work("")}};
-function color(p){if(!p.col||p.map||at1?.p===p)return;if(!p.asked&&!owned){p.col=false;p.was=snap(p);draw();sync();return}if(at1){at1.p.col=at1.p.map?at1.p.col:false;halt(at1.p)}
+function color(p){if(!p.col||p.map&&!p.rough||at1?.p===p)return;if(!p.asked&&!owned){p.col=false;p.was=snap(p);draw();sync();return}if(at1){at1.p.col=at1.p.map?at1.p.col:false;halt(at1.p)}
   const px=p.px,me={p,stop(){me.off=true;me.job?.stop()}};at1=me;work("Getting ready to add color");
-  chain=chain.then(async()=>{if(me.off||p!==cur||p.px!==px)return;const w=px.width,h=px.height,d=new Uint8ClampedArray(p.base);paint(d,tables({...p.fix},1,0,0),0,true);
-    const g=shrink(d,w,h,LAB,LAB),G=new Float32Array(LAB*LAB);for(let i=0;i<G.length;i++)G[i]=g[i*4]/255;
-    const all=Math.round(COLOR/1e6);me.job=aide("color",[G],(k,v)=>{if(!me.off)work(k==="get"?owned?"Getting ready to add color":`Getting the color helper, ${v} of ${all} MB`:"Adding color")},[G.buffer]);
-    p.map=await me.job.done;owned=true;try{localStorage.setItem("glowback-color",FILES.color[0])}catch(_){}
-    if(p===cur){draw();strip();fade($("after"),.4,500);say("The colors are a likely guess. Use Color for more or less.")}})
-  .catch(()=>{if(me.off)return;p.col=false;p.was=snap(p);if(p===cur){draw();say(navigator.onLine===false?"Adding color needs a connection the first time.":"Couldn’t add color on this device. Close other apps and try again.")}})
+  chain=chain.then(async()=>{if(me.off||p!==cur||p.px!==px)return;const w=px.width,h=px.height,d=p.base;
+    // The helper sees the repaired photo before its contrast is lifted: the whole of it, and 60% from either end
+    const gray=(d,w,h)=>{const g=shrink(d,w,h,LAB,LAB),G=new Float32Array(LAB*LAB);for(let i=0;i<G.length;i++)G[i]=(.299*g[i*4]+.587*g[i*4+1]+.114*g[i*4+2])/255;return G},wide=w>=h,cw=wide?Math.round(w*.6):w,ch=wide?h:Math.round(h*.6),
+      part=(x,y)=>{const o=new Uint8ClampedArray(cw*ch*4);for(let j=0;j<ch;j++){const a=((y+j)*w+x)*4;o.set(d.subarray(a,a+cw*4),j*cw*4)}return gray(o,cw,ch)},
+      gs=[gray(d,w,h),part(0,0),part(w-cw,h-ch)],all=Math.round(COLOR/1e6),mine=()=>{owned=true;try{localStorage.setItem("glowback-color",FILES.color[0])}catch(_){}};
+    me.job=aide("color",[gs,wide],(k,v)=>{if(me.off)return;if(k==="map"){const first=!p.map;mine();p.map=v;p.rough=true;if(p===cur){draw();if(first)fade($("after"),.4,500);sync()}work("Taking a closer look at the colors")}else work(k==="get"?owned?"Getting ready to add color":`Getting the color helper, ${v} of ${all} MB`:"Adding color")},gs.map(g=>g.buffer));
+    const done=await me.job.done;mine();p.map=done;p.rough=false;
+    if(p===cur){draw();strip();say("The colors are a likely guess. Use Color for more or less.")}})
+  .catch(()=>{if(me.off)return;if(p.map){p.rough=false;if(p===cur)say(HINT);return}p.col=false;p.was=snap(p);if(p===cur){draw();say(navigator.onLine===false?"Adding color needs a connection the first time.":"Couldn’t add color on this device. Close other apps and try again.")}})
   .then(()=>{if(at1===me){at1=null;delete body.dataset.busy}if(p===cur)sync()})}
 $("col").onclick=()=>{const p=cur;p.col=!p.col;p.asked=p.col;if(p.col){p.gray=p.bw;p.bw=true;p.bwset=1}else{halt(p);if(p.gray===false)p.bw=false}draw();commit();if(p.col)color(p);else say(HINT)};
 $("tap").onclick=()=>{if(mode==="tap"){setMode("");say(HINT)}else{setMode("tap");say("Tap something that was white or gray when the photo was new: a shirt, a wall, a cloud.")}};

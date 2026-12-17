@@ -69,4 +69,4 @@ Example photos, all public domain:
 
 Color model: DDColor by Xiaoyang Kang and others, Apache License 2.0. Runtime: ONNX Runtime by Microsoft, MIT License. Both licenses are in `MODEL-LICENSES.txt`.
 
-Fonts: Instrument Serif, Figtree and IBM Plex Mono, under the SIL Open Font License (`FONT-LICENSES.txt`).
+Font: Figtree, under the SIL Open Font License (`FONT-LICENSES.txt`).

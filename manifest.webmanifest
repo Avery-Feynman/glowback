@@ -1,12 +1,12 @@
 {
   "name": "Glowback",
   "short_name": "Glowback",
-  "description": "Restore the photograph. Preserve the memory. For free.",
+  "description": "Bring your memories back. Restore, colorize and repair old photos for free.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#121110",
-  "theme_color": "#121110",
+  "background_color": "#0d0e1c",
+  "theme_color": "#0d0e1c",
   "icons": [
     {
       "src": "icon-192.png",

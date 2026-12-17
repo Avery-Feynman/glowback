@@ -1,194 +1,213 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' 'sha256-0EmnvtQUKD5eHYa8YjerC7VcQUhYKI0VZSl8OpF3Thc=' 'sha256-ol+OHMz4muVLL9Sa9m1Z/EPlxLpiFhGLV47ftw6tqmQ='; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' 'sha256-0EmnvtQUKD5eHYa8YjerC7VcQUhYKI0VZSl8OpF3Thc=' 'sha256-fH1mmQ14TxYdOZu6kEVcFS0EYvMpAoEGApLBTYPD2Z0='; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Glowback: free old photo restoration</title>
-<meta name="description" content="Restore the photograph. Preserve the memory. For free. Glowback brings back faded color, adds color to black and white, and repairs scratches and tears. No account, and your photos stay on your device.">
+<meta name="description" content="Bring your memories back. Glowback restores faded color, adds color to black and white, and repairs scratches and tears. Free. No account, and your photos stay on your device.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#121110"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Glowback"><meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta property="og:title" content="Glowback"><meta property="og:description" content="Restore the photograph. Preserve the memory. For free. Your photos stay on your device."><meta property="og:image" content="https://glowback.feynmanstudio.com/share.jpg"><meta property="og:url" content="https://glowback.feynmanstudio.com/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0e1c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Glowback"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:title" content="Glowback"><meta property="og:description" content="Bring your memories back. Restore, colorize and repair old photos for free. Your photos stay on your device."><meta property="og:image" content="https://glowback.feynmanstudio.com/share.jpg?v=2"><meta property="og:url" content="https://glowback.feynmanstudio.com/"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
-@font-face{font-family:"Instrument Serif";src:url(serif.woff2?h=c9e2c9ebf73e) format("woff2");font-display:swap}@font-face{font-family:Figtree;src:url(figtree.woff2?h=4ba7d3d09669) format("woff2");font-weight:300 900;font-display:swap}@font-face{font-family:"IBM Plex Mono";src:url(mono.woff2?h=7eb3f237a5a8) format("woff2");font-display:swap}
-/* Warm Obsidian: a quiet room for looking at photographs. Gold marks the one thing to press or the tool in use, nothing else. */
-:root{color-scheme:dark;--bg:#121110;--deep:#0c0b0a;--panel:#1b1917;--raise:#26221e;--line:#38322c;--gold:#c8ac84;--text:#f2ede5;--dim:#a69b8d;--mute:#948a7e;--good:#8ca58d;--hurt:#b77b65;
- --ease:.2s cubic-bezier(.2,.7,.3,1);--top:calc(56px + env(safe-area-inset-top));--gut:max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
+@font-face{font-family:Figtree;src:url(figtree.woff2?h=4ba7d3d09669) format("woff2");font-weight:300 900;font-display:swap}
+/* Aurora: a midnight room with light at its edges. Violet marks the thing to press or the tool in use. The editor stays close to neutral, so it
+   doesn't change how the colors of a photo look. */
+:root{color-scheme:dark;--bg:#0d0e1c;--deep:#0f1119;--panel:#191b29;--raise:#272a3c;--line:#34374a;--tint:#c7a0ff;--text:#f7f7fc;--dim:#c0c2d3;--mute:#a3a6ba;--good:#7fd6c2;--hurt:#ff9a8b;
+ --act:linear-gradient(100deg,#a53fdf,#6d3bea 58%,#4b3be6);--word:linear-gradient(100deg,#a878ff,#dba6ff);--ease:.2s cubic-bezier(.2,.7,.3,1);--top:calc(56px + env(safe-area-inset-top));--gut:max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;min-height:100svh}
 button,input{font:inherit;color:inherit}button,label[for=file]{cursor:pointer}
-h1,h2,h3,p,figure{margin:0}h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.012em;text-wrap:balance}p{text-wrap:pretty}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,h3,p,figure{margin:0}h1,h2{font-weight:600;letter-spacing:-.035em;text-wrap:balance}h1 b,h2 b{font-weight:inherit;background:var(--word);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}p{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
 [hidden]{display:none!important}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;letter-spacing:-.01em}
+.mono{font-size:13px;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.btn{min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:11px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--raise);white-space:nowrap;transition:background var(--ease),border-color var(--ease),opacity var(--ease)}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:#1a1611}.btn.plain{background:none;border-color:#0000;color:var(--dim)}
+.btn{min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:15px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--raise);white-space:nowrap;transition:background var(--ease),border-color var(--ease),opacity var(--ease)}
+.btn.key{background:var(--act) border-box;border-color:#ffffff2b;color:#fff;box-shadow:0 6px 22px #5a35c83d}.btn.plain{background:#b9b4f012;border-color:#b9b4f033;color:var(--text)}.btn svg{width:21px;height:21px}
 .btn:disabled,.sq:disabled{opacity:.36;cursor:default}
 .sq{width:44px;height:44px;border:0;border-radius:11px;background:none;display:grid;place-items:center;padding:0;flex:none;color:var(--text);transition:background var(--ease),color var(--ease),opacity var(--ease)}
-.sq[aria-pressed=true]{color:var(--gold)}
-@media(hover:hover){.btn:hover:not(:disabled){background:#312b26}.btn.gold:hover:not(:disabled){background:#d6bd98}.btn.plain:hover{background:none;color:var(--text)}.sq:hover:not(:disabled){background:var(--raise)}}
+.sq[aria-pressed=true]{color:var(--tint)}
+@media(hover:hover){.btn:hover:not(:disabled){background:#303449}.btn.key:hover:not(:disabled){background:var(--act) border-box;filter:brightness(1.12)}.btn.plain:hover:not(:disabled){background:#b9b4f024}.sq:hover:not(:disabled){background:var(--raise)}}
 
 header{position:relative;z-index:5;display:flex;align-items:center;gap:2px;height:var(--top);padding:env(safe-area-inset-top) calc(var(--gut) - 6px) 0 var(--gut)}
-.brand{display:flex;align-items:center;gap:9px;margin-right:auto;min-height:44px;color:inherit;text-decoration:none;font:400 27px/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}.brand svg{width:27px;height:27px;stroke-width:1.4;color:var(--gold)}
-.what,.safe,#save,#side{display:none}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto;min-height:44px;color:inherit;text-decoration:none;font:600 23px/1 Figtree,system-ui,sans-serif;letter-spacing:-.03em}.brand svg{width:31px;height:31px;flex:none}
+.links,.gh,.safe,#save,#side{display:none}
 #menu{position:absolute;right:var(--gut);top:calc(100% - 2px);min-width:216px;padding:6px;border-radius:16px;border:1px solid var(--line);background:var(--raise);box-shadow:0 16px 40px #0007}
-#menu>*{display:flex;align-items:center;width:100%;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:none;color:inherit;text-decoration:none;text-align:left}#menu>*:hover{background:#312b26}
+#menu>*{display:flex;align-items:center;width:100%;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:none;color:inherit;text-decoration:none;text-align:left}#menu>*:hover{background:#303449}
 #file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
-body:has(#file:focus-visible) label[for=file]{outline:2px solid var(--gold);outline-offset:2px}
+body:has(#file:focus-visible) label[for=file]{outline:2px solid var(--tint);outline-offset:2px}
 [data-mode=edit] .s,[data-mode=start] .e{display:none!important}
 
 /* The photograph */
 #app{display:flex;flex-direction:column}
 #nav,.arrow{display:none}
 #stage{position:relative;display:grid;place-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;margin:0 var(--gut);height:min(64vw,46svh);flex:none}
-.rl{position:absolute;z-index:3;width:44px;height:44px;padding:0;border:0;background:none;color:var(--text);display:grid;place-items:center;cursor:pointer;touch-action:manipulation}.rl[hidden]{display:none}.rl::before{content:"";position:absolute;inset:3px;border-radius:50%;background:#14110ecc;box-shadow:0 1px 6px #0005}.rl svg{position:relative;width:20px;height:20px}#rp,#rn{top:50%;margin-top:-22px}#rp{left:4px}#rn{right:4px}#rs{right:4px;bottom:4px}#rs .pl,#rs.off .pa{display:none}#rs.off .pl{display:inline}.rl:active::before{transform:scale(.94)}
-#stage.sliding{overflow:hidden}.ghost{position:absolute;pointer-events:none;border-radius:4px}
+.rl{position:absolute;z-index:3;width:44px;height:44px;padding:0;border:0;background:none;color:var(--text);display:grid;place-items:center;cursor:pointer;touch-action:manipulation}.rl[hidden]{display:none}.rl::before{content:"";position:absolute;inset:3px;border-radius:50%;background:#141522c7;box-shadow:0 1px 6px #0005}.rl svg{position:relative;width:20px;height:20px}#rp,#rn{top:50%;margin-top:-22px}#rp{left:4px}#rn{right:4px}#rs{right:4px;bottom:4px}#rs .pl,#rs.off .pa{display:none}#rs.off .pl{display:inline}.rl:active::before{transform:scale(.94)}
+#stage.sliding{overflow:hidden;border-radius:var(--r)}.ghost{position:absolute;pointer-events:none;border-radius:var(--r)}
 #stage.near,[data-tool=mend] #stage,[data-tool=trim] #stage{touch-action:none}
-#view{position:relative;line-height:0;--x:50%;--tf:none;overflow:hidden;border-radius:4px;cursor:ew-resize}.near #view{cursor:grab}
+#view{position:relative;line-height:0;--x:50%;--tf:none;overflow:hidden;border-radius:var(--r);cursor:ew-resize}[data-mode=start]{--r:20px}[data-mode=start] #stage{height:min(70vw,46svh)}[data-mode=start] .rl#rp{left:8px}[data-mode=start] .rl#rn{right:8px}[data-mode=start] .rl#rs{right:8px;bottom:8px}[data-mode=edit]{--r:8px}[data-mode=start] #view::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #d6ceff42;pointer-events:none}.near #view{cursor:grab}
 #view canvas{display:block;width:100%;height:100%;transform:var(--tf);transform-origin:0 0}#view.glide canvas{transition:transform .22s cubic-bezier(.2,.7,.3,1)}
 #bw{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}#marks{position:absolute;inset:0;opacity:.7;pointer-events:none}
 #bar{position:absolute;top:0;bottom:0;left:var(--x);width:1.5px;margin-left:-.75px;background:var(--text)}
 #knob{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;display:grid;place-items:center;padding:0;cursor:ew-resize}
-#knob::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--text);box-shadow:0 1px 6px #0006;transition:transform var(--ease)}#stage:active #knob::before{transform:scale(.92)}#knob svg{position:relative;color:#2a2520}
-.tag{position:absolute;top:12px;line-height:1;font-size:13px;padding:7px 11px;border-radius:8px;background:#0c0b0ab3;color:var(--text);pointer-events:none;transition:opacity var(--ease)}#tb{left:12px}#ta{right:12px}
+#knob::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--text);box-shadow:0 1px 6px #0006;transition:transform var(--ease)}#stage:active #knob::before{transform:scale(.92)}#knob svg{position:relative;color:#222333}
+.tag{position:absolute;top:12px;line-height:1;font-size:13px;font-weight:500;padding:8px 13px;border-radius:99px;background:#10121cb8;color:var(--text);pointer-events:none;transition:opacity var(--ease)}#tb{left:12px}#ta{right:12px}
 .solo :is(#bar,.tag),[data-tool=tap] :is(#bar,.tag,#bw),[data-tool=mend] :is(#bar,.tag,#bw){display:none}.tiny .tag{display:none}:is([data-tool=tap],[data-tool=mend]) #view{cursor:crosshair}
 [data-tool=trim] #view,body:not([data-tool=trim]) #trim{display:none}
 #trim{position:relative;line-height:0;touch-action:none}#trim canvas{display:block;width:100%;height:100%;border-radius:4px}
 #trim svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .grip{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;padding:0;border:0;border-radius:50%;background:none;touch-action:none;cursor:grab}
-.grip::after{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--text);border:5px solid var(--gold);box-shadow:0 1px 6px #0008}
+.grip::after{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--text);border:5px solid var(--tint);box-shadow:0 1px 6px #0008}
 /* While it works: one thin line travelling under the photo */
-#stage::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;border-radius:1px;opacity:0;transition:opacity var(--ease);background:linear-gradient(90deg,#0000,var(--gold),#0000) 0/40% 100% no-repeat}
+#stage::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;border-radius:1px;opacity:0;transition:opacity var(--ease);background:linear-gradient(90deg,#0000,var(--tint),#0000) 0/40% 100% no-repeat}
 [data-busy] #stage::after{opacity:1;animation:run 1.5s linear infinite}@keyframes run{from{background-position:-70% 0}to{background-position:170% 0}}
 #note{min-height:36px;padding:12px var(--gut) 0;font-size:14px;line-height:1.35;color:var(--dim);text-align:center}
 #tools{display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--gut) - 8px)}#tools>div{display:flex;align-items:center}
 #pc{width:54px;font-size:14px;font-variant-numeric:tabular-nums}
 #film{display:flex;align-items:center}
 #strip{display:flex;gap:8px;overflow-x:auto;padding:6px var(--gut);scrollbar-width:none;flex:1}#strip::-webkit-scrollbar{display:none}
-#strip>*{flex:none;width:48px;height:48px;padding:0;border:0;border-radius:8px;overflow:hidden;background:var(--panel)}
+#strip>*{flex:none;width:48px;height:48px;padding:0;border:0;border-radius:11px;overflow:hidden;background:var(--panel)}
 #strip label{display:grid;place-items:center;border:1px solid var(--line);color:var(--dim)}
 #strip canvas{width:100%;height:100%;object-fit:cover;display:block;opacity:.62;transition:opacity var(--ease)}
-#strip button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--gold)}#strip button[aria-pressed=true] canvas,#strip button:hover canvas{opacity:1}
+#strip button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--tint)}#strip button[aria-pressed=true] canvas,#strip button:hover canvas{opacity:1}
 
 /* Start */
-#start{padding:14px var(--gut) 44px}
-#start h1{font-size:clamp(36px,10.4vw,46px);line-height:1.02}#start h1 span{display:block;text-wrap:balance}
-#start p{color:var(--dim);margin-top:14px;max-width:34em}#start .go{display:grid;gap:4px;margin-top:22px}#start .fine{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px;justify-content:center}.fine svg{width:17px;height:17px}
+#start{padding:18px var(--gut) 20px}
+.pill{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border:1px solid #b9b4f033;border-radius:99px;background:#b9a9ed17;color:#e8e1fb;font-size:14px;font-weight:500}
+#start h1{font-size:clamp(38px,11.4vw,60px);line-height:1.06;margin-top:14px}#start h1+p{color:var(--dim);margin-top:12px;max-width:33em;text-wrap:wrap}
+#start .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}#start .go .btn{flex:1 1 auto;min-height:54px}
+.ticks{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:14px;color:var(--dim)}.ticks li{display:flex;align-items:center;gap:7px}.ticks svg{width:15px;height:15px;stroke-width:2.2;color:var(--tint)}
+/* The light. Each one is a large dark disc lit along one edge, drawn with plain gradients so it costs a phone nothing. */
+body{position:relative;isolation:isolate}
+#sky{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(60rem 44rem at 100% 0,#2b2a6e70,#0000 70%),radial-gradient(46rem 40rem at 0 34rem,#5a237a5c,#0000 70%),radial-gradient(70rem 50rem at 80% 100%,#2d2470a6,#0000 70%)}
+#sky i{position:absolute;width:var(--d);height:var(--d);border-radius:50%;background:radial-gradient(circle closest-side,#0b0c1e 0 52%,#15133f 66%,#2d2a96 80%,#5a5cf0 87.500%,#aab4ff 89.600%,#f0d9ff 90%,#c377ff 90.500%,#8a3df08c 92.500%,#6a35d63d 95.500%,#0000 100%);-webkit-mask:linear-gradient(var(--a),#000 4%,#0009 18%,#0000 46%);mask:linear-gradient(var(--a),#000 4%,#0009 18%,#0000 46%)}
+#sky i:nth-child(1){--d:700px;--a:100deg;right:-615px;top:-262px}
+#sky i:nth-child(2){--d:900px;--a:232deg;left:-795px;top:340px;display:none}
+#sky i:nth-child(3){--d:1000px;--a:172deg;right:-560px;bottom:-765px}
+/* What it does */
+#features{display:grid;gap:18px;max-width:1320px;margin:auto;padding:30px var(--gut) 34px}
+#features>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 16px;align-items:center}#features h3{font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.3;align-self:end}#features p{font-size:15px;line-height:1.4;color:var(--dim);align-self:start;text-wrap:balance}
+.tile{grid-row:span 2;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#efe6ff;border:1px solid #bca6ff47;background:linear-gradient(150deg,#8468b84d,#b89aff14);box-shadow:inset 0 1px 0 #ffffff1a}.tile svg{width:26px;height:26px}
 
 /* Editing. On a phone this is a sheet that can be pulled down out of the way. */
 [data-mode=edit] #app{height:calc(100svh - var(--top));min-height:520px}[data-mode=edit] #stage{height:auto;flex:1 1 0;min-height:0}
-#panel{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-width:1px 0 0;border-radius:18px 18px 0 0;padding:0 var(--gut) calc(6px + env(safe-area-inset-bottom))}
+#panel{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-width:1px 0 0;border-radius:24px 24px 0 0;padding:0 var(--gut) calc(6px + env(safe-area-inset-bottom))}
 #grab{align-self:center;width:72px;height:22px;border:0;background:none;padding:0;display:grid;place-items:center}#grab::before{content:"";width:36px;height:4px;border-radius:2px;background:var(--line)}
 #rows{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--ease)}#rows>div{overflow:hidden;visibility:visible;transition:visibility var(--ease)}.slim #rows{grid-template-rows:0fr}.slim #rows>div{visibility:hidden}
 #rows section{height:168px;display:grid;align-content:start;overflow:hidden auto;scrollbar-width:none}#rows section>*{min-height:48px}
 .row{display:grid;grid-template-columns:22px 78px minmax(0,1fr) 54px;align-items:center;gap:10px;font-size:15px}.row>.i{width:20px;height:20px;color:var(--dim)}
 .row.wide{grid-template-columns:22px minmax(0,1fr) auto}.row[hidden]{display:none}.row small{display:block;color:var(--dim);font-size:12px;line-height:1.3}
-.val{justify-self:end;min-width:44px;height:40px;border:0;background:none;padding:0;text-align:right;font-variant-numeric:tabular-nums;color:var(--dim)}.val.on{color:var(--gold)}.row.off{opacity:.36}.row.off *{cursor:default}
-.act{min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--raise);font-size:15px;transition:background var(--ease),color var(--ease),border-color var(--ease)}.act:hover{background:#312b26}.act:disabled{opacity:.4}.act[aria-pressed=true]{color:var(--gold);border-color:#6b5b45}
-.sw{width:46px;height:40px;padding:0;border:0;background:none;display:grid;place-items:center}.sw::before{content:"";grid-area:1/1;width:44px;height:26px;border-radius:13px;background:#4a423a;transition:background var(--ease)}.sw::after{content:"";grid-area:1/1;width:20px;height:20px;border-radius:50%;background:var(--text);transform:translateX(-9px);transition:transform var(--ease)}
-.sw[aria-checked=true]::before{background:#8b7759}.sw[aria-checked=true]::after{transform:translateX(9px)}
+.val{justify-self:end;min-width:44px;height:40px;border:0;background:none;padding:0;text-align:right;font-variant-numeric:tabular-nums;color:var(--dim)}.val.on{color:var(--tint)}.row.off{opacity:.36}.row.off *{cursor:default}
+.act{min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--raise);font-size:15px;transition:background var(--ease),color var(--ease),border-color var(--ease)}.act:hover{background:#303449}.act:disabled{opacity:.4}.act[aria-pressed=true]{color:var(--tint);border-color:#af8cff70}
+.sw{width:46px;height:40px;padding:0;border:0;background:none;display:grid;place-items:center}.sw::before{content:"";grid-area:1/1;width:44px;height:26px;border-radius:13px;background:#45495e;transition:background var(--ease)}.sw::after{content:"";grid-area:1/1;width:20px;height:20px;border-radius:50%;background:var(--text);transform:translateX(-9px);transition:transform var(--ease)}
+.sw[aria-checked=true]::before{background:#8557e8}.sw[aria-checked=true]::after{transform:translateX(9px)}
 .three{display:flex;gap:8px;align-items:center}.three>*{flex:1;padding:0 3px;white-space:nowrap}
-.seg{display:flex;align-self:center;min-height:40px!important;padding:3px;border-radius:11px;background:var(--deep)}.seg button{flex:1;border:0;border-radius:8px;background:none;min-height:34px;padding:0 6px;font-size:15px;color:var(--dim);transition:background var(--ease),color var(--ease)}.seg button[aria-pressed=true]{background:var(--raise);color:var(--gold)}
+.seg{display:flex;align-self:center;min-height:40px!important;padding:3px;border-radius:11px;background:var(--deep)}.seg button{flex:1;border:0;border-radius:9px;background:none;min-height:34px;padding:0 6px;font-size:15px;color:var(--dim);transition:background var(--ease),color var(--ease)}.seg button[aria-pressed=true]{background:#383b52;color:var(--text)}
 input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:40px;margin:0;cursor:pointer;touch-action:pan-y;background:none;--x:calc(8px + (100% - 16px)*var(--p,.5));--o:calc(8px + (100% - 16px)*var(--z,0));
- --t:linear-gradient(90deg,var(--line) min(var(--o),var(--x)),#d9cfc1 min(var(--o),var(--x)) max(var(--o),var(--x)),var(--line) max(var(--o),var(--x)))}
-input[type=range]::-webkit-slider-runnable-track{height:2px;border-radius:1px;background:var(--t)}input[type=range]::-moz-range-track{height:2px;border-radius:1px;background:var(--t)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-7px;border-radius:50%;background:var(--text);box-shadow:0 0 0 4px var(--panel);transition:transform var(--ease)}input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
+ --t:linear-gradient(90deg,var(--line) min(var(--o),var(--x)),#b286ff min(var(--o),var(--x)) max(var(--o),var(--x)),var(--line) max(var(--o),var(--x)))}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:var(--t)}input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:var(--t)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6.5px;border-radius:50%;background:var(--text);box-shadow:0 0 0 4px var(--panel);transition:transform var(--ease)}input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
 input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--text);box-shadow:0 0 0 4px var(--panel)}
 #dock{display:flex;align-items:center;gap:8px;padding-top:6px}
-#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1}
+#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1;gap:2px;padding:3px;border-radius:16px;background:var(--deep)}
 #rows section:has(#look:not([hidden])){-webkit-mask:linear-gradient(#000 78%,#0003);mask:linear-gradient(#000 78%,#0003)}#rows section.end{-webkit-mask:none!important;mask:none!important}
-#tabs button{position:relative;border:0;background:none;border-radius:11px;min-height:52px;padding:4px 0;display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;line-height:1.2;color:var(--dim);transition:color var(--ease),background var(--ease)}
-#tabs button[aria-pressed=true]{color:var(--gold)}#tabs button:hover{color:var(--text)}#tabs button[aria-pressed=true]:hover{color:var(--gold)}
+#tabs button{position:relative;border:0;background:none;border-radius:13px;min-height:50px;padding:4px 0;display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;line-height:1.2;color:var(--dim);transition:color var(--ease),background var(--ease)}
+#tabs button[aria-pressed=true]{background:linear-gradient(135deg,#8f43d0,#5a41d4);color:#fff}#tabs button:hover{color:var(--text)}
 #savem{min-height:52px;padding:0 16px}
 .look{border:0;background:none;padding:0;text-align:left;color:var(--dim);display:flex;align-items:center;gap:6px;font-size:15px}.look .i{width:18px;height:18px;transition:transform var(--ease)}.look[aria-expanded=true] .i{transform:rotate(90deg)}
 #dyes{display:grid;gap:8px;align-content:center}.dye{display:grid;grid-template-columns:68px minmax(0,1fr) 44px;gap:12px;align-items:center;min-height:0}.dye div{height:3px;border-radius:2px;background:var(--line);overflow:hidden}.dye i{display:block;height:100%;border-radius:2px}.dye b{font-weight:400;text-align:right}.dye span{color:var(--dim)}
 #foot2{display:none}
 
 /* Below the fold */
-.in{max-width:1120px;margin:auto;padding:0 var(--gut)}.in h2{font-size:clamp(34px,8.6vw,54px);line-height:1.04}.in p{color:var(--dim);max-width:36em}
-#why{display:grid;gap:32px;padding-block:40px 64px;border-top:1px solid var(--line)}#why p{margin-top:16px}
-#fig{display:grid;gap:18px;align-content:center}#fig .dye{grid-template-columns:76px minmax(0,1fr) 48px}#fig figcaption{font-size:14px;color:var(--dim)}
-#know{display:grid;gap:26px;padding-block:0 60px}#know h3{font-size:17px;font-weight:500;line-height:1.35;margin-bottom:4px}
-#contact{display:flex;justify-content:center;padding-block:8px 44px}[data-mode=edit] #contact{padding-top:44px}#contact a{display:flex;align-items:center;gap:12px;min-height:48px;color:var(--text);text-decoration:none;font-size:clamp(17px,4.6vw,20px)}#contact a:hover span{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--gold)}#contact .i{color:var(--gold)}
-footer{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;padding-block:0 calc(26px + env(safe-area-inset-bottom));font-size:13px;color:var(--dim)}
+.in{max-width:1120px;margin:auto;padding:0 var(--gut)}.in h2{font-size:clamp(36px,9vw,58px);line-height:1.1}.in p{color:var(--dim);max-width:36em}
+#why{display:grid;gap:26px;padding-block:44px 48px;border-top:1px solid #b9b4f024}#why h2{text-align:center}#why p+p{margin-top:16px}
+#fig,#know>div{border:1px solid #b9b4f026;border-radius:22px;background:#191b2ea6;padding:22px}#fig{display:grid;gap:18px;align-content:center}#fig .dye{grid-template-columns:76px minmax(0,1fr) 48px}#fig figcaption{font-size:14px;color:var(--dim)}
+#know{display:grid;gap:12px;padding-block:0 52px}#know h3{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.35;margin-bottom:6px}#know p{font-size:15px}
+#contact{display:flex;justify-content:center;padding-block:8px 44px}[data-mode=edit] #contact{padding-top:44px}#contact a{display:flex;align-items:center;gap:12px;min-height:48px;color:var(--text);text-decoration:none;font-size:clamp(17px,4.6vw,20px)}#contact a:hover span{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--tint)}#contact .i{color:var(--tint)}
+footer{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;padding-block:0 calc(26px + env(safe-area-inset-bottom));font-size:13px;color:var(--dim)}footer a{color:inherit}
 
-dialog{border:1px solid var(--line);padding:0;background:var(--panel);color:var(--text);border-radius:20px;width:min(94vw,420px);max-height:94svh;overflow:auto}dialog::backdrop{background:#0c0b0ad9}
+dialog{border:1px solid var(--line);padding:0;background:var(--panel);color:var(--text);border-radius:24px;width:min(94vw,420px);max-height:94svh;overflow:auto}dialog::backdrop{background:#080912d9}
 dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opacity:0;transform:translateY(12px)}}
-#pack h2{font-size:30px;line-height:1.1}#pack .pic{background:var(--deep);display:grid;place-items:center;padding:16px;min-height:130px}#pack .pic canvas{display:block;max-width:100%;max-height:min(31svh,380px);border-radius:3px}
+#pack h2{font-size:25px;line-height:1.15}#pack .pic{background:var(--deep);display:grid;place-items:center;padding:16px;min-height:130px}#pack .pic canvas{display:block;max-width:100%;max-height:min(31svh,380px);border-radius:8px}
 #pack .set{padding:16px 20px 18px;display:grid;gap:12px;align-content:start}#pack .opt{display:grid;gap:6px;font-size:14px;color:var(--dim)}#size{min-height:20px;color:var(--dim)}#pack .fine{font-size:14px;color:var(--dim)}
-#pack .do{display:flex;gap:8px}#pack .do .gold{flex:1}
+#pack .do{display:flex;gap:8px}#pack .do .key{flex:1}
 #sheet{padding:20px}#sheet p{font-size:17px;line-height:1.4}#sheet img{display:block;max-width:100%;max-height:56svh;margin:16px auto;border-radius:3px;-webkit-touch-callout:default}#sheet .btn{width:100%}
 
 /* Just the photograph */
 .focus header,.focus #film,.focus #nav,.focus #panel,.focus #note{display:none!important}[data-mode=edit].focus #app{height:100svh;min-height:0;padding-bottom:env(safe-area-inset-bottom)}.focus #stage{margin:12px}.focus{background:var(--deep)}
 
 @media(max-width:359px){#tabs button{font-size:12px}#savem{padding:0 11px}#savem .i{display:none}.row{grid-template-columns:20px 66px minmax(0,1fr) 46px;gap:8px}}
-@media(max-width:899px){[data-mode=edit] .brand span{display:none}}
+@media(max-width:899px){[data-mode=edit] .brand span{display:none}[data-mode=start] #start{order:-1}}
 @media(max-height:640px) and (max-width:899px){#rows section{height:146px}[data-mode=edit] #film{display:none}}
 @media(min-width:900px){
  :root{--gut:28px;--top:64px}
- header{padding:0 20px 0 28px;border-bottom:1px solid var(--line)}.brand{margin-right:0}.brand svg{width:29px;height:29px}.brand{font-size:29px}
- .safe{display:flex;align-items:center;gap:9px;margin-left:auto;margin-right:14px;font-size:14px;color:var(--dim)}.safe svg{width:18px;height:18px}
+ header{padding:0 20px 0 28px}[data-mode=edit] header{border-bottom:1px solid var(--line);background:var(--panel)}.brand{margin-right:0}.brand svg{width:34px;height:34px}.brand{font-size:24px}
+ .gh.s{display:inline-flex;min-height:42px;padding:0 16px;border-radius:99px;font-size:14px;font-weight:500;text-decoration:none;margin:0 6px 0 auto}.gh svg{width:18px;height:18px}.safe{display:flex;align-items:center;gap:9px;margin-left:auto;margin-right:14px;font-size:14px;color:var(--dim)}.safe svg{width:18px;height:18px}
  #save.e{display:inline-flex;min-height:42px;margin-left:10px}#side.e{display:grid}#savem,#grab{display:none}
  /* start: words on the left, the photograph on the right */
- [data-mode=start] #app{min-height:calc(100svh - var(--top));display:grid;grid-template:"say pic" minmax(0,1fr) "say cap" auto "say film" auto/minmax(360px,5fr) minmax(0,7fr);max-width:1560px;margin:auto;padding-bottom:26px}
- [data-mode=start] #stage{grid-area:pic;height:auto;min-height:420px;margin:30px 28px 0 0;align-items:end}[data-mode=start] #note{grid-area:cap}[data-mode=start] #film{grid-area:film}[data-mode=start] #strip{justify-content:safe center}
- #start{grid-area:say;align-self:center;padding:24px 40px 24px clamp(28px,4vw,72px)}#start h1{font-size:clamp(34px,min(4.1vw,9.6svh),60px);line-height:1.04}#start p{font-size:18px;margin-top:22px}#start .go{display:flex;align-items:center;gap:10px;margin-top:30px}#start .fine{font-size:15px;justify-content:start;margin-top:22px}#start .btn.gold{min-height:54px;padding:0 26px;font-size:17px}
+ [data-mode=start]{--top:80px}[data-mode=start] header{max-width:1420px;margin:auto;padding:0 calc(var(--side) - 12px) 0 var(--side)}:root{--side:clamp(28px,5vw,72px)}
+ [data-mode=start] #app{display:grid;grid-template:"say pic" auto "say cap" auto "say film" auto/minmax(360px,5fr) minmax(0,7fr);gap:0 clamp(28px,4vw,60px);max-width:1420px;margin:auto;padding:22px var(--side) 0}
+ [data-mode=start] #stage{grid-area:pic;height:clamp(340px,min(47vw,58svh),680px);margin:0}[data-mode=start] #note{grid-area:cap}[data-mode=start] #film{grid-area:film}[data-mode=start] #strip{justify-content:safe center;padding:8px 6px}[data-mode=start] #strip>*{width:52px;height:52px}
+ #start{grid-area:say;align-self:center;padding:0 0 24px}#start h1{font-size:clamp(44px,min(5vw,11svh),74px);line-height:1.05;margin-top:20px}#start h1+p{font-size:clamp(17px,1.35vw,19px);margin-top:20px}#start .go{margin-top:30px}#start .go .btn{flex:none;min-height:56px;padding:0 24px;font-size:17px}.ticks{font-size:15px;margin-top:24px}
+ #sky i:nth-child(1){--d:1000px;--a:118deg;right:calc(50% - 1185px);top:-340px}#sky i:nth-child(2){display:block}#sky i:nth-child(3){--d:1300px;--a:172deg;right:-560px;bottom:-1050px}
+ #features{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;padding:38px var(--side) 46px}#features>div{display:block;text-align:center}.tile{width:60px;height:60px;border-radius:18px;margin:0 auto 14px}.tile svg{width:30px;height:30px}#features p{margin-top:5px}
  /* edit */
  [data-mode=edit] #app{display:grid;grid-template:"nav panel" auto "pic panel" minmax(0,1fr) "cap panel" auto "tools panel" auto "film panel" auto/minmax(0,1fr) 336px;transition:grid-template-columns var(--ease)}[data-mode=edit].slim #app{grid-template-columns:minmax(0,1fr) 0}.slim #panel{visibility:hidden;padding-inline:0}
  #nav{grid-area:nav;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 0 4px;font-size:14px}#count{color:var(--mute);margin-left:12px}
  [data-mode=edit] #stage{grid-area:pic;margin:4px 40px 0}[data-mode=edit] #note{grid-area:cap}#tools{grid-area:tools;padding:0 24px}[data-mode=edit] #film{grid-area:film}
  #strip{padding:10px 28px 18px;justify-content:safe center;gap:10px}#strip>*{width:64px;height:64px;border-radius:10px}
  #panel{grid-area:panel;overflow:hidden auto;border-width:0 0 0 1px;border-radius:0;padding:16px 22px 18px;scrollbar-width:thin;scrollbar-color:var(--line) #0000;transition:visibility var(--ease)}
- #dock{order:-1;padding:0 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px}#tabs button{min-height:62px;gap:5px;font-size:14px}#tabs .i{width:24px;height:24px}
+ #dock{order:-1;padding:0;margin-bottom:16px}#tabs button{min-height:60px;gap:5px;font-size:13px}#tabs .i{width:24px;height:24px}
  #rows,.slim #rows{grid-template-rows:1fr}#rows section{height:auto;gap:4px}
  .row:not(.wide){grid-template-columns:22px 1fr auto;gap:0 12px;min-height:72px;align-content:center}.row:not(.wide) label{grid-column:2}.row:not(.wide) .val{grid-column:3;grid-row:1;height:32px}.row:not(.wide) input{grid-column:2/-1;grid-row:2;height:28px}
  #rows section{-webkit-mask:none!important;mask:none!important}.row.wide{min-height:54px;gap:12px}.three .act{font-size:14px}#rows section>p{padding-top:8px}
  #dyes{gap:13px}
  #foot2{display:flex;margin-top:auto;padding-top:20px}#foot2 .btn{flex:1}
- #why{grid-template-columns:1.1fr 1fr;gap:90px;align-items:center;padding-block:90px}#why p{font-size:17px}#know{grid-template-columns:repeat(4,1fr);gap:40px;padding-bottom:84px}
+ #why{grid-template-columns:1.1fr 1fr;gap:44px 72px;align-items:center;padding-block:72px 64px}#why h2{grid-column:1/-1}#why p{font-size:17px}#fig{padding:32px}#know{grid-template-columns:repeat(6,1fr);gap:16px;padding-bottom:72px}#know>div{grid-column:span 2;padding:26px}#know>div:nth-child(n+4){grid-column:span 3}
  #pack{width:min(94vw,860px)}#pack>form{display:grid;grid-template-columns:minmax(0,1.25fr) 340px}#pack .pic canvas{max-height:min(66svh,560px)}#pack .set{padding:28px 26px}
  .focus #stage{margin:24px!important}[data-mode=edit].focus #app{grid-template:"pic" minmax(0,1fr) "tools" auto/minmax(0,1fr)}
 }
-@media(min-width:1180px){.what{display:block;margin-left:22px;padding:4px 0 4px 24px;border-left:1px solid var(--line);font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}}
+@media(min-width:1080px){.links.s{display:flex;gap:clamp(20px,2.800vw,42px);margin:0 auto}.links a{color:var(--text);text-decoration:none;font-size:15px;font-weight:500;padding:10px 0}.links a:hover{color:var(--tint)}.gh.s{margin-left:0}}
 @media(min-width:900px) and (max-height:700px){[data-mode=edit] #film{display:none}}
 
 /* Tablet held upright, and a phone held sideways */
-@media(min-width:600px) and (max-width:899px){#start .go{max-width:360px}#start .fine{justify-content:start}#tabs,#rows section{max-width:640px;margin-inline:auto;width:100%}}
+@media(min-width:600px) and (max-width:899px){#start .go .btn{flex:none;padding:0 26px}#features{grid-template-columns:1fr 1fr;gap:22px}#know{grid-template-columns:1fr 1fr}#sky i:nth-child(1){right:-640px;top:-330px}#tabs,#rows section{max-width:640px;margin-inline:auto;width:100%}}
 @media(max-height:500px) and (min-width:560px) and (max-width:1023px){
  :root{--top:calc(46px + env(safe-area-inset-top))}
  [data-mode=start] #app{display:grid;grid-template:"pic say" minmax(0,1fr) "cap say" auto/minmax(0,1.15fr) minmax(0,1fr);min-height:calc(100svh - var(--top));padding-bottom:10px}[data-mode=start] #stage{grid-area:pic;height:auto;min-height:0;margin:0 0 0 var(--gut);align-items:center}[data-mode=start] #note{grid-area:cap;padding-top:8px;min-height:28px}[data-mode=start] #film{display:none}
- #start{grid-area:say;align-self:center;padding:0 var(--gut) 0 28px}#start h1{font-size:34px}#start p{font-size:15px;margin-top:8px}#start .go{margin-top:12px;display:flex}#start .fine{font-size:13px;margin-top:8px}
+ #start{grid-area:say;align-self:center;padding:0 var(--gut) 0 28px}.pill{display:none}#start h1{font-size:34px;margin-top:0}#start h1+p{font-size:15px;margin-top:8px}#start .go{margin-top:12px;gap:8px}#start .go .btn{min-height:44px;padding:0 14px;font-size:15px}.ticks{font-size:13px;margin-top:10px;gap:4px 14px}#features{grid-template-columns:1fr 1fr}#sky i:nth-child(1){right:-600px;top:-420px}
  [data-mode=edit] #app{display:grid;grid-template:"pic panel" minmax(0,1fr) "tools panel" auto/minmax(0,1fr) 336px;height:calc(100svh - var(--top));min-height:0}[data-mode=edit] #stage{grid-area:pic;margin:0 0 0 var(--gut)}#tools{grid-area:tools;padding-right:8px}[data-mode=edit] #film,[data-mode=edit] #nav,[data-mode=edit] #note,#grab,#foot2,#savem{display:none!important}
  #save.e{display:inline-flex;min-height:38px;margin-left:6px}#panel{grid-area:panel;overflow:auto;border-width:1px 0 0 1px;border-radius:16px 0 0 0;padding:6px var(--gut) 8px 16px;margin-left:12px}#dock{order:-1;padding:0}#tabs button{min-height:50px}#rows section{height:auto;min-height:150px}
  [data-mode=edit].slim #app{grid-template-columns:minmax(0,1fr) 0}.slim #panel{visibility:hidden}[data-mode=edit].focus #app{grid-template:"pic" minmax(0,1fr) "tools" auto/minmax(0,1fr);height:100svh}
  #side.e{display:grid}#pack{width:min(94vw,640px)}#pack>form{display:grid;grid-template-columns:1fr 320px}#pack h2{font-size:24px}#pack .pic canvas{max-height:70svh}#pack .fine{display:none}
 }
 
+@media(prefers-contrast:more){:root{--line:#8286a3;--dim:#e6e7f2}h1 b,h2 b{background:none;color:#dcc4ff}.btn,.act,.tag{border:1px solid currentColor}#sky i{display:none}}
 </style></head><body data-mode="start">
-<header><a class="brand" href="#top" aria-label="Glowback, start page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 5H6.300A1.8 1.8 0 0 0 4.500 6.800v11.400A1.8 1.8 0 0 0 6.300 20h11.400a1.8 1.8 0 0 0 1.800-1.800V12"/><path d="M18 2.200c.5 2.900 1.100 3.500 4 4-2.900.5-3.500 1.100-4 4-.5-2.900-1.100-3.500-4-4 2.900-.5 3.500-1.100 4-4z" fill="currentColor" stroke="none"/></svg><span>Glowback</span></a><span class="what">Photo restoration</span>
-<span class="safe"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.500" y="10.500" width="13" height="9.500" rx="2"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/></svg>Your photos stay on this device</span>
+<div id="sky" class="s" aria-hidden="true"><i></i><i></i><i></i></div>
+<header><a class="brand" href="#top" aria-label="Glowback, start page"><svg viewBox="84 83 344 344" aria-hidden="true"><defs><linearGradient id="m1" x2="1" y2="1"><stop stop-color="#8dd7ff"/><stop offset=".45" stop-color="#6574f5"/><stop offset="1" stop-color="#5b38df"/></linearGradient><linearGradient id="m2" x2="1" y2="1"><stop stop-color="#edc5ff"/><stop offset=".55" stop-color="#b169ef"/><stop offset="1" stop-color="#833ce0"/></linearGradient></defs><rect x="84" y="83" width="260" height="260" rx="78" fill="url(#m1)"/><rect x="168" y="167" width="260" height="260" rx="78" fill="url(#m2)" opacity=".91"/><rect x="169" y="168" width="175" height="175" rx="61" fill="#d0b5ff" opacity=".26"/></svg><span>Glowback</span></a>
+<nav class="links s" aria-label="On this page"><a href="#features">Features</a><a href="#stage">Examples</a><a href="#why">How it works</a><a href="#know">Good to know</a></nav><a class="btn plain gh s" href="https://github.com/Avery-Feynman/glowback"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m8.500 7-5 5 5 5M15.500 7l5 5-5 5"/></svg>Source code</a>
+<span class="safe e"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.500" y="10.500" width="13" height="9.500" rx="2"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/></svg>Your photos stay on this device</span>
 <input id="file" type="file" accept="image/*" multiple aria-label="Restore a photo">
 <button class="sq e" id="undo" aria-label="Undo" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 14 4.500 10l4-4"/><path d="M4.500 10h9.500a5 5 0 0 1 0 10h-3"/></svg></button><button class="sq e" id="redo" aria-label="Redo" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.500 14 4-4-4-4"/><path d="M19.500 10H10a5 5 0 0 0 0 10h3"/></svg></button><button class="sq e" id="side" aria-label="Hide the tools" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="2.500"/><path d="M14.500 5v14"/></svg></button>
-<button class="sq" id="dots" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="2.600"/></svg></button><button class="btn gold e" id="save" data-save><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.500M8 11l4 4 4-4M4.500 19h15"/></svg>Export</button>
+<button class="sq" id="dots" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="2.600"/></svg></button><button class="btn key e" id="save" data-save><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.500M8 11l4 4 4-4M4.500 19h15"/></svg>Export</button>
 <div id="menu" hidden><label for="file">Add photos</label><button id="reset" class="e">Reset this photo</button><button id="remove" class="e">Remove this photo</button><button id="clear" class="e">Clear all photos</button><a class="s" href="#why">How it works</a><a class="mail">Contact us</a></div></header>
 <main id="app">
 <div id="nav" class="e"><button class="sq" id="prev" aria-label="Previous photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 6-6 6 6 6"/></svg></button><span><span id="name"></span><span id="count"></span></span><button class="sq" id="next" aria-label="Next photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div>
 <div id="stage"><button class="rl s" id="rp" aria-label="Previous example" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 6-6 6 6 6"/></svg></button><button class="rl s" id="rn" aria-label="Next example" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button><button class="rl s" id="rs" aria-label="Pause the slideshow" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M9 6.500v11M15 6.500v11"/><path class="pl" d="M8.500 6v12l9-6z"/></svg></button><div id="view"><canvas id="after" role="img" aria-label="Photo, restored"></canvas><div id="bw"><canvas id="before" role="img" aria-label="Photo as it is today"></canvas></div><canvas id="marks" aria-hidden="true"></canvas>
-<span class="tag" id="tb">Today</span><span class="tag" id="ta">Restored</span>
+<span class="tag" id="tb">Before</span><span class="tag" id="ta">After</span>
 <div id="bar"><button id="knob" role="slider" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg width="18" height="10" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1 1 7l6 6M17 1l6 6-6 6"/></svg></button></div></div>
-<div id="trim"><canvas id="whole" role="img" aria-label="The whole photo, with the crop drawn on it"></canvas><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="shade" fill="#0c0b0ab3" fill-rule="evenodd"/><path id="edge" fill="none" stroke="#c8ac84" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div></div>
+<div id="trim"><canvas id="whole" role="img" aria-label="The whole photo, with the crop drawn on it"></canvas><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="shade" fill="#10121cb8" fill-rule="evenodd"/><path id="edge" fill="none" stroke="#c7a0ff" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div></div>
 <p id="note" role="status"></p>
 <div id="tools" class="e"><div><button class="sq" id="orig" aria-label="Hold to see the original"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></svg></button><button class="sq" id="cmp" aria-pressed="true" aria-label="Before and after line"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500v17M9 6H4.500v12H9M15 6h4.500v12H15"/></svg></button></div><div><button class="sq" id="out1" aria-label="Zoom out"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 12h13"/></svg></button><button class="sq" id="pc" aria-label="Back to full view">100%</button><button class="sq" id="in1" aria-label="Zoom in"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500v13M5.500 12h13"/></svg></button></div><div><button class="sq" id="focus" aria-pressed="false" aria-label="Show only the photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500H4.500V9M15 4.500h4.500V9M9 19.500H4.500V15M15 19.500h4.500V15"/></svg></button></div></div>
 <div id="film"><div id="strip" role="group" aria-label="Photos"><label for="file" class="e" title="Add photos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500v13M5.500 12h13"/></svg></label></div></div>
-<section id="start" class="s"><h1><span>Restore the photograph.</span><span>Preserve the memory.</span><span>For free.</span></h1><p>Old prints fade, crack and turn pink. Glowback brings back the color, repairs scratches and tears, and can add color to black and white. It never draws new faces.</p>
-<div class="go"><label for="file" class="btn gold">Restore a photo</label><button class="btn gold" id="mine" hidden>Back to your photos</button><button class="btn plain" id="try">Try it on this one</button></div>
-<p class="fine"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.500" y="10.500" width="13" height="9.500" rx="2"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/></svg>No account. Your photos never leave your device.</p></section>
+<section id="start" class="s"><span class="pill">Photo restoration</span><h1>Bring your memories <b>back.</b></h1><p>Restore, colorize, and enhance old or damaged photos — beautifully, privately, and for free.</p>
+<div class="go"><label for="file" class="btn key"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4.500M8 8l4-4 4 4M4.500 15v3a1.500 1.500 0 0 0 1.500 1.500h12a1.500 1.500 0 0 0 1.500-1.500v-3"/></svg>Restore a photo</label><button class="btn key" id="mine" hidden>Back to your photos</button><button class="btn plain" id="try"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.500" width="16" height="15" rx="3.500"/><path d="m5 16.500 4-4 3.500 3.500 2.500-2.500 4.500 4"/><circle cx="14.800" cy="9.200" r="1.300"/></svg>Try a sample</button></div><ul class="ticks"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>Free to use</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>No account</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>Private by design</li></ul></section>
 <section id="panel" class="e" aria-label="Tools"><button id="grab" aria-label="Hide the tools" aria-expanded="true"></button>
 <div id="rows"><div>
-<section data-for="crop" hidden><div class="three"><button class="act" id="turn">Rotate</button><button class="act" id="full">Whole photo</button><button class="act" id="more">Another print</button></div><p id="croptip" class="look">Drag each dot to a corner of the print.</p><div class="three"><button class="btn" id="cutno">Cancel</button><button class="btn gold" id="done">Use this crop</button></div></section>
+<section data-for="crop" hidden><div class="three"><button class="act" id="turn">Rotate</button><button class="act" id="full">Whole photo</button><button class="act" id="more">Another print</button></div><p id="croptip" class="look">Drag each dot to a corner of the print.</p><div class="three"><button class="btn" id="cutno">Cancel</button><button class="btn key" id="done">Use this crop</button></div></section>
 <section data-for="restore"><div class="row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c.9 5.300 2.700 7.100 8 8-5.300.9-7.100 2.700-8 8-.9-5.300-2.700-7.100-8-8 5.300-.9 7.100-2.700 8-8z"/></svg><label for="s">Strength</label><input id="s" type="range" min="0" max="130" value="100"><button class="val" id="so"></button></div>
 <div class="row wide"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c3.400 3.800 6 6.800 6 10.200a6 6 0 0 1-12 0c0-3.400 2.600-6.400 6-10.200z"/><path d="M9 14.200a3 3 0 0 0 2.600 2.900"/></svg><span><span id="cl">Add color</span><small id="clt"></small></span><button class="sw" id="col" role="switch" aria-checked="false" aria-labelledby="cl" aria-describedby="clt"></button></div>
 <div class="row" id="crow" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9.500" r="5"/><circle cx="15" cy="9.500" r="5"/><circle cx="12" cy="14.500" r="5"/></svg><label for="c">Color</label><input id="c" type="range" min="0" max="160" value="100"><button class="val" id="co"></button></div>
@@ -204,22 +223,23 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
 <div class="row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M12 8h5.500M12 12h8M12 16h5.500"/></svg><label for="l">Light</label><input id="l" type="range" min="-100" max="100" value="0"><button class="val" id="lo"></button></div>
 <div class="row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 14.500H4z"/><path d="M12 4v14.500"/></svg><label for="b">Deblur</label><input id="b" type="range" min="0" max="100" value="0"><button class="val" id="bo"></button></div></section>
 </div></div>
-<div id="dock"><div id="tabs" role="group" aria-label="Tools"><button data-tab="crop" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v14h14M3 7h14v14"/></svg>Crop</button><button data-tab="restore" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c.9 5.300 2.700 7.100 8 8-5.300.9-7.100 2.700-8 8-.9-5.300-2.700-7.100-8-8 5.300-.9 7.100-2.700 8-8z"/></svg>Restore</button><button data-tab="repair" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.800" y="8" width="18.400" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M12 10.500v.01M10.500 12v.01M13.500 12v.01M12 13.500v.01" stroke-width="1.900"/></svg>Repair</button><button data-tab="adjust" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h9M17 7.500h3M4 16.500h3M11 16.500h9"/><circle cx="15" cy="7.500" r="2"/><circle cx="9" cy="16.500" r="2"/></svg>Adjust</button></div><button class="btn gold" id="savem" data-save>Export</button></div>
+<div id="dock"><div id="tabs" role="group" aria-label="Tools"><button data-tab="crop" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v14h14M3 7h14v14"/></svg>Crop</button><button data-tab="restore" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c.9 5.300 2.700 7.100 8 8-5.300.9-7.100 2.700-8 8-.9-5.300-2.700-7.100-8-8 5.300-.9 7.100-2.700 8-8z"/></svg>Restore</button><button data-tab="repair" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.800" y="8" width="18.400" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M12 10.500v.01M10.500 12v.01M13.500 12v.01M12 13.500v.01" stroke-width="1.900"/></svg>Repair</button><button data-tab="adjust" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h9M17 7.500h3M4 16.500h3M11 16.500h9"/><circle cx="15" cy="7.500" r="2"/><circle cx="9" cy="16.500" r="2"/></svg>Adjust</button></div><button class="btn key" id="savem" data-save>Export</button></div>
 <div id="foot2"><button class="btn plain" id="reset2">Reset this photo</button></div></section>
 </main>
+<section id="features" class="s" aria-label="What Glowback does"><div><span class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5c.8 4.700 2.300 6.200 7 7-4.700.8-6.200 2.300-7 7-.8-4.700-2.300-6.200-7-7 4.700-.8 6.200-2.300 7-7z"/><path d="M19 3.500v4M17 5.500h4"/></svg></span><h3>Restore</h3><p>Bring faded colors back to life.</p></div><div><span class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><g stroke="none"><circle cx="12" cy="8.300" r="5.300" fill="#7fe3cf" opacity=".95"/><circle cx="8.200" cy="14.800" r="5.300" fill="#5b7cff" opacity=".85"/><circle cx="15.800" cy="14.800" r="5.300" fill="#ff7d8b" opacity=".85"/></g></svg></span><h3>Colorize</h3><p>Add likely color to black and white.</p></div><div><span class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.800" y="8" width="18.400" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M12 10.500v.01M10.500 12v.01M13.500 12v.01M12 13.500v.01" stroke-width="1.900"/></svg></span><h3>Remove damage</h3><p>Repair scratches, tears and dust.</p></div><div><span class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h7M15 6.500h5M4 12h2M10 12h10M4 17.500h9M17 17.500h3"/><circle cx="13" cy="6.500" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="15" cy="17.500" r="2"/></svg></span><h3>Enhance</h3><p>Adjust light, warmth and sharpness.</p></div><div><span class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.500" y="10.500" width="13" height="9.500" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500M12 14.500v1.500"/></svg></span><h3>All private</h3><p>Your photos never leave your device.</p></div></section>
 <div class="in">
-<section id="why" class="s"><div><h2>Some memories deserve a second life</h2><p>Color prints are made of three dyes: cyan, magenta and yellow. They fade at different speeds, which is why so many photos from the 1970s have turned pink. Glowback estimates how much of each dye is left and puts back what is missing.</p><p>Then it looks for scratches, cracks and tears, and fills each one by copying nearby parts of the same photo.</p><p>Small photos are saved at twice the size, with the edges cleaned up. All of it happens on your device.</p></div>
+<section id="why" class="s"><h2>Old photos. <b>New life.</b></h2><div><p>Color prints are made of three dyes: cyan, magenta and yellow. They fade at different speeds, which is why so many photos from the 1970s have turned pink. Glowback estimates how much of each dye is left and puts back what is missing.</p><p>Then it looks for scratches, cracks and tears, and fills each one by copying nearby parts of the same photo.</p><p>Small photos are saved at twice the size, with the edges cleaned up. All of it happens on your device.</p></div>
 <figure id="fig"><div id="figd" style="display:grid;gap:18px"></div><figcaption>What’s left of the color in the beach photo. These are rough estimates read from the photo, not a lab measurement.</figcaption></figure></section>
 <section id="know" class="s"><div><h3>Faces stay as they were</h3><p>No new faces are drawn. The repair can still miss damage, or mark something that isn’t damage, so turn on Show repairs and check faces and hands.</p></div><div><h3>Added color is a guess</h3><p>Black and white film never recorded color, so Add color picks likely ones. Skies, grass and skin usually look right. A dress it paints blue may have been green.</p></div><div><h3>Photographing a print</h3><p>Lay it flat near a window, out of direct sun, with the flash off. Use a plain table, and hold the phone straight above it.</p></div><div><h3>Keep your originals</h3><p>Saved copies leave out the date and location, and very large photos come out smaller. Never throw away the print.</p></div><div><h3>Keep it on your phone</h3><p id="add"></p></div></section>
 <section id="contact"><a class="mail" aria-label="Email us at hello@feynmanstudio.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg><span>hello@feynmanstudio.com</span></a></section>
-<footer><span id="ver">Version 1.5.0</span><span>Example photos: Russell Lee, Dorothea Lange and Arthur Rothstein (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span></footer>
+<footer><span id="ver">Version 1.6.0</span><span>Example photos: Russell Lee, Dorothea Lange and Arthur Rothstein (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span></footer>
 </div>
 <dialog id="pack" aria-labelledby="pt"><form method="dialog"><div class="pic"><canvas id="pv" role="img" aria-label="Preview of the restored photo"></canvas></div><div class="set"><h2 id="pt">Export your photo</h2>
 <div class="opt"><span id="o1">Format</span><div class="seg" role="group" aria-labelledby="o1"><button type="button" data-x="type" data-v="jpeg" aria-pressed="true">JPEG</button><button type="button" data-x="type" data-v="png" aria-pressed="false">PNG</button></div></div>
 <div class="opt"><span id="o2">Size</span><div class="seg" role="group" aria-labelledby="o2"><button type="button" data-x="side" data-v="-2" aria-pressed="false" id="twice">Enlarged</button><button type="button" data-x="side" data-v="0" aria-pressed="true">Original</button><button type="button" data-x="side" data-v="2048" aria-pressed="false">For sharing</button></div></div>
 <div class="opt" id="qrow"><span id="o3">Quality</span><div class="seg" role="group" aria-labelledby="o3"><button type="button" data-x="q" data-v="0.8" aria-pressed="false">Smaller file</button><button type="button" data-x="q" data-v="0.94" aria-pressed="true">High</button><button type="button" data-x="q" data-v="1" aria-pressed="false">Best</button></div></div>
-<p id="size" class="mono" role="status"></p><div class="do"><button class="btn" id="nogo">Cancel</button><button type="button" class="btn gold" id="go">Save photo</button></div><p class="fine">The copy leaves out the date and location.</p></div></form></dialog>
-<dialog id="sheet"><p>Press and hold the photo, then choose Save to Photos. On a computer, right-click it and choose Save image.</p><img id="out" alt="Your restored photo"><button class="btn gold" id="close">Done</button></dialog>
+<p id="size" class="mono" role="status"></p><div class="do"><button class="btn" id="nogo">Cancel</button><button type="button" class="btn key" id="go">Save photo</button></div><p class="fine">The copy leaves out the date and location.</p></div></form></dialog>
+<dialog id="sheet"><p>Press and hold the photo, then choose Save to Photos. On a computer, right-click it and choose Save image.</p><img id="out" alt="Your restored photo"><button class="btn key" id="close">Done</button></dialog>
 <script src="detector.js?h=49c42ab52525"></script>
 <script id="engine">
 // Repairs work from the print itself: a damaged spot is filled with the best matching pieces found nearby.
@@ -802,7 +822,7 @@ function pick(e){const r=$("after").getBoundingClientRect(),{width:w,height:h,da
 let line=null,chain=Promise.resolve(),waiting=0;
 const spot=e=>{const r=$("after").getBoundingClientRect();return[(e.clientX-r.left)/r.width*cur.px.width,(e.clientY-r.top)/r.height*cur.px.height]},unit=()=>cur.px.width/$("after").getBoundingClientRect().width;
 const ink=$("marks").getContext("2d"),wipe=()=>ink.clearRect(0,0,$("marks").width,$("marks").height);
-function trace(pts,r){ink.strokeStyle=ink.fillStyle=tool==="back"?"#8ca58d":"#d18a6c";ink.lineWidth=r*2;ink.lineCap=ink.lineJoin="round";ink.beginPath();ink.moveTo(...pts[0]);for(const p of pts)ink.lineTo(...p);if(pts.length===1)ink.lineTo(pts[0][0]+.01,pts[0][1]);ink.stroke()}
+function trace(pts,r){ink.strokeStyle=ink.fillStyle=tool==="back"?"#7fd6c2":"#ff9a8b";ink.lineWidth=r*2;ink.lineCap=ink.lineJoin="round";ink.beginPath();ink.moveTo(...pts[0]);for(const p of pts)ink.lineTo(...p);if(pts.length===1)ink.lineTo(pts[0][0]+.01,pts[0][1]);ink.stroke()}
 function lineUp(e){const l=line;line=null;if(!l||e.type==="pointercancel"){if(!waiting)wipe();return}
   if(!l.moved)trace(l.pts,l.r);waiting++;const p=cur;chain=chain.then(()=>mendOne(p,l)).catch(()=>say("That repair didn't work. Try a smaller spot.")).then(()=>{if(!--waiting)wipe();work("");sync()})}
 function under(p,l){const w=p.px.width,h=p.px.height,m=new Uint8Array(w*h),R=l.r;let last=null;const dot=(X,Y)=>{for(let y=Math.max(0,Math.ceil(Y-R));y<=Math.min(h-1,Y+R);y++)for(let x=Math.max(0,Math.ceil(X-R));x<=Math.min(w-1,X+R);x++)if((x-X)**2+(y-Y)**2<=R*R)m[y*w+x]=1};
@@ -933,7 +953,7 @@ function wipeTo(to,ms,wait){stop();const from=place(),t0=performance.now(),go=t=
 // A still picture of what is on screen, to slide away while the next one comes in
 function ghost(){const V=$("view"),w=V.clientWidth,h=V.clientHeight,k=Math.min(2,devicePixelRatio||1),c=document.createElement("canvas"),x=c.getContext("2d"),at=w*place()/100;c.width=w*k;c.height=h*k;x.scale(k,k);x.imageSmoothingQuality="high";
   x.drawImage($("after"),0,0,w,h);x.save();x.beginPath();x.rect(0,0,at,h);x.clip();x.drawImage($("before"),0,0,w,h);x.restore();
-  x.fillStyle="#f4efe7";x.fillRect(at-1,0,2,h);x.beginPath();x.arc(at,h/2,18,0,7);x.fill();x.strokeStyle="#2a2520";x.lineWidth=1.7;x.lineCap=x.lineJoin="round";for(const d of[-1,1]){x.beginPath();x.moveTo(at+d*4,h/2-4);x.lineTo(at+d*8,h/2);x.lineTo(at+d*4,h/2+4);x.stroke()}
+  x.fillStyle="#ffffff";x.fillRect(at-1,0,2,h);x.beginPath();x.arc(at,h/2,18,0,7);x.fill();x.strokeStyle="#222333";x.lineWidth=1.7;x.lineCap=x.lineJoin="round";for(const d of[-1,1]){x.beginPath();x.moveTo(at+d*4,h/2-4);x.lineTo(at+d*8,h/2);x.lineTo(at+d*4,h/2+4);x.stroke()}
   c.className="ghost";c.style.cssText=`left:${V.offsetLeft}px;top:${V.offsetTop}px;width:${w}px;height:${h}px`;return c}
 let sliding=false;
 async function slide(p,way){if(sliding||p===cur)return;const S=$("stage"),V=$("view"),move=!calm.matches&&V.animate&&z===1&&!solo;sliding=true;stop();

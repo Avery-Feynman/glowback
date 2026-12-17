@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 blob: 'wasm-unsafe-eval' 'sha256-Mdcd0Fwyi8n7aW42ehAqMrGimsJbeP7j+iQS8Qwy+0Q=' 'sha256-BuuGiP8wg01euguoVOXkDMo8ZKOW5Cgzu0CJTDuN9b4='; worker-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 blob: 'wasm-unsafe-eval' 'sha256-Hvct5IESXEeeVJdR7Xxo2UX8z1ehKYVpgq5sIocMo9E=' 'sha256-FdTd9mS3fq/KGyIytO0J7PAxTBzhYOLQPCjMAwu7+cw='; worker-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Glowback: free old photo restoration</title>
 <meta name="description" content="Bring your memories back. Glowback restores faded color, adds color to black and white, and repairs scratches and tears. Free. No account, and your photos stay on your device.">
 <link rel="canonical" href="https://glowback.feynmanstudio.com/"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -235,7 +235,7 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
 <figure id="fig"><div id="figd" style="display:grid;gap:18px"></div><figcaption>What’s left of the color in the beach photo. These are rough estimates read from the photo, not a lab measurement.</figcaption></figure></section>
 <section id="know" class="s"><div><h3>Faces stay as they were</h3><p>No new faces are drawn. The repair can still miss damage, or mark something that isn’t damage, so turn on Show repairs and check faces and hands.</p></div><div><h3>Added color is a guess</h3><p>Black and white film never recorded color, so Add color picks likely ones. Skies, grass and skin usually look right. A dress it paints blue may have been green.</p></div><div><h3>Photographing a print</h3><p>Lay it flat near a window, out of direct sun, with the flash off. Use a plain table, and hold the phone straight above it.</p></div><div><h3>Keep your originals</h3><p>Saved copies leave out the date and location, and very large photos come out smaller. Never throw away the print.</p></div><div><h3>Keep it on your phone</h3><p id="add"></p></div></section>
 <section id="contact"><a class="mail" aria-label="Email us at hello@feynmanstudio.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg><span>hello@feynmanstudio.com</span></a></section>
-<footer><span id="ver">Version 1.7.2</span><span>Example photos: Russell Lee, Dorothea Lange and Arthur Rothstein (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span><span>We count visits with Cloudflare, without cookies. Your photos are never part of it. <a href="https://feynmanstudio.com/privacy" style="color:inherit">Privacy</a></span></footer>
+<footer><span id="ver">Version 1.8.0</span><span>Example photos: Russell Lee, Dorothea Lange and Arthur Rothstein (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span><span>We count visits with Cloudflare, without cookies. Your photos are never part of it. <a href="https://feynmanstudio.com/privacy" style="color:inherit">Privacy</a></span></footer>
 </div>
 <dialog id="pack" aria-labelledby="pt"><form method="dialog"><div class="pic"><canvas id="pv" role="img" aria-label="Preview of the restored photo"></canvas></div><div class="set"><h2 id="pt">Export your photo</h2>
 <div class="opt"><span id="o1">Format</span><div class="seg" role="group" aria-labelledby="o1"><button type="button" data-x="type" data-v="jpeg" aria-pressed="true">JPEG</button><button type="button" data-x="type" data-v="png" aria-pressed="false">PNG</button></div></div>
@@ -243,7 +243,7 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
 <div class="opt" id="qrow"><span id="o3">Quality</span><div class="seg" role="group" aria-labelledby="o3"><button type="button" data-x="q" data-v="0.8" aria-pressed="false">Smaller file</button><button type="button" data-x="q" data-v="0.94" aria-pressed="true">High</button><button type="button" data-x="q" data-v="1" aria-pressed="false">Best</button></div></div>
 <p id="size" class="mono" role="status"></p><div class="do"><button class="btn" id="nogo">Cancel</button><button type="button" class="btn key" id="go">Save photo</button></div><p class="fine">The copy leaves out the date and location.</p></div></form></dialog>
 <dialog id="sheet"><p>Press and hold the photo, then choose Save to Photos. On a computer, right-click it and choose Save image.</p><img id="out" alt="Your restored photo"><button class="btn key" id="close">Done</button></dialog>
-<script src="detector.js?h=6f7236c293aa"></script>
+<script src="detector.js?h=1ab4b0ef309b"></script>
 <script id="engine">
 // Repairs work from the print itself: a damaged spot is filled with the best matching pieces found nearby.
 const dilate=(m,w,h,r)=>{const a=new Uint8Array(m.length),b=new Uint8Array(m.length);
@@ -415,12 +415,16 @@ function dust(d,w,h){const n=w*h,S=Math.max(w,h),R=Math.max(3,Math.round(S/130))
 // The limits below were measured on thousands of patches, so that healthy photos hardly ever pass. A mark left unrepaired is easy to fix
 // by hand; a face that gets replaced is not.
 function shrink(d,w,h,W,H){const s=new Uint8ClampedArray(W*H*4),fx=w/W,fy=h/H;for(let y=0;y<H;y++){const y0=y*fy|0,y1=Math.max(y0+1,Math.min(h,Math.round((y+1)*fy)));for(let x=0;x<W;x++){const x0=x*fx|0,x1=Math.max(x0+1,Math.min(w,Math.round((x+1)*fx)));let a=0,b=0,c=0;for(let v=y0;v<y1;v++)for(let u=x0;u<x1;u++){const i=(v*w+u)*4;a+=d[i];b+=d[i+1];c+=d[i+2]}const n=(y1-y0)*(x1-x0),o=(y*W+x)*4;s[o]=a/n;s[o+1]=b/n;s[o+2]=c/n;s[o+3]=255}}return s}
-function find(d,w,h){const L=Math.max(w,h),k=Math.min(1,1300/L),W=Math.round(w*k),H=Math.round(h*k),s=k<1?shrink(d,w,h,W,H):d,n=W*H,S=Math.max(W,H),Y=lum(s,n);
+// A small photo is enlarged first, because the detector learned what cracks look like at the size of an ordinary scan
+function enlarge(d,w,h,W,H){const s=new Uint8ClampedArray(W*H*4),fx=w/W,fy=h/H;for(let y=0;y<H;y++){const v=Math.min(h-1.001,Math.max(0,(y+.5)*fy-.5)),a=v|0,f=v-a;for(let x=0;x<W;x++){const u=Math.min(w-1.001,Math.max(0,(x+.5)*fx-.5)),b=u|0,g=u-b,i=(a*w+b)*4,j=i+w*4,o=(y*W+x)*4;for(let c=0;c<3;c++)s[o+c]=(d[i+c]*(1-g)+d[i+4+c]*g)*(1-f)+(d[j+c]*(1-g)+d[j+4+c]*g)*f;s[o+3]=255}}return s}
+function find(d,w,h){const L=Math.max(w,h),k=L<800?Math.min(1000/L,2.5):Math.min(1,1300/L),W=Math.round(w*k),H=Math.round(h*k),s=k<1?shrink(d,w,h,W,H):k>1?enlarge(d,w,h,W,H):d,n=W*H,S=Math.max(W,H),Y=lum(s,n);
   // P: the paper shows through. Q: a dark crack, scratch or ink. Big photos are also looked at smaller, where wide damage is easier to see.
   const[P,Q]=chance(s,W,H);
   if(L>1000){const q=880/L,W2=Math.round(w*q),H2=Math.round(h*q),two=chance(shrink(d,w,h,W2,H2),W2,H2);[P,Q].forEach((A,c)=>{const B=two[c];for(let y=0;y<H;y++){const v=Math.min(H2-1.001,Math.max(0,(y+.5)*H2/H-.5)),a=v|0,f=v-a;for(let x=0;x<W;x++){const u=Math.min(W2-1.001,Math.max(0,(x+.5)*W2/W-.5)),b=u|0,g=u-b,i=a*W2+b,z=(B[i]*(1-g)+B[i+1]*g)*(1-f)+(B[i+W2]*(1-g)+B[i+W2+1]*g)*f;if(z>A[y*W+x])A[y*W+x]=z}}})}
   // Patches: start where the score is above hi, spread while it is above lo
   function patches(A,hi,lo,used,most=n){const all=[],st=[];for(let i=0;i<n;i++)if(A[i]>hi&&!used[i]){const c=[];used[i]=1;st.push(i);while(st.length){const j=st.pop(),x=j%W;c.push(j);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const X=x+b,t=j+a*W+b;if(X>=0&&X<W&&t>=0&&t<n&&!used[t]&&A[t]>lo){used[t]=1;st.push(t)}}}if(c.length>5&&c.length<=most)all.push(c)}return all}
+  // the same, but a thread may be broken by gaps of up to two pixels
+  function threads(A,lo,least=S*.02){const all=[],st=[],used=new Uint8Array(n);for(let i=0;i<n;i++)if(A[i]>lo&&!used[i]){const c=[];used[i]=1;st.push(i);while(st.length){const j=st.pop(),x=j%W;c.push(j);for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++){const X=x+b,t=j+a*W+b;if(X>=0&&X<W&&t>=0&&t<n&&!used[t]&&A[t]>lo){used[t]=1;st.push(t)}}}if(c.length>=8)all.push(c)}return all.filter(c=>{let a=W,b=0,y0=H,y1=0;for(const j of c){const x=j%W,y=j/W|0;if(x<a)a=x;if(x>b)b=x;if(y<y0)y0=y;if(y>y1)y1=y}return Math.hypot(b-a,y1-y0)>least})}
   const mid=a=>{a.sort((p,q)=>p-q);return a[a.length>>1]},mean=(c,A)=>{let v=0;for(const j of c)v+=A[j];return v/c.length};
   // how sure the detector is in the surest half, so faint edges don't count against a patch
   const sure=(c,A)=>{const v=Float32Array.from(c,j=>A[j]).sort(),k=Math.max(1,v.length>>1);let t=0;for(let i=v.length-k;i<v.length;i++)t+=v[i];return t/k};
@@ -431,9 +435,12 @@ function find(d,w,h){const L=Math.max(w,h),k=Math.min(1,1300/L),W=Math.round(w*k
     return{c,x,y,N,long,thin,out,tone:mid(c.map(j=>Y[j])),around:out.length?out[out.length>>1]:NaN}}
   const line=f=>f.long>S*.025&&f.long>f.thin*5;
   // Bared paper is paler than what is around it. A patch running off the edge may have little around it, so it needs no more than that.
-  const pale=(c,need=.75,crowd=false)=>{const f=shape(c);if(!(f.tone-f.around>5))return null;return(line(f)?sure(c,P)>.82:f.N<80||crowd?mean(c,P)>need:sure(c,P)>.87)?f:null};
+  // Damage is ragged. A larger patch with a full, round shape is more likely a cloud or the foam of a wave.
+  const pale=(c,need=.75,crowd=false)=>{const f=shape(c);if(!(f.tone-f.around>5))return null;return(line(f)?sure(c,P)>.95:f.N<80||crowd?mean(c,P)>need:sure(c,P)>(f.N>200&&f.N>f.long*f.thin*.7?.97:.87))?f:null};
   const tones=new Uint32Array(256);for(let i=0;i<n;i++)tones[Math.min(255,Y[i]|0)]++;let black=0,white=255;for(let t=0;black<255;black++){t+=tones[black];if(t>n*.01)break}for(let t=0;white>black;white--){t+=tones[white];if(t>n*.01)break}
-  let keep=patches(P,.6,.35,new Uint8Array(n)).map(c=>pale(c)).filter(Boolean);
+  // Flaked paint shows the paper, so it is bright. The flowers on a dress in the shade are not.
+  const lit=c=>{const t=c.map(j=>Y[j]).sort((a,b)=>a-b);return(t[t.length*.85|0]-black)/(white-black)};
+  let keep=patches(P,.6,.35,new Uint8Array(n)).map(c=>pale(c)).filter(f=>f&&lit(f.c)>.42);
   // A lone dot is more likely a glint in an eye, a button or a snowflake. Dots count when they come in big crowds
   // and stand out clearly (rivets on an airplane are fainter than flaked paint), or beside larger damage.
   const R=S*.05,major=f=>line(f)||f.N>260,close=(f,g,r)=>Math.hypot(g.x-f.x,g.y-f.y)<r,dots=keep.filter(f=>!major(f)),flaking=dots.length>=12&&mid(dots.map(f=>f.tone-f.around))>(white-black)*.15;
@@ -441,7 +448,28 @@ function find(d,w,h){const L=Math.max(w,h),k=Math.min(1,1300/L),W=Math.round(w*k
   // A print that is clearly flaking gets a closer look, but only right around the damage already confirmed. The fainter the score,
   // the more confirmed damage there has to be nearby.
   if(flaking&&keep.length>=20)for(const[hi,lo,need,many]of[[.55,.3,.5,3],[.3,.16,.26,5],[.2,.12,.18,7]])for(let pass=0;pass<4;pass++){const used=new Uint8Array(n);for(const f of keep)for(const j of f.c)used[j]=1;
-    const more=patches(P,hi,lo,used,600).map(c=>pale(c,need,true)).filter(f=>f&&f.tone-f.around>(white-black)*.13&&keep.filter(g=>close(f,g,R*1.2)).length>=many);if(!more.length)break;keep=keep.concat(more)}
+    const more=patches(P,hi,lo,used,600).map(c=>pale(c,need,true)).filter(f=>f&&lit(f.c)>.42&&f.tone-f.around>(white-black)*.13&&keep.filter(g=>close(f,g,R*1.2)).length>=many);if(!more.length)break;keep=keep.concat(more)}
+  // Folds and cracks: hair-thin pale lines. One long clear line may be repaired by itself. Where several cross the print it has been folded or
+  // crumpled, and then the fainter ones count too.
+  const webs=threads(P,.2).map(c=>{const f=shape(c),set=new Set(c);let rim=0;for(const j of c)if(!(set.has(j-1)&&set.has(j+1)&&set.has(j-W)&&set.has(j+W)))rim++;
+    const px=2*f.N/rim,g=Math.max(4,Math.round(S*.006),Math.round(px*1.1+2)),e=Math.round(g*.71),ridge=[],skew=[];
+    for(const j of c){const x=j%W,y=j/W|0;let best=-1e9,gap=0;for(const[a,b]of[[g,0],[0,g],[e,e],[e,-e]]){const X=x+a,V=y+b,A=x-a,B=y-b;if(X<0||V<0||A<0||B<0||X>=W||V>=H||A>=W||B>=H)continue;const p=Y[V*W+X],q=Y[B*W+A],z=Y[j]-Math.max(p,q);if(z>best){best=z;gap=Math.abs(p-q)}}if(best>-1e9){ridge.push(best);skew.push(gap/Math.max(best,4));}}
+    if(ridge.length<c.length*.5)return null;f.wide=px/S*1000;f.over=ridge.filter(v=>v>5).length/ridge.length;f.ridge=mid(ridge)/(white-black);f.skew=mid(skew);f.sure=sure(c,P);f.span=f.long/S;
+    return f}).filter(Boolean);
+  const bend=f=>f.N/f.long/(f.wide*S/1000),good=webs.filter(f=>f.span>.05&&f.sure>.6&&f.over>.8&&f.skew<.5&&f.ridge>.145&&bend(f)<2.2),
+    folded=good.length>=5&&good.reduce((a,f)=>a+f.span,0)>.45&&good.filter(f=>f.sure>.7).length>=4;
+  const folds=webs.filter(f=>f.wide<9&&(f.span>.055&&f.sure>.95&&f.over>.65&&f.skew<.7&&f.ridge>.12||folded&&f.span>.025&&f.over>.7&&f.skew<.7&&f.ridge>.08&&(f.sure>.7||f.sure>.55&&bend(f)<2)));
+  // A fold runs straight across the print. Look along the axis of each clear one for the same hair-thin ridge where the detector was less sure.
+  if(folded){const used=new Uint8Array(n),near=new Float32Array(n);for(const f of folds)for(const j of f.c)used[j]=1;
+    for(const f of folds.slice()){if(f.span<.07||f.sure<.55)continue;const xs=f.c.map(j=>j%W-f.x),ys=f.c.map(j=>(j/W|0)-f.y);let a=0,b=0,c=0;for(let i=0;i<xs.length;i++){a+=xs[i]*xs[i];b+=ys[i]*ys[i];c+=xs[i]*ys[i]}
+      const way=Math.atan2(2*c,a-b)/2,u=Math.cos(way),v=Math.sin(way),off=xs.map((x,i)=>ys[i]*u-x*v).sort((p,q)=>p-q),mean=off[off.length>>1],loose=off[off.length*.85|0]-off[off.length*.15|0];if(loose>S*.012)continue;
+      const g=Math.max(4,Math.round(S*.005)),D=Math.hypot(W,H);for(let t=-D;t<D;t++){const room=S*.004+Math.max(0,Math.abs(t)-f.long/2)*.02;if(room>S*.014)continue;
+        for(let o=-room;o<=room;o++){const X=Math.round(f.x+t*u-(mean+o)*v),V=Math.round(f.y+t*v+(mean+o)*u);if(X<g||V<g||X>=W-g||V>=H-g)continue;const j=V*W+X;if(used[j]||P[j]<.015)continue;
+          const p=Y[Math.round(V+g*u)*W+Math.round(X-g*v)],q=Y[Math.round(V-g*u)*W+Math.round(X+g*v)];if(Y[j]-Math.max(p,q)>Math.max(4,(white-black)*.025))near[j]=1}}}
+    for(const c of threads(near,.5,S*.014)){const f=shape(c);if(mean(c,P)>.06&&f.N/f.long<S*.0065&&f.long>f.thin*4)folds.push(f)}}
+  // A crease is thin everywhere. Where a piece widens into a patch, it has run into something pale in the picture, so leave that part out.
+  {const r=Math.round(S*.006),full=(2*r+1)**2*.6;for(const f of folds){const set=new Set(f.c);f.c=f.c.filter(j=>{let k=0;const x=j%W;for(let v=-r;v<=r;v++)for(let u=-r;u<=r;u++)if(x+u>=0&&x+u<W&&set.has(j+v*W+u))k++;return k<full})}}
+  {const used=new Uint8Array(n);for(const f of folds)for(const j of f.c)used[j]=1;keep=keep.filter(f=>!f.c.some(j=>used[j])).concat(folds)}
   // Dark cracks and ink. A branch, a wire or a pole is dark and thin too, but it is held up by something. A mark on the print floats:
   // it is as black as anything in the photo, where a strap or a trouser leg is only dark gray, and all around it the picture is calm and
   // lighter. Ink can be paler than that, so it has to lie on a spot that is perfectly even.
@@ -449,11 +477,11 @@ function find(d,w,h){const L=Math.max(w,h),k=Math.min(1,1300/L),W=Math.round(w*k
     let same=0;for(const v of o)if(v<f.tone+step*.4)same++;const uneven=o[o.length*.8|0]-o[o.length*.3|0];
     return how>.93&&same<o.length*.05&&uneven<=10||how>.7&&step>26&&f.tone<black+Math.max(6,(f.around-black)*.15)&&same<o.length*.14&&uneven<Math.max(16,step*.2)?f:null}).filter(Boolean);
   // Follow a confirmed line to its ends, where it gets fainter: on through pixels closer to its own tone than to its surroundings
-  {const used=new Uint8Array(n);for(const f of[...keep,...ink])for(const j of f.c)used[j]=1;for(const f of[...keep.filter(line),...ink]){const A=ink.includes(f)?Q:P,cut=(f.tone+f.around)/2,dark=f.tone<f.around,most=f.N*1.8;
+  {const used=new Uint8Array(n);for(const f of[...keep,...ink])for(const j of f.c)used[j]=1;for(const f of[...keep.filter(f=>line(f)&&!folds.includes(f)),...ink]){const A=ink.includes(f)?Q:P,cut=(f.tone+f.around)/2,dark=f.tone<f.around,most=f.N*1.8;
     for(let q=0;q<f.c.length&&f.c.length<most;q++){const j=f.c[q],x=j%W;for(let v=-2;v<=2;v++)for(let u=-2;u<=2;u++){const X=x+u,t=j+v*W+u;if(X<0||X>=W||t<0||t>=n||used[t]||A[t]<.1||(dark?Y[t]>cut:Y[t]<cut))continue;used[t]=1;f.c.push(t)}}}}
   keep=keep.concat(ink);const specks=dust(s,W,H);if(!keep.length&&!specks.spots)return{px:new Int32Array(0),spots:0};
   const on=new Uint8Array(n),m=new Uint8Array(w*h);for(const f of keep)for(const j of f.c)on[j]=1;for(const j of specks.px)on[j]=1;
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(on[Math.min(H-1,y*H/h|0)*W+Math.min(W-1,x*W/w|0)])m[y*w+x]=1;
+  if(k>1){for(let i=0;i<n;i++)if(on[i])m[Math.min(h-1,(i/W|0)*h/H|0)*w+Math.min(w-1,(i%W)*w/W|0)]=1}else for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(on[Math.min(H-1,y*H/h|0)*W+Math.min(W-1,x*W/w|0)])m[y*w+x]=1;
   const g=dilate(m,w,h,Math.max(1,Math.round(L/650))),px=[];for(let i=0;i<g.length;i++)if(g[i])px.push(i);return{px:Int32Array.from(px),spots:keep.length+specks.spots}}
 
 // Fill everything found. Wide tears are planned small, where the surroundings are in view, and never from a busy, unrelated object.
@@ -888,7 +916,13 @@ document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement
 
 for(const k of KEYS){$(k).addEventListener("input",()=>{cur[k]=+$(k).value;if(k==="b"){values();clearTimeout(focus.t);focus.t=setTimeout(()=>focus(cur),140)}else later()});$(k).addEventListener("change",commit);
   $(k+"o").onclick=()=>{cur[k]=SET[k];if(k==="b")focus(cur);draw();commit()}}
-$("reset").onclick=$("reset2").onclick=()=>{if(!cur)return;Object.assign(cur,SET,{neu:null,bwset:undefined,bw:cur.fix.bw,col:false});halt(cur);focus(cur);draw();commit();say("Back to the automatic settings.")};
+// Back to how the photo opened: settings, added color, crop, turn and repairs by hand. It is one step, so Undo brings it all back.
+function reset(){const p=cur;if(!p?.px)return;if(mode)setMode("");const f=form(p),g=p.got?.failed?null:p.got,quad=p.found||FULL,flat=!p.turn&&JSON.stringify(p.quad)===JSON.stringify(quad),o=p.first||{},set={...SET,neu:null,bw:p.fix.bw,bwset:undefined,col:false,...o.set},
+  same=(a,b)=>{const x=a?.idx||[],y=b?.idx||[];return x.length===y.length&&x.every((i,k)=>i===y[k]&&a.from[k]===b.from[k])},order=r=>{if(!r)return r;const k=[...r.idx.keys()].sort((a,b)=>r.idx[a]-r.idx[b]);return{idx:k.map(i=>r.idx[i]),from:k.map(i=>r.from[i])}};
+  if(flat&&p.auto&&Object.keys(set).every(k=>k==="bwset"||set[k]===p[k])&&same(order(f.rep),order(g)))return say("Nothing to reset. This is how the photo opened.");
+  push(p,{form:1,a:f});reform(p,{quad,turn:0,rep:flat&&g?.idx.length?{w:g.w,h:g.h,idx:g.idx,from:g.from,tone:g.tone}:null,got:flat?g:null,map:o.map||(flat?p.map:null),rough:!o.map&&flat&&p.rough,auto:true,set});
+  if(!("bw" in(o.set||{}))){p.bw=p.fix.bw;p.was=snap(p);draw();sync();strip()}p.tell="Back to how the photo opened. Undo brings your changes back.";if(!p.looking){say(p.tell);p.tell=""}}
+$("reset").onclick=$("reset2").onclick=reset;
 
 // Getting around
 const menu=on=>{$("menu").hidden=!on;press($("dots"),on,"aria-expanded")};$("dots").onclick=e=>{e.stopPropagation();menu($("menu").hidden)};addEventListener("click",()=>menu(false));
@@ -999,9 +1033,9 @@ if("IntersectionObserver"in window)new IntersectionObserver(e=>{reel.seen=e[e.le
 const begin=()=>{knobs();if(!reel.touched&&!calm.matches&&!navigator.connection?.saveData)play(4200)};
 const readMap=async u=>{const d=pixels(sized(await load(u),LAB*2,1e7)).data,o=new Int8Array(2*LAB*LAB);for(let y=0;y<LAB;y++)for(let x=0;x<LAB*2;x++)o[(x<LAB?0:LAB*LAB)+y*LAB+x%LAB]=d[(y*LAB*2+x)*4]-128;return o};
 // What the repair found in each example, saved from this app so nobody waits for the same work again. Same order as SAMPLES.
-const readFixes=async()=>{const b=new Uint8Array(await(await fetch("repairs.bin?h=025d4bac8e97")).arrayBuffer());let i=0;const num=()=>{let v=0,k=1,c;do{c=b[i++];v+=(c&127)*k;k*=128}while(c>127);return v},sg=()=>{const v=num();return v%2?-(v+1)/2:v/2};
+const readFixes=async()=>{const b=new Uint8Array(await(await fetch("repairs.bin?h=8153681de49d")).arrayBuffer());let i=0;const num=()=>{let v=0,k=1,c;do{c=b[i++];v+=(c&127)*k;k*=128}while(c>127);return v},sg=()=>{const v=num();return v%2?-(v+1)/2:v/2};
   return SAMPLES.map(()=>{const w=num(),h=num(),spots=num(),n=num(),r={w,h,idx:new Int32Array(n),from:new Int32Array(n),tone:new Float32Array(n*3)};let a=0;for(let k=0;k<n;k++)r.idx[k]=a+=num();a=0;for(let k=0;k<n;k++)r.from[k]=r.idx[k]+(a+=sg());for(let c=0;c<3;c++){a=0;for(let k=0;k<n;k++)r.tone[k*3+c]=(a+=sg())/4}return{...r,spots}})};
-(async()=>{const fixes=await readFixes().catch(()=>[]);let nth=0;for(const[src,name,set,map]of SAMPLES)try{const r=fixes[nth++],p=await add(name,src,true);Object.assign(p,set);if(r){p.got=r;if(r.idx.length)p.rep={w:r.w,h:r.h,idx:r.idx.slice(),from:r.from.slice(),tone:r.tone.slice()}}if(map)p.map=await readMap(map).catch(()=>null);if(!p.map)p.col=false;p.was=snap(p);
+(async()=>{const fixes=await readFixes().catch(()=>[]);let nth=0;for(const[src,name,set,map]of SAMPLES)try{const r=fixes[nth++],p=await add(name,src,true);Object.assign(p,set);if(r){p.got=r;if(r.idx.length)p.rep={w:r.w,h:r.h,idx:r.idx.slice(),from:r.from.slice(),tone:r.tone.slice()}}if(map)p.map=await readMap(map).catch(()=>null);if(!p.map)p.col=false;p.first={set:{bw:p.bw,bwset:p.bwset,col:p.col},map:p.map};p.was=snap(p);
   if(src.startsWith("sample.jpg"))$("figd").innerHTML=bars(p.fix.kept);if(cur){if(cur.sample&&!sliding)strip();if(nth===4)begin();continue}
   await show(p);if(!calm.matches&&cur===p){const t0=performance.now(),move=t=>{const q=Math.min(1,Math.max(0,(t-t0-300)/1400)),e=1-Math.pow(1-q,3);split(92-42*e);sweep=q<1?requestAnimationFrame(move):0};split(92);sweep=requestAnimationFrame(move)}}catch(_){}if(cur?.sample&&!sliding)strip();if(photos.filter(p=>p.sample).length<4)begin()})();
 

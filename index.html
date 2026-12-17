@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' 'sha256-kGDRgowP1scPXBiqMXbU0hRevpcMdbFIqiy8BEaQruo=' 'sha256-tn9V88902YD8Jp35Guhufd8l1wfFikvmmDpJQ3QoM6U='; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' 'sha256-0EmnvtQUKD5eHYa8YjerC7VcQUhYKI0VZSl8OpF3Thc=' 'sha256-ol+OHMz4muVLL9Sa9m1Z/EPlxLpiFhGLV47ftw6tqmQ='; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Glowback: free old photo restoration</title>
 <meta name="description" content="Restore the photograph. Preserve the memory. For free. Glowback brings back faded color, adds color to black and white, and repairs scratches and tears. No account, and your photos stay on your device.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -212,7 +212,7 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
 <figure id="fig"><div id="figd" style="display:grid;gap:18px"></div><figcaption>What’s left of the color in the beach photo. These are rough estimates read from the photo, not a lab measurement.</figcaption></figure></section>
 <section id="know" class="s"><div><h3>Faces stay as they were</h3><p>No new faces are drawn. The repair can still miss damage, or mark something that isn’t damage, so turn on Show repairs and check faces and hands.</p></div><div><h3>Added color is a guess</h3><p>Black and white film never recorded color, so Add color picks likely ones. Skies, grass and skin usually look right. A dress it paints blue may have been green.</p></div><div><h3>Photographing a print</h3><p>Lay it flat near a window, out of direct sun, with the flash off. Use a plain table, and hold the phone straight above it.</p></div><div><h3>Keep your originals</h3><p>Saved copies leave out the date and location, and very large photos come out smaller. Never throw away the print.</p></div><div><h3>Keep it on your phone</h3><p id="add"></p></div></section>
 <section id="contact"><a class="mail" aria-label="Email us at hello@feynmanstudio.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg><span>hello@feynmanstudio.com</span></a></section>
-<footer><span id="ver">Version 1.4.0</span><span>Example photos: Russell Lee, Dorothea Lange and Arthur Rothstein (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span></footer>
+<footer><span id="ver">Version 1.5.0</span><span>Example photos: Russell Lee, Dorothea Lange and Arthur Rothstein (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span></footer>
 </div>
 <dialog id="pack" aria-labelledby="pt"><form method="dialog"><div class="pic"><canvas id="pv" role="img" aria-label="Preview of the restored photo"></canvas></div><div class="set"><h2 id="pt">Export your photo</h2>
 <div class="opt"><span id="o1">Format</span><div class="seg" role="group" aria-labelledby="o1"><button type="button" data-x="type" data-v="jpeg" aria-pressed="true">JPEG</button><button type="button" data-x="type" data-v="png" aria-pressed="false">PNG</button></div></div>
@@ -369,6 +369,25 @@ function chance(d,w,h){const M=wake(),W=w+1>>1,H=h+1>>1,n=W*H,X=new Float32Array
   const x=sep(sep({d:X,w:W,h:H,c:12},M.i),M.e0),y=sep(sep(sep(x,M.d1),M.e1),M.e1b),z=sep(sep(sep(y,M.d2),M.e2),M.e2b),t=sep(sep(sep(sep(z,M.d3),M.e3),M.e3b),M.e3c);
   const z2=sep(addUp(z,sep(t,M.u2)),M.g2),y2=sep(addUp(y,sep(z2,M.u1)),M.g1),x2=sep(addUp(x,sep(y2,M.u0)),M.g0),o=point(x2.d,n,M.o,false),P=new Float32Array(w*h);
   for(let j=0;j<h;j++)for(let i=0;i<w;i++)P[j*w+i]=1/(1+Math.exp(-o[((j&1)*2+(i&1))*n+(j>>1)*W+(i>>1)]));return P}
+// Dust and pinholes: small dark or light dots. They are only looked for on big calm areas that reach the edge of the picture, such as sky or a
+// studio backdrop, because on a face or a dress the same dot is an eye, a mole or a button.
+function reach1(a,w,h,r,up){const t=new Float32Array(a.length),o=new Float32Array(a.length);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let v=a[y*w+x];for(let k=Math.max(0,x-r),e=Math.min(w-1,x+r);k<=e;k++){const q=a[y*w+k];if(up?q>v:q<v)v=q}t[y*w+x]=v}
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let v=t[y*w+x];for(let k=Math.max(0,y-r),e=Math.min(h-1,y+r);k<=e;k++){const q=t[k*w+x];if(up?q>v:q<v)v=q}o[y*w+x]=v}return o}
+function islands(m,w,h,wide){const lab=new Int32Array(m.length),all=[],st=[];for(let i=0;i<m.length;i++)if(m[i]&&!lab[i]){const c=[];lab[i]=all.length+1;st.push(i);while(st.length){const j=st.pop(),x=j%w;c.push(j);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){if(!wide&&a&&b)continue;const X=x+b,t=j+a*w+b;if(X>=0&&X<w&&t>=0&&t<m.length&&m[t]&&!lab[t]){lab[t]=lab[i];st.push(t)}}}all.push(c)}return all}
+function dust(d,w,h){const n=w*h,S=Math.max(w,h),R=Math.max(3,Math.round(S/130)),s=blur(lum(d,n),w,h,1),op=reach1(reach1(s,w,h,R,0),w,h,R,1),cl=reach1(reach1(s,w,h,R,1),w,h,R,0),dk=new Float32Array(n),lt=new Float32Array(n),busy=new Float32Array(n);
+  for(let i=0;i<n;i++){dk[i]=cl[i]-s[i];lt[i]=s[i]-op[i];busy[i]=Math.max(dk[i],lt[i])>7?1:0}
+  const rough=blur(busy,w,h,Math.max(6,Math.round(S/28)));let calm=new Float32Array(n);for(let i=0;i<n;i++)calm[i]=rough[i]<.06?1:0;calm=reach1(reach1(calm,w,h,R,0),w,h,R,1);
+  const sky=new Uint8Array(n);let any=false;for(const c of islands(calm,w,h,false)){let edge=0;if(c.length<n*.05)continue;for(const j of c){const x=j%w,y=j/w|0;edge+=(x===0)+(y===0)+(x===w-1)+(y===h-1)}if(edge>.08*(w+h)){any=true;for(const j of c)sky[j]=1}}
+  const px=[];let spots=0;if(!any)return{px,spots};
+  for(const e of[dk,lt]){const v=[];for(let i=0;i<n;i++)if(sky[i])v.push(e[i]);v.sort((a,b)=>a-b);const t=Math.max(8,v[v.length*.97|0]*1.6),m=new Uint8Array(n);for(let i=0;i<n;i++)m[i]=e[i]>t*.5?1:0;
+    for(const c of islands(m,w,h,true)){let pk=0,x0=w,x1=0,y0=h,y1=0;for(const j of c){const x=j%w,y=j/w|0;if(e[j]>pk)pk=e[j];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+      const a=x1-x0+1,b=y1-y0+1;if(pk<t||Math.max(a,b)>2*R+1||Math.max(a,b)>3.2*Math.min(a,b)+1)continue;let on=0;for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)on+=sky[y*w+x];if(on<a*b*.95)continue;
+      // the paper all around a speck is even; next to a scrap of cloud or a soft shadow it is not
+      const g=2+(Math.max(a,b)>>2),rim=[];for(let y=Math.max(0,y0-g);y<=Math.min(h-1,y1+g);y++)for(let x=Math.max(0,x0-g);x<=Math.min(w-1,x1+g);x++)if(x<=x0-g+1||x>=x1+g-1||y<=y0-g+1||y>=y1+g-1)rim.push(s[y*w+x]);
+      rim.sort((a,b)=>a-b);if(rim[rim.length*.93|0]-rim[rim.length*.07|0]>pk*.5)continue;for(const j of c)px.push(j);spots++}}
+  return spots>150?{px:[],spots:0}:{px,spots}}
+
 // Where is this print damaged? The detector proposes spots; each one then has to behave like exposed paper.
 const SURE=.85,MAYBE=.45;
 function shrink(d,w,h,W,H){const s=new Uint8ClampedArray(W*H*4),fx=w/W,fy=h/H;for(let y=0;y<H;y++){const y0=y*fy|0,y1=Math.max(y0+1,Math.min(h,Math.round((y+1)*fy)));for(let x=0;x<W;x++){const x0=x*fx|0,x1=Math.max(x0+1,Math.min(w,Math.round((x+1)*fx)));let a=0,b=0,c=0;for(let v=y0;v<y1;v++)for(let u=x0;u<x1;u++){const i=(v*w+u)*4;a+=d[i];b+=d[i+1];c+=d[i+2]}const n=(y1-y0)*(x1-x0),o=(y*W+x)*4;s[o]=a/n;s[o+1]=b/n;s[o+2]=c/n;s[o+3]=255}}return s}
@@ -410,15 +429,15 @@ function find(d,w,h){const L=Math.max(w,h),k=Math.min(1,1300/L),W=Math.round(w*k
   const R=S*.05,line=f=>f.long>S*.03&&f.long>f.thin*4,major=f=>line(f)||f.N>260;
   let keep=found.filter(f=>{if(major(f))return true;let near=0;for(const g of found)if(g!==f&&Math.hypot(g.x-f.x,g.y-f.y)<R+(major(g)?g.long/2:0))near+=major(g)?3:1;return near>=4});
   if(!keep.some(major)&&keep.length<12)keep=[];
-  if(!keep.length)return{px:new Int32Array(0),spots:0};
+  const specks=dust(s,W,H);if(!keep.length&&!specks.spots)return{px:new Int32Array(0),spots:0};
   // A print that is clearly flaking gets a closer look, but only right around the damage already confirmed
   if(keep.length>=20)for(let pass=0;pass<3;pass++){const sure=keep.slice(),used=new Uint8Array(n),more=[];for(const f of keep)for(const j of f.c)used[j]=1;
     for(let i=0;i<n;i++)if(P[i]>.3&&!used[i]){const c=[];let top=0;used[i]=1;st.push(i);while(st.length){const j=st.pop(),x=j%W;c.push(j);if(P[j]>top)top=P[j];for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const X=x+b,t=j+a*W+b;if(X>=0&&X<W&&t>=0&&t<n&&!used[t]&&P[t]>.16){used[t]=1;st.push(t)}}}
       if(c.length<4||c.length>600)continue;const f=judge(c);if(!f)continue;let near=0;for(const g of sure)if(Math.hypot(g.x-f.x,g.y-f.y)<R*1.2)near++;if(near>=3)more.push(f)}
     if(!more.length)break;keep=keep.concat(more)}
-  const on=new Uint8Array(n),m=new Uint8Array(w*h);for(const f of keep)for(const j of f.c)on[j]=1;
+  const on=new Uint8Array(n),m=new Uint8Array(w*h);for(const f of keep)for(const j of f.c)on[j]=1;for(const j of specks.px)on[j]=1;
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(on[Math.min(H-1,y*H/h|0)*W+Math.min(W-1,x*W/w|0)])m[y*w+x]=1;
-  const g=dilate(m,w,h,Math.max(1,Math.round(L/650))),px=[];for(let i=0;i<g.length;i++)if(g[i])px.push(i);return{px:Int32Array.from(px),spots:keep.length}}
+  const g=dilate(m,w,h,Math.max(1,Math.round(L/650))),px=[];for(let i=0;i<g.length;i++)if(g[i])px.push(i);return{px:Int32Array.from(px),spots:keep.length+specks.spots}}
 
 // Fill everything found. Wide tears are planned small, where the surroundings are in view, and never from a busy, unrelated object.
 function heal(d,w,h,bad,todo){const L=Math.max(w,h),k=Math.min(1,900/L);const big=new Uint8Array(w*h),thin=new Uint8Array(w*h);
@@ -455,8 +474,19 @@ const J={
     // A badly faded photo gets some contrast back first, but only as much as an ordinary print has. More than that and painted metal starts to look bare.
     {const h=Float32Array.from(gs[0]).sort(),lo=h[N*.005|0],hi=h[N*.995|0];if(hi-lo<.66)for(const g of gs)for(let i=0;i<N;i++)g[i]=Math.max(0,Math.min(1,.1+(g[i]-lo)/Math.max(hi-lo,.05)*.76))}
     const t0=performance.now();let a=await look(gs[0]);
-    // Strong film grain can make it leave a photo gray. A slightly softer copy brings the color back.
-    if(mean(a)<6){const q=gs.map(g=>soften(g,n,1.3)),b=await look(q[0]);if(mean(b)>mean(a)){a=b;gs=q}}
+    // Rough, grainy or heavily compressed photos can come back gray. Then it looks at softened copies instead, and at the same ones mirrored so a
+    // color that only comes from one side cancels out. Each look gets a reflected border, because that is where it goes wrong on photos like these.
+    if(mean(a)<6){const g=gs[0],P=34,q=n-2*P,at=(a,w,x,y)=>{const u=Math.min(w-1.001,Math.max(0,x)),v=Math.min(w-1.001,Math.max(0,y)),i=u|0,j=v|0,e=u-i,f=v-j;return(a[j*w+i]*(1-e)+a[j*w+i+1]*e)*(1-f)+(a[j*w+w+i]*(1-e)+a[j*w+w+i+1]*e)*f},
+        fold=v=>v<0?-v:v>=q?2*q-2-v:v,
+        side=async(g,turn)=>{const x=new Float32Array(N);for(let y=0;y<n;y++)for(let X=0;X<n;X++){const u=fold(X-P),v=fold(y-P);x[y*n+X]=at(g,n,(turn?n-1-((u+.5)*n/q-.5):(u+.5)*n/q-.5),(v+.5)*n/q-.5)}
+          const r=await look(x),o=new Float32Array(2*N);for(const z of[0,N]){const m=r.subarray(z,z+N);for(let y=0;y<n;y++)for(let X=0;X<n;X++){const u=turn?n-1-X:X;o[z+y*n+X]=at(m,n,P+(u+.5)*q/n-.5,P+(y+.5)*q/n-.5)}}return o},
+        L=Float32Array.from(g,v=>{const y=v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);return y>.008856?116*Math.cbrt(y)-16:903.3*y}),
+        // whites lean back towards white, deep shadow carries no color, the rim (where it guesses worst) is toned down, and nothing gets louder than an ordinary color photo
+        settle=l=>{const o=new Float32Array(2*N);for(const r of l)for(let i=0;i<o.length;i++)o[i]+=r[i]/l.length;let t=0,A=0,B=0;for(let i=0;i<N;i++){const k=Math.min(1,Math.max(0,(L[i]-84)/8));t+=k;A+=o[i]*k;B+=o[i+N]*k}
+          if(t>N*.01){A*=.6/t;B*=.6/t;for(let i=0;i<N;i++){o[i]-=A*L[i]/100;o[i+N]-=B*L[i]/100}}const k=Math.min(1,17/Math.max(.001,mean(o)));for(let i=0;i<N;i++){const x=i%n,y=i/n|0,e=Math.min(1,Math.min(x,y,n-1-x,n-1-y)/52),d=k*(.45+.55*e*e*(3-2*e))*Math.min(1,Math.max(0,(L[i]-4)/22));o[i]*=d;o[i+N]*=d;
+            // unsure guesses drift to maroon and lilac, which few old scenes hold; warm browns, greens and blues stay
+            const c=1+.6*Math.max(0,o[i+N]);if(o[i]>c)o[i]=c+(o[i]-c)*.2}return o};
+      const l=[],two=soften(g,n,2.4),one=soften(g,n,1.6);l.push(await side(two,true),await side(two,false));const m=settle(l);if(mean(m)>mean(a)){postMessage(["map",pack(m)]);l.push(await side(one,false),await side(one,true));return pack(settle(l))}}
     postMessage(["map",pack(a)]);const slow=performance.now()-t0>25000;
     // A second look at a brighter copy
     const b=await look(gs[0].map(v=>Math.pow(v,.7))),both=blend([a,b]);if(slow)return pack(both);postMessage(["map",pack(both)]);
@@ -517,6 +547,8 @@ function analyse(d,w,h){
   // Keep the picture about as bright as a fresh print of it would be
   const was=pct(L,n,.5)/Math.max(...white),now=Math.min(.95,Math.max(.03,pct(M,n,.5)/255)),aim=Math.min(.66,Math.max(.17,was*.55+.4*.45));
   a.lift=Math.min(1.35,Math.max(.5,Math.pow(Math.log(aim)/Math.log(now),.7)));
+  // Deepening is for prints that have paled. One that still has its blacks and whites keeps the tones it has.
+  if(a.lift>1)a.lift=1+(a.lift-1)*Math.min(1,a.fade/.15);
   return a}
 
 // One lookup table per colour. strength 0..1.3, warmth -1..1, light -1..1, fix = gains from tapping something white or grey
@@ -603,7 +635,7 @@ const $=i=>document.getElementById(i),all$=q=>[...document.querySelectorAll(q)],
 const calm=matchMedia("(prefers-reduced-motion:reduce)"),fade=(el,from,ms)=>{if(!calm.matches&&el.animate)el.animate([{opacity:from},{opacity:1}],{duration:ms,easing:"ease-out"})};
 const HINT="Drag the line to compare.",SAMPLES=[["bus.jpg?h=336aaec0cf18", "School bus, Rupert, Idaho, 1942", {"bw": true, "bwset": 1, "col": true}, "bus-color.webp?h=626f59297ae0"], ["quilt.jpg?h=ac311d3ee7fd", "Grandmother and her quilt, California, 1936", {"bw": true, "bwset": 1, "col": true}, "quilt-color.webp?h=9dba351e3c89"], ["sample.jpg?h=258ee3193592", "Luquillo Beach, Puerto Rico, 1970s", {}], ["carnival.jpg?h=d2edc5f39418", "At the carnival, Roswell, New Mexico, 1936", {"bw": true, "bwset": 1, "col": true}, "carnival-color.webp?h=a0a38995e3b8"], ["boat.jpg?h=a3c36d08d2fd", "Boat launch, Puerto Rico, 1970s", {}], ["sergeant.jpg?h=6900a23db351", "Sergeant home on leave, Baltimore, 1942", {"bw": true, "bwset": 1, "col": true}, "sergeant-color.webp?h=2693e5631aff"], ["hotels.jpg?h=085fd8488ded", "Beachfront, Puerto Rico, 1970s", {}], ["singing.jpg?h=a77a99d73edf", "Singing game, West Virginia, 1941", {"bw": true, "bwset": 1, "col": true}, "singing-color.webp?h=1d58889ba1a9"], ["portrait.jpg?h=e8ada846ed79", "Studio portrait, Taiwan, 1920s", {"bw": true, "bwset": 1}], ["dance.jpg?h=91a5fb321547", "Young couple dancing, Texas, 1940", {"bw": true, "bwset": 1, "col": true}, "dance-color.webp?h=fc8de1cb9fa2"], ["family.jpg?h=90765874d81f", "Homestead family, New Mexico, 1940", {}], ["dolls.jpg?h=593836a66f40", "Doll buggies, Caldwell, Idaho, 1941", {"bw": true, "bwset": 1, "col": true}, "dolls-color.webp?h=11c00be88f8a"]];
 const SET={s:100,w:0,l:0,b:0,c:100},KEYS=Object.keys(SET),LIMIT=30;
-const FILES={js:"ort.js?h=63a7b31b3c58",mjs:"ort.mjs?h=30ed0b5cd118",wasm:"ort.wasm?h=4b884c203b0f",up:"enlarge.onnx?h=58a041860283",color:["color-1.bin?h=0890367d5a89","color-2.bin?h=2b7d7c61239e","color-3.bin?h=21b95323e816"]},COLOR=56354439;
+const FILES={js:"ort.js?h=63a7b31b3c58",mjs:"ort.mjs?h=30ed0b5cd118",wasm:"ort.wasm?h=4b884c203b0f",up:"enlarge.onnx?h=3c79ae9ede96",color:["color-1.bin?h=0890367d5a89","color-2.bin?h=2b7d7c61239e","color-3.bin?h=21b95323e816"]},COLOR=56354439;
 const photos=[];let cur=null,seen=false,frame=0,busy=false,loading=false,mode="",tab="restore",job=0,saver=null,tool="smart",away=false,tried=false,last=null;
 const say=t=>{$("note").textContent=t},work=t=>{if(t){body.dataset.busy=1;say(t)}else delete body.dataset.busy};
 
@@ -928,7 +960,7 @@ if("IntersectionObserver"in window)new IntersectionObserver(e=>{reel.seen=e[e.le
 const begin=()=>{knobs();if(!reel.touched&&!calm.matches&&!navigator.connection?.saveData)play(4200)};
 const readMap=async u=>{const d=pixels(sized(await load(u),LAB*2,1e7)).data,o=new Int8Array(2*LAB*LAB);for(let y=0;y<LAB;y++)for(let x=0;x<LAB*2;x++)o[(x<LAB?0:LAB*LAB)+y*LAB+x%LAB]=d[(y*LAB*2+x)*4]-128;return o};
 // What the repair found in each example, saved from this app so nobody waits for the same work again. Same order as SAMPLES.
-const readFixes=async()=>{const b=new Uint8Array(await(await fetch("repairs.bin?h=f61102b3127a")).arrayBuffer());let i=0;const num=()=>{let v=0,k=1,c;do{c=b[i++];v+=(c&127)*k;k*=128}while(c>127);return v},sg=()=>{const v=num();return v%2?-(v+1)/2:v/2};
+const readFixes=async()=>{const b=new Uint8Array(await(await fetch("repairs.bin?h=066d04b83542")).arrayBuffer());let i=0;const num=()=>{let v=0,k=1,c;do{c=b[i++];v+=(c&127)*k;k*=128}while(c>127);return v},sg=()=>{const v=num();return v%2?-(v+1)/2:v/2};
   return SAMPLES.map(()=>{const w=num(),h=num(),spots=num(),n=num(),r={w,h,idx:new Int32Array(n),from:new Int32Array(n),tone:new Float32Array(n*3)};let a=0;for(let k=0;k<n;k++)r.idx[k]=a+=num();a=0;for(let k=0;k<n;k++)r.from[k]=r.idx[k]+(a+=sg());for(let c=0;c<3;c++){a=0;for(let k=0;k<n;k++)r.tone[k*3+c]=(a+=sg())/4}return{...r,spots}})};
 (async()=>{const fixes=await readFixes().catch(()=>[]);let nth=0;for(const[src,name,set,map]of SAMPLES)try{const r=fixes[nth++],p=await add(name,src,true);Object.assign(p,set);if(r){p.got=r;if(r.idx.length)p.rep={w:r.w,h:r.h,idx:r.idx.slice(),from:r.from.slice(),tone:r.tone.slice()}}if(map)p.map=await readMap(map).catch(()=>null);if(!p.map)p.col=false;p.was=snap(p);
   if(src.startsWith("sample.jpg"))$("figd").innerHTML=bars(p.fix.kept);if(cur){if(cur.sample&&!sliding)strip();if(nth===4)begin();continue}

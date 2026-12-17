@@ -1,11 +1,11 @@
 // Keeps a copy of the app on the device so it works without signal.
 // Change the version whenever any file changes.
-const CACHE = "glowback-1.4.0";
+const CACHE = "glowback-1.5.0";
 const FRESH = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 // These are large and rarely change. ?h= is the start of the file's SHA-256, so a copy already on the device is reused, and a wrong one never is.
-const KEEP = ["repairs.bin?h=f61102b3127a", "bus.jpg?h=336aaec0cf18", "bus-color.webp?h=626f59297ae0", "quilt.jpg?h=ac311d3ee7fd", "quilt-color.webp?h=9dba351e3c89", "carnival.jpg?h=d2edc5f39418", "carnival-color.webp?h=a0a38995e3b8", "sergeant.jpg?h=6900a23db351", "sergeant-color.webp?h=2693e5631aff", "singing.jpg?h=a77a99d73edf", "singing-color.webp?h=1d58889ba1a9", "dance.jpg?h=91a5fb321547", "dance-color.webp?h=fc8de1cb9fa2", "dolls.jpg?h=593836a66f40", "dolls-color.webp?h=11c00be88f8a", "family.jpg?h=90765874d81f", "sample.jpg?h=258ee3193592", "portrait.jpg?h=e8ada846ed79", "boat.jpg?h=a3c36d08d2fd", "hotels.jpg?h=085fd8488ded", "detector.js?h=49c42ab52525", "serif.woff2?h=c9e2c9ebf73e", "figtree.woff2?h=4ba7d3d09669", "mono.woff2?h=7eb3f237a5a8"];
+const KEEP = ["repairs.bin?h=066d04b83542", "bus.jpg?h=336aaec0cf18", "bus-color.webp?h=626f59297ae0", "quilt.jpg?h=ac311d3ee7fd", "quilt-color.webp?h=9dba351e3c89", "carnival.jpg?h=d2edc5f39418", "carnival-color.webp?h=a0a38995e3b8", "sergeant.jpg?h=6900a23db351", "sergeant-color.webp?h=2693e5631aff", "singing.jpg?h=a77a99d73edf", "singing-color.webp?h=1d58889ba1a9", "dance.jpg?h=91a5fb321547", "dance-color.webp?h=fc8de1cb9fa2", "dolls.jpg?h=593836a66f40", "dolls-color.webp?h=11c00be88f8a", "family.jpg?h=90765874d81f", "sample.jpg?h=258ee3193592", "portrait.jpg?h=e8ada846ed79", "boat.jpg?h=a3c36d08d2fd", "hotels.jpg?h=085fd8488ded", "detector.js?h=49c42ab52525", "serif.woff2?h=c9e2c9ebf73e", "figtree.woff2?h=4ba7d3d09669", "mono.woff2?h=7eb3f237a5a8"];
 // Larger still, so they are only fetched when someone adds color or enlarges a photo. They live in their own cache and survive updates.
-const BIG = "glowback-big", LATER = ["ort.js?h=63a7b31b3c58", "ort.mjs?h=30ed0b5cd118", "ort.wasm?h=4b884c203b0f", "enlarge.onnx?h=58a041860283", "color-1.bin?h=0890367d5a89", "color-2.bin?h=2b7d7c61239e", "color-3.bin?h=21b95323e816"];
+const BIG = "glowback-big", LATER = ["ort.js?h=63a7b31b3c58", "ort.mjs?h=30ed0b5cd118", "ort.wasm?h=4b884c203b0f", "enlarge.onnx?h=3c79ae9ede96", "color-1.bin?h=0890367d5a89", "color-2.bin?h=2b7d7c61239e", "color-3.bin?h=21b95323e816"];
 const right = async (r, f) => r && r.ok && [...new Uint8Array(await crypto.subtle.digest("SHA-256", await r.clone().arrayBuffer()))].map(b => b.toString(16).padStart(2, "0")).join("").startsWith(f.split("?h=")[1]);
 async function keep(c, f) {
   let r = await caches.match(f);

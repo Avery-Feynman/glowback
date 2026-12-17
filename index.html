@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 blob: 'wasm-unsafe-eval' 'sha256-0EmnvtQUKD5eHYa8YjerC7VcQUhYKI0VZSl8OpF3Thc=' 'sha256-EbAt5+egSWt14wGG4QhlNcQOGfc0cZt11rbpQCC4BGs='; worker-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 blob: 'wasm-unsafe-eval' 'sha256-0EmnvtQUKD5eHYa8YjerC7VcQUhYKI0VZSl8OpF3Thc=' 'sha256-IAN6Sn/iJGCpHqdttIHIToYjlGZ2DabTVl3oxLylCW4='; worker-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Glowback: free old photo restoration</title>
 <meta name="description" content="Bring your memories back. Glowback restores faded color, adds color to black and white, and repairs scratches and tears. Free. No account, and your photos stay on your device.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -140,7 +140,8 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
 
 @media(max-width:359px){#tabs button{font-size:12px}#savem{padding:0 11px}#savem .i{display:none}.row{grid-template-columns:20px 66px minmax(0,1fr) 46px;gap:8px}}
 @media(max-width:899px){[data-mode=edit] .brand span{display:none}[data-mode=start] #start{order:-1}}
-@media(max-height:640px) and (max-width:899px){#rows section{height:146px}[data-mode=edit] #film{display:none}}
+@media(max-height:640px) and (max-width:899px){#rows section{height:146px}[data-mode=edit] #film{display:none}
+ .many #nav{display:flex;align-items:center;justify-content:center;gap:4px;height:36px;margin-top:-8px;padding:0 var(--gut);font-size:14px}#nav>span{display:flex;gap:10px;white-space:nowrap}#name{overflow:hidden;text-overflow:ellipsis}#count{flex:none;color:var(--mute)}}
 @media(min-width:900px){
  :root{--gut:28px;--top:64px}
  header{padding:0 20px 0 28px}[data-mode=edit] header{border-bottom:1px solid var(--line);background:var(--panel)}.brand{margin-right:0}.brand svg{width:34px;height:34px}.brand{font-size:24px}
@@ -178,7 +179,8 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
  :root{--top:calc(46px + env(safe-area-inset-top))}
  [data-mode=start] #app{display:grid;grid-template:"pic say" minmax(0,1fr) "cap say" auto/minmax(0,1.15fr) minmax(0,1fr);min-height:calc(100svh - var(--top));padding-bottom:10px}[data-mode=start] #stage{grid-area:pic;height:auto;min-height:0;margin:0 0 0 var(--gut);align-items:center}[data-mode=start] #note{grid-area:cap;padding-top:8px;min-height:28px}[data-mode=start] #film{display:none}
  #start{grid-area:say;align-self:center;padding:0 var(--gut) 0 28px}.pill{display:none}#start h1{font-size:34px;margin-top:0}#start h1+p{font-size:15px;margin-top:8px}#start .go{margin-top:12px;gap:8px}#start .go .btn{min-height:44px;padding:0 14px;font-size:15px}.ticks{font-size:13px;margin-top:10px;gap:4px 14px}#features{grid-template-columns:1fr 1fr}#sky i:nth-child(1){right:-600px;top:-420px}
- [data-mode=edit] #app{display:grid;grid-template:"pic panel" minmax(0,1fr) "tools panel" auto/minmax(0,1fr) 336px;height:calc(100svh - var(--top));min-height:0}[data-mode=edit] #stage{grid-area:pic;margin:0 0 0 var(--gut)}#tools{grid-area:tools;padding-right:8px}[data-mode=edit] #film,[data-mode=edit] #nav,[data-mode=edit] #note,#grab,#foot2,#savem{display:none!important}
+ [data-mode=edit] #app{display:grid;grid-template:"pic panel" minmax(0,1fr) "cap panel" auto "tools panel" auto/minmax(0,1fr) 336px;height:calc(100svh - var(--top));min-height:0}[data-mode=edit] #note{grid-area:cap;display:grid;align-content:center;height:36px;min-height:0;padding:0 0 0 var(--gut);font-size:13px;line-height:1.25}
+ .many #nav{position:absolute;z-index:6;top:env(safe-area-inset-top);left:calc(var(--gut) + 44px);right:calc(var(--gut) + 308px);height:46px;margin:0;padding:0}[data-mode=edit] #stage{grid-area:pic;margin:0 0 0 var(--gut)}#tools{grid-area:tools;padding-right:8px}[data-mode=edit] #film,#grab,#foot2,#savem{display:none!important}
  #save.e{display:inline-flex;min-height:38px;margin-left:6px}#panel{grid-area:panel;overflow:auto;border-width:1px 0 0 1px;border-radius:16px 0 0 0;padding:6px var(--gut) 8px 16px;margin-left:12px}#dock{order:-1;padding:0}#tabs button{min-height:50px}#rows section{height:auto;min-height:150px}
  [data-mode=edit].slim #app{grid-template-columns:minmax(0,1fr) 0}.slim #panel{visibility:hidden}[data-mode=edit].focus #app{grid-template:"pic" minmax(0,1fr) "tools" auto/minmax(0,1fr);height:100svh}
  #side.e{display:grid}#pack{width:min(94vw,640px)}#pack>form{display:grid;grid-template-columns:1fr 320px}#pack h2{font-size:24px}#pack .pic canvas{max-height:70svh}#pack .fine{display:none}
@@ -232,7 +234,7 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
 <figure id="fig"><div id="figd" style="display:grid;gap:18px"></div><figcaption>What’s left of the color in the beach photo. These are rough estimates read from the photo, not a lab measurement.</figcaption></figure></section>
 <section id="know" class="s"><div><h3>Faces stay as they were</h3><p>No new faces are drawn. The repair can still miss damage, or mark something that isn’t damage, so turn on Show repairs and check faces and hands.</p></div><div><h3>Added color is a guess</h3><p>Black and white film never recorded color, so Add color picks likely ones. Skies, grass and skin usually look right. A dress it paints blue may have been green.</p></div><div><h3>Photographing a print</h3><p>Lay it flat near a window, out of direct sun, with the flash off. Use a plain table, and hold the phone straight above it.</p></div><div><h3>Keep your originals</h3><p>Saved copies leave out the date and location, and very large photos come out smaller. Never throw away the print.</p></div><div><h3>Keep it on your phone</h3><p id="add"></p></div></section>
 <section id="contact"><a class="mail" aria-label="Email us at hello@feynmanstudio.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg><span>hello@feynmanstudio.com</span></a></section>
-<footer><span id="ver">Version 1.6.3</span><span>Example photos: Russell Lee, Dorothea Lange and Arthur Rothstein (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span><span>We count visits with Cloudflare, without cookies. Your photos are never part of it.</span></footer>
+<footer><span id="ver">Version 1.6.4</span><span>Example photos: Russell Lee, Dorothea Lange and Arthur Rothstein (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span><span>We count visits with Cloudflare, without cookies. Your photos are never part of it.</span></footer>
 </div>
 <dialog id="pack" aria-labelledby="pt"><form method="dialog"><div class="pic"><canvas id="pv" role="img" aria-label="Preview of the restored photo"></canvas></div><div class="set"><h2 id="pt">Export your photo</h2>
 <div class="opt"><span id="o1">Format</span><div class="seg" role="group" aria-labelledby="o1"><button type="button" data-x="type" data-v="jpeg" aria-pressed="true">JPEG</button><button type="button" data-x="type" data-v="png" aria-pressed="false">PNG</button></div></div>
@@ -671,7 +673,7 @@ const run=(f,...a)=>helper?new Promise((ok,no)=>{const id=++tick;calls.set(id,{o
 const load=src=>new Promise((ok,no)=>{const m=new Image;m.onload=()=>ok(m);m.onerror=()=>no(new Error("open"));m.src=src});
 function sized(img,side,area){const W=img.naturalWidth,H=img.naturalHeight,k=Math.min(1,side/Math.max(W,H),Math.sqrt(area/(W*H)));
   const c=document.createElement("canvas");c.width=Math.max(2,Math.floor(W*k));c.height=Math.max(2,Math.floor(H*k));
-  const x=c.getContext("2d",{willReadFrequently:true});x.imageSmoothingQuality="high";x.drawImage(img,0,0,c.width,c.height);return c}
+  const x=c.getContext("2d",{willReadFrequently:true});x.imageSmoothingQuality="high";x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return c}
 const pixels=c=>c.getContext("2d").getImageData(0,0,c.width,c.height);
 const turned=p=>p.quad.map((_,i)=>p.quad[(i+4-p.turn)%4]);
 function cut(im,p,area){const q=turned(p);let[w,h]=sides(q,im.width,im.height);const k=Math.min(1,Math.sqrt(area/(w*h)));w=Math.max(8,Math.round(w*k));h=Math.max(8,Math.round(h*k));return{q,w,h}}
@@ -740,14 +742,14 @@ async function show(p){const me=++job;stop();if(at1&&at1.p!==p)halt(at1.p);await
 const ZP={s:100/130,w:.5,l:.5,b:0,c:100/160};
 function values(){for(const k of KEYS){const i=$(k),o=$(k+"o"),v=cur[k];i.value=v;i.style.setProperty("--p",(v-i.min)/(i.max-i.min));i.style.setProperty("--z",k==="s"?0:ZP[k]);o.textContent=(k==="w"||k==="l")&&v>0?"+"+v:String(v).replace("-","−");const on=v!==SET[k];o.classList.toggle("on",on);o.disabled=!on;o.setAttribute("aria-label",i.labels[0].textContent+" "+v+(on?". Reset":""))}}
 function sync(){const p=cur;if(!p)return;values();press($("bwon"),p.bw,"aria-checked");press($("col"),p.col,"aria-checked");$("clt").textContent=p.col&&!p.map?"Working on it":hued(p)?"A likely guess, not a record":p.map||owned?"For black and white photos":`Downloads ${Math.round((COLOR+4e6)/1e6)} MB the first time`;press($("auto"),p.auto,"aria-checked");press($("seen"),seen,"aria-checked");press($("tap"),mode==="tap");
-  $("undo").disabled=!p.at;$("redo").disabled=p.at>=p.hist.length;dyes();
+  $("more").hidden=p.sample;$("undo").disabled=!p.at;$("redo").disabled=p.at>=p.hist.length;dyes();
   const g=p.got,n=p.mask?p.mask.reduce((a,v)=>a+v,0):0;if(!p.mask)return;$("found").textContent=p.looking?"Looking":!p.auto?"Automatic repair is off":g&&g.spots?`${g.spots} spot${g.spots>1?"s":""}, ${(100*n/p.mask.length).toFixed(1)}% of the photo`:n?`${(100*n/p.mask.length).toFixed(1)}% of the photo repaired`:g?g.failed?"Couldn’t check this photo. Reload to try again":"No damage found":""}
 const bars=k=>["Cyan","Magenta","Yellow"].map((n,c)=>{const v=Math.round(k[c]*100);return`<div class="dye"><span>${n}</span><div role="img" aria-label="${n} about ${v} percent left"><i style="width:${v}%;background:${["#6fa3ae","#b46c86","#d0ae5e"][c]}"></i></div><b class="mono">${v}%</b></div>`}).join("");
 function dyes(){const p=cur;$("look").hidden=p.bw;{const no=bwOn(p)&&!hued(p);$("w").disabled=no;$("w").parentNode.classList.toggle("off",no)}$("dyes").innerHTML=p.bw?"":bars(p.fix.kept);$("crow").hidden=!hued(p);$("dyes").hidden=p.bw||$("look").getAttribute("aria-expanded")!=="true"}
 {const s=$("look").parentNode;s.addEventListener("scroll",()=>s.classList.toggle("end",s.scrollTop+s.clientHeight>s.scrollHeight-12),{passive:true})}
 $("look").onclick=()=>{press($("look"),$("look").getAttribute("aria-expanded")!=="true","aria-expanded");dyes();if(!$("dyes").hidden)$("dyes").scrollIntoView({block:"nearest",behavior:"smooth"})};
 function strip(){const o=own(),n=away?0:o.length,list=shown(),at=list.indexOf(cur),el=$("strip");$("mine").hidden=!away;$("mine").textContent=o.length>1?`Back to your ${o.length} photos`:"Back to your photo";document.querySelector("#start label").hidden=away;$("remove").hidden=!n;$("clear").hidden=n<2;
-  $("name").textContent=cur.name;$("count").textContent=`${at+1} of ${list.length}`;$("prev").disabled=at<1;$("next").disabled=at>=list.length-1;
+  body.classList.toggle("many",list.length>1);$("name").textContent=cur.name;$("count").textContent=`${at+1} of ${list.length}`;$("prev").disabled=at<1;$("next").disabled=at>=list.length-1;
   for(const b of el.querySelectorAll("button"))b.remove();
   list.forEach((p,i)=>{const b=document.createElement("button"),c=document.createElement("canvas"),[d,w,h]=p.thumb;c.width=w;c.height=h;const im=new ImageData(new Uint8ClampedArray(d),w,h);finish(p,im.data,w,0,h,h);c.getContext("2d").putImageData(im,0,0);
     b.setAttribute("aria-label",(n?"Photo ":"Example ")+(i+1)+": "+p.name);press(b,p===cur);b.append(c);b.onclick=()=>{if(!loading&&p!==cur)leave(()=>show(p))};el.append(b);if(p===cur)requestAnimationFrame(()=>{el.scrollLeft=b.offsetLeft-el.offsetLeft-(el.clientWidth-b.offsetWidth)/2})})}
@@ -789,8 +791,10 @@ function trim(){if(!cur?.orig)return;draft=(cur.quad===FULL?[[.06,.06],[.94,.06]
 const recrop=p=>{const had=p.mask&&p.hist.some(e=>!e.a);p.mask=p.rep=p.got=p.map=null;halt(p);forget(p);return had?"The crop changed, so repairs by hand start over. ":""};
 function useCrop(q){const t=recrop(cur);cur.quad=q;study(cur);cur.was=snap(cur);setMode("");lay();strip();if(t)say(t)}
 $("done").onclick=()=>useCrop(draft);$("full").onclick=()=>useCrop(FULL);$("cutno").onclick=()=>{setMode("");say(status(cur))};
-$("more").onclick=async()=>{const o=cur;recrop(o);o.quad=draft;study(o);const p={...o,...fresh(),mask:null,base:null,look:null,from:null,tone:null,det:null,looking:null,bwset:undefined,quad:FULL,orig:null,px:null};study(p);p.was=snap(p);photos.splice(photos.indexOf(o)+1,0,p);await show(p);trim();say("The first print is kept. Now drag the dots around the next one.")};
-$("turn").onclick=()=>{const n=cur.neu,t=mode==="trim";spin(cur);cur.mask=cur.map=null;halt(cur);cur.turn=(cur.turn+1)%4;study(cur);cur.neu=n;setMode("");lay();strip()};
+let adding=false;
+$("more").onclick=async()=>{const o=cur;if(adding||loading||o.sample)return;if(own().length>=LIMIT)return say(`You already have ${LIMIT} photos open. Remove some to make room.`);adding=true;try{recrop(o);o.quad=draft;study(o);const p={...o,...fresh(),mask:null,base:null,look:null,from:null,tone:null,det:null,looking:null,bwset:undefined,quad:FULL,orig:null,px:null};study(p);p.was=snap(p);photos.splice(photos.indexOf(o)+1,0,p);await show(p);trim();say("The first print is kept. Now drag the dots around the next one.")}finally{adding=false}};
+const spinMap=m=>{const n=m.length/2,S=Math.sqrt(n),o=new m.constructor(m.length);for(let i=0;i<n;i++){const j=(i%S)*S+(S-1-(i/S|0));o[j]=m[i];o[j+n]=m[i+n]}return o};
+$("turn").onclick=()=>{const p=cur,crop=mode==="trim"&&moved,t=crop?recrop(p):"",n=crop?null:p.neu;if(crop)p.quad=draft;const m=p.rough?null:p.map;spin(p);p.mask=null;halt(p);p.map=m&&spinMap(m);p.rough=false;p.turn=(p.turn+1)%4;study(p);p.neu=n;if(crop)p.was=snap(p);setMode("");lay();strip();if(t)say(t)};
 
 $("bwon").onclick=()=>{cur.bw=!cur.bw;cur.bwset=1;if(!cur.bw){cur.col=false;halt(cur)}draw();commit()};
 // Color. The helper starts when it is asked for and stops when it is done, so it never sits in a phone's memory.
@@ -868,7 +872,7 @@ $("stage").addEventListener("pointermove",e=>{const o=pts.get(e.pointerId);if(!o
   else if(act==="pinch"&&pts.size===2){const t=two();$("view").classList.remove("glide");pan(t.x-pinch.x,t.y-pinch.y);pinch.x=t.x;pinch.y=t.y;zoom(pinch.z*t.d/Math.max(20,pinch.d),t.x,t.y)}});
 for(const n of["pointerup","pointercancel"])$("stage").addEventListener(n,e=>{if(!pts.delete(e.pointerId))return;if(act==="line")lineUp(e);else if(act==="tap"&&n==="pointerup")pick(e);if(!pts.size||act!=="pinch")act=""});
 $("stage").addEventListener("wheel",e=>{if(mode==="trim"||!e.ctrlKey&&mode!=="mend")return;e.preventDefault();const r=$("view").getBoundingClientRect();zoom(z*Math.exp(-e.deltaY*(e.ctrlKey?.008:.0022)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
-$("knob").addEventListener("keydown",e=>{const d={ArrowLeft:-5,ArrowRight:5,Home:-100,End:100}[e.key];if(d){e.preventDefault();split(place()+d)}});
+$("knob").addEventListener("keydown",e=>{const d={ArrowLeft:-5,ArrowRight:5,Home:-100,End:100}[e.key];if(d){e.preventDefault();stop();split(place()+d)}});
 $("cmp").onclick=()=>{stop();solo=!solo;press($("cmp"),!solo);$("view").classList.toggle("solo",solo);split(solo?0:50)};
 // Hold to see the whole original
 {let was=null,t0=0;const b=$("orig"),on=()=>{if(was===null&&mode!=="trim"){stop();was=[place(),mode];body.dataset.tool="";t0=performance.now();split(100)}},off=()=>{if(was!==null){split(was[0]);body.dataset.tool=mode;was=null;if(performance.now()-t0<220)say("Hold to see the original.")}};
@@ -889,42 +893,45 @@ addEventListener("keydown",e=>{if($("pack").open||$("sheet").open)return;if((e.m
   else if(e.key==="Escape"){if(!$("menu").hidden){menu(false);$("dots").focus()}else if(body.classList.contains("focus"))lone(false);else if(mode)setMode("")}});
 $("try").onclick=()=>{if(cur){tried=true;show(cur)}};
 // The logo goes home from anywhere. Nothing is closed: one button brings the photos back as they were.
-document.querySelector(".brand").onclick=e=>{e.preventDefault();if(busy||loading)return;const p=photos.find(q=>q.sample);if(p&&body.dataset.mode==="edit")leave(()=>{tried=false;away=own().length>0;reel.touched=false;Promise.resolve(show(p)).then(begin)});scrollTo(0,0)};
+document.querySelector(".brand").onclick=async e=>{e.preventDefault();if(busy)await making;if(loading)return;const p=photos.find(q=>q.sample);if(p&&body.dataset.mode==="edit")leave(()=>{tried=false;away=own().length>0;reel.touched=false;Promise.resolve(show(p)).then(begin)});scrollTo(0,0)};
 $("mine").onclick=()=>{const o=own();if(o.length){away=false;show(o.includes(last)?last:o[0])}};
-$("file").addEventListener("change",async e=>{menu(false);const room=LIMIT-own().length,picked=[...e.target.files],files=picked.slice(0,Math.max(0,room));e.target.value="";if(!picked.length||loading||busy)return;if(!files.length)return say(`You already have ${LIMIT} photos open. Remove some to make room.`);let first=null,bad=0;loading=true;
+$("file").addEventListener("change",async e=>{menu(false);const room=LIMIT-own().length,picked=[...e.target.files],files=picked.slice(0,Math.max(0,room));e.target.value="";if(!picked.length)return;if(loading)return say("Still opening the last photos. Try again in a moment.");if(busy)await making;if(!files.length)return say(`You already have ${LIMIT} photos open. Remove some to make room.`);let first=null,bad=0;loading=true;
   for(let i=0;i<files.length;i++){work(files.length>1?`Opening ${i+1} of ${files.length}`:"Opening your photo");await new Promise(r=>setTimeout(r));
     const u=URL.createObjectURL(files[i]);try{const p=await add(files[i].name||"photo",u,false);if(!first){first=p;tried=true;if(mode)setMode("");await show(p)}else strip()}catch(_){bad++;URL.revokeObjectURL(u)}}
   loading=false;if(!cur?.looking)work("");if(bad)say(`${bad===1?"One file":bad+" files"} couldn't be opened. Try a JPEG or PNG copy.`);else if(cur?.looking)work("Looking for scratches and tears");else if(cur)say(picked.length>files.length?`Opened the first ${files.length}. You can have ${LIMIT} open at a time.`:status(cur))});
 // Take photos off the page and give their memory back
-async function remove(list){if(busy||loading||!list.length)return;if(mode)setMode("");const i=photos.indexOf(list[0]);for(const p of list)photos.splice(photos.indexOf(p),1);const o=own(),next=list.length===1&&photos[i]&&!photos[i].sample?photos[i]:o[o.length-1]||photos.find(p=>p.sample);
+let removing=false;
+async function remove(list){if(removing||loading)return;removing=true;try{if(busy)await making;await removeAll(list.filter(p=>photos.includes(p)))}finally{removing=false}}
+async function removeAll(list){if(loading||!list.length)return;if(mode)setMode("");const i=photos.indexOf(list[0]);for(const p of list)photos.splice(photos.indexOf(p),1);const o=own(),next=list.length===1&&photos[i]&&!photos[i].sample?photos[i]:o[o.length-1]||photos.find(p=>p.sample);
   for(const p of list)if(!photos.some(q=>q.src===p.src))URL.revokeObjectURL(p.src);tried=o.length>0;away=false;if(next)await show(next);for(const p of list)p.orig=p.px=p.base=p.look=p.mask=p.from=p.tone=p.det=p.got=p.rep=p.small=p.thumb=null;if(!body.dataset.busy)say("Removed from this page. The photo on your device is still there.")}
 $("remove").onclick=()=>remove([cur]);$("clear").onclick=()=>remove(own());
 
 // Export. The file is made while the options are on screen, so Save only has to hand it over.
-async function full(p,o){await chain;if(p.b&&!p.det)await focus(p);const list=p.mask?all(p):[],extra=list.length||p.det,c=sized(await load(p.src),1e5,MAX);let im=pixels(c);c.width=c.height=1;const{q,w,h}=cut(im,p,extra?12e6:MAX),rest=()=>new Promise(r=>setTimeout(r));
+async function full(p,o,gone){await chain;if(p.b&&!p.det)await focus(p);const list=p.mask?all(p):[],extra=list.length||p.det,c=sized(await load(p.src),1e5,MAX);let im=pixels(c);c.width=c.height=1;const{q,w,h}=cut(im,p,extra?12e6:MAX),rest=()=>new Promise((ok,no)=>setTimeout(()=>gone()?no(new Error("stopped")):ok()));
   let flat=extra?new Uint8ClampedArray(w*h*4):null;
   if(flat){for(let y=0;y<h;y+=256){const n=Math.min(256,h-y);flat.set(flatten(im.data,im.width,im.height,q,w,h,y,n),y*w*4);if(y%1024===0)await rest()}im=null;if(list.length)patch(flat,w,h,p.px.width,p.px.height,take(p,list))}
   c.width=w;c.height=h;const x=c.getContext("2d");
   for(let y=0;y<h;y+=256){const n=Math.min(256,h-y),d=flat?flat.slice(y*w*4,(y+n)*w*4):flatten(im.data,im.width,im.height,q,w,h,y,n);if(p.det)addDetail(d,w,y,n,h,p.det.D,p.det.w,p.det.h);finish(p,d,w,y,n,h);x.putImageData(new ImageData(d,w,n),0,y);if(y%1024===0)await rest()}
-  flat=im=null;let out=c,k=o.side/Math.max(w,h),grown=false;if(o.side===-2&&w*h<=4e6)try{out=await twice(c);grown=true}catch(_){out=c}if(o.side>0&&k<1){out=document.createElement("canvas");out.width=Math.round(w*k);out.height=Math.round(h*k);const g=out.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(c,0,0,out.width,out.height)}
+  flat=im=null;let out=c,k=o.side/Math.max(w,h),grown=false;if(o.side===-2&&w*h<=4e6)try{out=await twice(c);grown=true}catch(e){if(gone())throw e;out=c}if(o.side>0&&k<1){out=document.createElement("canvas");out.width=Math.round(w*k);out.height=Math.round(h*k);const g=out.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(c,0,0,out.width,out.height)}
   const b=await new Promise(r=>out.toBlob(r,"image/"+o.type,o.q)),W=out.width,H=out.height;c.width=c.height=out.width=out.height=1;if(!b)throw new Error("make");return{b,w:W,h:H,grown}}
 // Double a finished picture. The helper says what to add to a plain doubling; it was trained to match real detail, not to make any up.
+let halfway=null; // stops the enlarging that is running
 async function twice(c){const w=c.width,h=c.height,S=384,M=8,out=document.createElement("canvas");out.width=w*2;out.height=h*2;const X=out.getContext("2d"),src=c.getContext("2d",{willReadFrequently:true});
-  let helper=null;const ask=(y,a,b)=>new Promise((ok,no)=>{if(!helper)helper=new Worker(URL.createObjectURL(new Blob([$("painter").textContent],{type:"text/javascript"})));helper.onerror=e=>no(new Error(e.message));helper.onmessage=e=>e.data[0]==="ok"?ok(e.data[1]):no(new Error(e.data[1]));helper.postMessage(["enlarge",[y,a,b],{base:BASE,files:FILES}],[y.buffer])});
+  let helper=null;const ask=(y,a,b)=>new Promise((ok,no)=>{if(!helper)helper=new Worker(URL.createObjectURL(new Blob([$("painter").textContent],{type:"text/javascript"})));halfway=()=>{helper.terminate();no(new Error("stopped"))};helper.onerror=e=>no(new Error(e.message));helper.onmessage=e=>e.data[0]==="ok"?ok(e.data[1]):no(new Error(e.data[1]));helper.postMessage(["enlarge",[y,a,b],{base:BASE,files:FILES}],[y.buffer])});
   try{for(let y0=0;y0<h;y0+=S)for(let x0=0;x0<w;x0+=S){const xa=Math.max(0,x0-M),ya=Math.max(0,y0-M),xb=Math.min(w,x0+S+M),yb=Math.min(h,y0+S+M),W=xb-xa,H=yb-ya,d=src.getImageData(xa,ya,W,H).data,Y=new Float32Array(W*H);
       for(let i=0;i<Y.length;i++)Y[i]=(.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2])/255;const add=await ask(Y,W,H),cw=(Math.min(w,x0+S)-x0)*2,ch=(Math.min(h,y0+S)-y0)*2,o=new ImageData(cw,ch),D=o.data;
       for(let y=0,k=0;y<ch;y++){const v=(y0*2+y-ya*2+.5)/2-.5,yi=Math.floor(v),q=v-yi,ra=Math.max(0,yi)*W,rb=Math.min(H-1,yi+1)*W;for(let x=0;x<cw;x++,k+=4){const u=(x0*2+x-xa*2+.5)/2-.5,xi=Math.floor(u),p=u-xi,l=Math.max(0,xi),r=Math.min(W-1,xi+1),A=(1-p)*(1-q),B=p*(1-q),C=(1-p)*q,E=p*q,i0=(ra+l)*4,i1=(ra+r)*4,i2=(rb+l)*4,i3=(rb+r)*4,z=add[(y0*2+y-ya*2)*W*2+x0*2+x-xa*2]*255;
         for(let e=0;e<3;e++)D[k+e]=d[i0+e]*A+d[i1+e]*B+d[i2+e]*C+d[i3+e]*E+z;D[k+3]=255}}
       X.putImageData(o,x0*2,y0*2)}}
-  finally{helper?.terminate()}return out}
+  finally{halfway=null;helper?.terminate()}return out}
 const small=p=>{const[w,h]=sides(turned(p),p.W,p.H);return w*h<=4e6};
 const ex={type:"jpeg",side:-2,q:.94};let made=null,round=0,making=Promise.resolve();
-function make(){const me=++round,p=cur,o={...ex};made=null;$("go").disabled=true;$("size").textContent="Getting it ready";
-  making=making.then(async()=>{if(me!==round)return;busy=true;try{const r=await full(p,o);if(me!==round)return;const kb=r.b.size/1024;made={...r,name:(p.name.replace(/\.[^.]*$/,"").replace(/[^\w\- ]+/g,"_").trim()||"photo")+"_glowback."+(o.type==="png"?"png":"jpg")};$("size").textContent=`${r.w} × ${r.h}${r.grown?", enlarged 2×":""}, ${kb>=1024?(kb/1024).toFixed(1)+" MB":Math.round(kb)+" KB"}`;$("go").disabled=false}
+function make(){const me=++round;halfway?.();const p=cur,o={...ex};made=null;$("go").disabled=true;$("size").textContent="Getting it ready";
+  making=making.then(async()=>{if(me!==round)return;busy=true;try{const r=await full(p,o,()=>me!==round);if(me!==round)return;const kb=r.b.size/1024;made={...r,name:(p.name.replace(/\.[^.]*$/,"").replace(/[^\w\- ]+/g,"_").trim()||"photo")+"_glowback."+(o.type==="png"?"png":"jpg")};$("size").textContent=`${r.w} × ${r.h}${r.grown?", enlarged 2×":""}, ${kb>=1024?(kb/1024).toFixed(1)+" MB":Math.round(kb)+" KB"}`;$("go").disabled=false}
     catch(_){if(me===round)$("size").textContent="This photo is too big for this device to finish. Close other apps, or choose For sharing."}finally{busy=false}})}
 for(const b of all$("[data-save]"))b.onclick=()=>leave(()=>{if(!cur?.px||loading)return;const keep=seen;seen=false;draw();const a=$("after"),c=$("pv"),k=Math.min(1,1000/Math.max(a.width,a.height));c.width=Math.round(a.width*k);c.height=Math.round(a.height*k);const g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(a,0,0,c.width,c.height);seen=keep;if(keep)draw();const sm=small(cur);$("twice").hidden=!sm;if(!sm&&ex.side===-2||sm&&ex.side===0&&!ex.chosen)ex.side=sm?-2:0;for(const o of all$("[data-x=side]"))press(o,+o.dataset.v===ex.side);$("pack").showModal();$("go").focus();make()});
 for(const b of all$("[data-x]"))b.onclick=()=>{const k=b.dataset.x;ex[k]=k==="type"?b.dataset.v:+b.dataset.v;if(k==="side")ex.chosen=1;for(const o of all$(`[data-x=${k}]`))press(o,o===b);$("qrow").hidden=ex.type==="png";make()};
-$("pack").onclose=()=>{round++;made=null};
+$("pack").onclose=()=>{round++;made=null;halfway?.()};
 function hold(b){const u=URL.createObjectURL(b);$("out").src=u;$("sheet").showModal();$("sheet").onclose=()=>{$("out").removeAttribute("src");URL.revokeObjectURL(u)}}
 $("close").onclick=()=>$("sheet").close();
 $("go").onclick=async()=>{if(!made||$("go").disabled)return;const{b,w,h,name}=made,file=new File([b],name,{type:b.type}),size=`${w} × ${h}`;$("go").disabled=true;
@@ -970,12 +977,12 @@ async function play(first=1200){rest();if(body.dataset.mode!=="start"||shown().l
     const p=near1(1+miss);try{await prep(p)}catch(_){if(++miss>=shown().length-1)return rest();wait=300;continue}
     if(!live())return;if(!idle()){wait=700;continue}miss=0;await slide(p,1);if(!live())return;if(!calm.matches)wipeTo(26,2300,250);wait=4600}}
 // Any touch means the visitor is busy with this photo, so it stays put
-function hold(){reel.touched=true;if(reel.on)rest()}
-$("app").addEventListener("pointerdown",e=>{if(!e.target.closest("#rs"))hold()},true);$("app").addEventListener("keydown",e=>{if(e.key!=="Tab"&&!e.target.closest("#rs"))hold()},true);$("app").addEventListener("focusin",e=>{if(!e.target.closest("#rs")&&e.target.matches(":focus-visible"))hold()});
+function quiet(){reel.touched=true;if(reel.on)rest()}
+$("app").addEventListener("pointerdown",e=>{if(!e.target.closest("#rs"))quiet()},true);$("app").addEventListener("keydown",e=>{if(e.key!=="Tab"&&!e.target.closest("#rs"))quiet()},true);$("app").addEventListener("focusin",e=>{if(!e.target.closest("#rs")&&e.target.matches(":focus-visible"))quiet()});
 $("stage").addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&(e.movementX||e.movementY))reel.moved=performance.now()});
 for(const i of["rp","rn","rs"])$(i).addEventListener("pointerdown",e=>e.stopPropagation());
-const flip=async n=>{if(!cur||sliding||!(!busy&&!loading&&!mode))return;hold();await slide(near1(n),n);if(body.dataset.mode==="start"&&!calm.matches&&!act)wipeTo(50,1300,150)};$("rp").onclick=()=>flip(-1);$("rn").onclick=()=>flip(1);
-$("rs").onclick=()=>{if(reel.on)hold();else{reel.touched=false;reel.moved=-1e9;play(250)}};
+const flip=async n=>{if(!cur||sliding||!(!busy&&!loading&&!mode))return;quiet();await slide(near1(n),n);if(body.dataset.mode==="start"&&!calm.matches&&!act)wipeTo(50,1300,150)};$("rp").onclick=()=>flip(-1);$("rn").onclick=()=>flip(1);
+$("rs").onclick=()=>{if(reel.on)quiet();else{reel.touched=false;reel.moved=-1e9;play(250)}};
 if("IntersectionObserver"in window)new IntersectionObserver(e=>{reel.seen=e[e.length-1].intersectionRatio>=.35},{threshold:[0,.35,.7]}).observe($("stage"));
 // Nobody's data or comfort is spent without asking: it waits for the button if the device asks for less motion or less data
 const begin=()=>{knobs();if(!reel.touched&&!calm.matches&&!navigator.connection?.saveData)play(4200)};

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 blob: 'wasm-unsafe-eval' 'sha256-3SyWpbI+/5WWBC8SEk8sQs/94hr9WdVj0cWRyG9VVVQ=' 'sha256-W5NHfDyED2gKOZk3+CnMPWlCJzmWD2Yk+jj/AF/3HZo='; worker-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 blob: 'wasm-unsafe-eval' 'sha256-3SyWpbI+/5WWBC8SEk8sQs/94hr9WdVj0cWRyG9VVVQ=' 'sha256-Y6qgWUJLs+HM6FY2svVPOiVoxXWCuShhiryhnrX/B1M='; worker-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Glowback: free old photo restoration</title>
 <meta name="description" content="Bring your memories back. Glowback restores faded color, adds color to black and white, and repairs scratches and tears. Free. No account, and your photos stay on your device.">
 <link rel="canonical" href="https://glowback.feynmanstudio.com/"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -237,7 +237,7 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
 <figure id="fig"><div id="figd" style="display:grid;gap:18px"></div><figcaption>What’s left of the color in the beach photo. These are rough estimates read from the photo, not a lab measurement.</figcaption></figure></section>
 <section id="know" class="s"><div><h3>Faces stay as they were</h3><p>No new faces are drawn. The repair can still miss damage, or mark something that isn’t damage, so turn on Show repairs and check faces and hands.</p></div><div><h3>Added color is a guess</h3><p>Black and white film never recorded color, so Add color picks likely ones. Skies, grass and skin usually look right. A dress it paints blue may have been green.</p></div><div><h3>Photographing a print</h3><p>Lay it flat near a window, out of direct sun, with the flash off. Use a plain table, and hold the phone straight above it.</p></div><div><h3>Keep your originals</h3><p>Saved copies leave out the date and location, and very large photos come out smaller. Never throw away the print.</p></div><div><h3>Keep it on your phone</h3><p id="add"></p></div></section>
 <section id="contact"><a class="mail" aria-label="Email us at hello@feynmanstudio.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg><span>hello@feynmanstudio.com</span></a></section>
-<footer><span id="ver">Version 1.9.6</span><span>Example photos: Russell Lee, Dorothea Lange and Arthur Rothstein (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span><span>We count visits with Cloudflare, without cookies. Your photos are never part of it. <a href="https://feynmanstudio.com/privacy" style="color:inherit">Privacy</a></span></footer>
+<footer><span id="ver">Version 1.10.0</span><span>Example photos: Russell Lee, Dorothea Lange and Arthur Rothstein (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span><span>We count visits with Cloudflare, without cookies. Your photos are never part of it. <a href="https://feynmanstudio.com/privacy" style="color:inherit">Privacy</a></span></footer>
 </div>
 <dialog id="pack" aria-labelledby="pt"><form method="dialog"><div class="pic"><canvas id="pv" role="img" aria-label="Preview of the restored photo"></canvas></div><div class="set"><h2 id="pt">Export your photo</h2>
 <div class="opt"><span id="o1">Format</span><div class="seg" role="group" aria-labelledby="o1"><button type="button" data-x="type" data-v="jpeg" aria-pressed="true">JPEG</button><button type="button" data-x="type" data-v="png" aria-pressed="false">PNG</button></div></div>
@@ -612,16 +612,23 @@ function analyse(d,w,h){
   const white=[],black=[],kept=[];
   for(let c=0;c<3;c++){white[c]=Math.max(40,pct(H[c],n,.995));if(border)white[c]=Math.max(at(ring[c],.5),Math.min(white[c],at(ring[c],.5)+10));
     black[c]=Math.max(0,Math.min(white[c]-24,pct(H[c],n,.004)))}
+  // A print that has aged badly: yellow whites and red-tinted blacks together. Sunlight warms the light parts of a scene but never reddens its deepest shadows; faded dyes do both.
+  const step=(v,a,b)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)},aged=bw||border?0:step(Math.min(Math.log(white[0]/white[2])/.2,(black[0]-(black[1]+black[2])/2)/15),.9,1.4);
+  // Its white is then whatever is brightest overall (a veil, a cloud), not each colour's own brightest dot
+  if(aged){const top=pct(L,n,.99),t=[0,0,0];let k=0;for(let y=my;y<h-my;y++)for(let x=mx;x<w-mx;x++){const i=(y*w+x)*4;if(luma(d[i],d[i+1],d[i+2])>=top){t[0]+=d[i];t[1]+=d[i+1];t[2]+=d[i+2];k++}}
+    if(k)for(let c=0;c<3;c++)white[c]+=(Math.max(40,t[c]/k)-white[c])*aged}
   // No clean white in the picture (sunset, dark room): trust the brightest colour less
   if(!border){const top=Math.max(...white);for(let c=0;c<3;c++)white[c]=Math.max(white[c],top*.62)}
   for(let c=0;c<3;c++)kept[c]=Math.min(1,Math.max(.3,Math.log((black[c]+2)/white[c])/Math.log(.045)));
+  // An aged print's colours all come back along the same curve, so a reddened shadow is not mistaken for a weak red dye in the middle tones
+  if(aged){const m=Math.min(...kept);for(let c=0;c<3;c++)kept[c]+=(m-kept[c])*aged}
   // How sure is it that this print has faded? Weak blacks say so, and so do pink whites, which no daylight makes.
   const lw=white.map(v=>Math.log(v/255)),pinkness=(lw[0]+lw[2])/2-lw[1],loss=(3-kept[0]-kept[1]-kept[2])/3,ramp=(v,a,b)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};
-  const sure=(bw?1:.4+.6*Math.max(ramp(loss,.15,.45),ramp(pinkness,0,.05)))*ramp(range,10,40);
+  const sure=(bw?1:.4+.6*Math.max(ramp(loss,.15,.45),ramp(pinkness,0,.05),aged))*ramp(range,10,40);
   // Yellow or blue may only be sunset or shade, and green is never fading, so a little of those is left alone. Pink is always taken out.
   const ease=(v,td,tg)=>{const m=(v[0]+v[1]+v[2])/3,day=(v[0]-v[2])/2,pink=(v[0]+v[2])/2-v[1],d=day*day*day/(day*day+td*td),p=pink<0?pink*pink*pink/(pink*pink+tg*tg):pink;return[m+p/3+d,m-2*p/3,m+p/3-d]};
-  const sun=1-.85*ramp(pinkness,.01,.06);if(!border&&!bw){ease(lw,.1*sun,.1).forEach((v,c)=>{white[c]=Math.min(255,255*Math.exp(v))});ease(kept,.15*sun,.0001).forEach((v,c)=>{kept[c]=Math.min(1,Math.max(.3,v))})}
-  const a={sure,white,black,kept,bw,tint,border,gam:[1,1,1],lift:1,fade:1-Math.min(...kept)};
+  const sun=(1-.85*ramp(pinkness,.01,.06))*(1-aged);if(!border&&!bw&&aged<.5){ease(lw,.1*sun,.1).forEach((v,c)=>{white[c]=Math.min(255,255*Math.exp(v))});ease(kept,.15*sun,.0001).forEach((v,c)=>{kept[c]=Math.min(1,Math.max(.3,v))})}
+  const a={aged,sure,white,black,kept,bw,tint,border,gam:[1,1,1],lift:1,fade:1-Math.min(...kept)};
   // Where the middle tones land with that correction
   const T=tables(a,1,0,0),sum=[0,0,0];let m=0;const M=new Float64Array(256);
   for(let y=my;y<h-my;y++)for(let x=mx;x<w-mx;x++){const i=(y*w+x)*4,r=T[0][d[i]],g=T[1][d[i+1]],b=T[2][d[i+2]],l=luma(r,g,b);M[l|0]++;
@@ -633,6 +640,13 @@ function analyse(d,w,h){
   a.lift=Math.min(1.35,Math.max(.5,Math.pow(Math.log(aim)/Math.log(now),.7)));
   // Deepening is for prints that have paled. One that still has its blacks and whites keeps the tones it has.
   if(a.lift>1)a.lift=1+(a.lift-1)*Math.min(1,a.fade/.15);
+  // An aged print's cast changes with brightness (yellow in the light parts, red in the dark). At each brightness, take away the tint every pixel shares,
+  // leaving a faint daylight warmth in the middle tones. What differs between things at the same brightness (skin, cloth, leaves) is kept, so nothing is repainted.
+  if(aged){const T2=tables(a,1,0,0),U=new Float64Array(32),V=new Float64Array(32),C=new Float64Array(32);
+    for(let y=my;y<h-my;y++)for(let x=mx;x<w-mx;x++){const i=(y*w+x)*4,r=T2[0][d[i]],g=T2[1][d[i+1]],b=T2[2][d[i+2]],l=luma(r,g,b),u=r-l,v=b-l;if(Math.abs(u)>60||Math.abs(v)>60)continue;const q=Math.min(31,l>>3);U[q]+=u;V[q]+=v;C[q]++}
+    const top=Math.max(...C),k=[1,2,3,2,1];a.band=new Float32Array(64);
+    for(let q=0;q<32;q++){let su=0,sv=0,sw=0;for(let j=-2;j<=2;j++){const z=q+j;if(z<0||z>31||!C[z])continue;const wt=k[j+2]*C[z]/top;su+=wt*U[z]/C[z];sv+=wt*V[z]/C[z];sw+=wt}
+      const bell=Math.exp(-((((q*8+4)-120)/60)**2));a.band[q*2]=sw?(su/sw-4*bell)*aged:0;a.band[q*2+1]=sw?(sv/sw+7*bell)*aged:0}}
   return a}
 
 // One lookup table per colour. strength 0..1.3, warmth -1..1, light -1..1, fix = gains from tapping something white or grey
@@ -640,7 +654,7 @@ function tables(a,strength,warmth,light,fix){
   return[0,1,2].map(c=>{const T=new Uint8ClampedArray(256),s=strength<1?strength*a.sure:a.sure+(Math.min(strength,1.3)-1)/.3*(1.3-a.sure);
     const W=255-(255-a.white[c])*Math.min(1,s),k=1-(1-a.kept[c])*s*.5,B=Math.pow(Math.max(.002,(a.black[c]*.8)/a.white[c]),1/k)*Math.min(1,s);
     const g=Math.pow(a.gam[c]*a.lift,Math.min(1,s))*Math.pow(2,-light*.8)*Math.pow(2,(c==0?-1:c==2?1:0)*warmth*.4)*(fix?fix.gam[c]:1),f=fix?fix.gain[c]:1;
-    for(let i=0;i<256;i++){const v=Math.pow(Math.min(1.2,i*f/W),1/k);const o=Math.pow(Math.min(1,Math.max(0,(v-B)/(1-B))),g);T[i]=Math.round(255*(o+a.fade*Math.min(1,s)*.9*o*(1-o)**3))}
+    for(let i=0;i<256;i++){const v=Math.pow(Math.min(1.2,i*f/W),1/k);const o=Math.pow(Math.min(1,Math.max(0,(v-B)/(1-B))),g);const z=o+a.fade*Math.min(1,s)*.9*o*(1-o)**3,ka=(a.aged||0)*.5*Math.min(1,s);T[i]=Math.round(255*Math.min(1,Math.max(0,z+ka*(z-.5)*z*(1-z)*2.2)))}
     return T})}
 
 // The person tapped something that was white, grey or black: make that spot neutral
@@ -652,8 +666,9 @@ function neutral(a,strength,warmth,light,rgb){
 
 // Colour strength after the tables. Faded dyes also lose richness, so give a little back, less where colour is already strong
 const richness=(a,s)=>a.bw?0:1+.45*a.fade*a.sure*Math.min(1.3,s);
-function paint(d,T,sat,bw){const[R,G,B]=T;
-  for(let i=0;i<d.length;i+=4){const r=R[d[i]],g=G[d[i+1]],b=B[d[i+2]],l=.3*r+.59*g+.11*b;
+function paint(d,T,sat,bw,band,bk=1){const[R,G,B]=T;
+  for(let i=0;i<d.length;i+=4){let r=R[d[i]],g=G[d[i+1]],b=B[d[i+2]];const l=.3*r+.59*g+.11*b;
+    if(band&&!bw){const x=Math.min(30.999,Math.max(0,l/8-.5)),q=x|0,f=x-q;r-=(band[q*2]*(1-f)+band[q*2+2]*f)*bk;b-=(band[q*2+1]*(1-f)+band[q*2+3]*f)*bk;g=(l-.3*r-.11*b)/.59}
     if(bw){d[i]=d[i+1]=d[i+2]=l;continue}
     const c=Math.max(r,g,b)-Math.min(r,g,b),k=1+(sat-1)*(1-c/255)*(c<10?c/10:1);
     d[i]=l+(r-l)*k;d[i+1]=l+(g-l)*k;d[i+2]=l+(b-l)*k}}
@@ -794,7 +809,7 @@ async function focus(p){clearTimeout(focus.t);if(!p.base)return;if(!p.b){p.det=n
 const tabl=p=>tables({...p.fix},p.s/100,p.w/100,p.l/100,p.neu),rich=p=>p.bw?0:1+.45*p.fix.fade*Math.min(1.3,p.s/100),bwOn=p=>p.bw&&(p.s>0||p.col),
   hued=p=>p.col&&p.map&&p.bw;
 // The finished look of some rows of a photo: fading corrected, then color added if it was asked for
-const finish=(p,d,w,y0,rows,h)=>{paint(d,tabl(p),rich(p),bwOn(p));if(hued(p))tint(d,w,y0,rows,h,p.map,p.c/100,p.w/100)};
+const finish=(p,d,w,y0,rows,h)=>{paint(d,tabl(p),rich(p),bwOn(p),p.fix.band,Math.min(1,p.s/100));if(hued(p))tint(d,w,y0,rows,h,p.map,p.c/100,p.w/100)};
 function draw(){frame=0;if(!cur?.px||!cur.look)return;const d=new ImageData(new Uint8ClampedArray(cur.look),cur.px.width,cur.px.height);finish(cur,d.data,cur.px.width,0,cur.px.height,cur.px.height);
   // tint what was repaired, so people can check faces and hands
   if(seen)for(let i=0,m=cur.mask;i<m.length;i++)if(m[i]){const j=i*4;d.data[j]=d.data[j]*.2+166;d.data[j+1]=d.data[j+1]*.2+92;d.data[j+2]=d.data[j+2]*.2+66}

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 blob: 'wasm-unsafe-eval' 'sha256-3SyWpbI+/5WWBC8SEk8sQs/94hr9WdVj0cWRyG9VVVQ=' 'sha256-CMls6N3UrPtcc7obNpMKcy45ue4MDtKKl6vrtd97GRE='; worker-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 blob: 'wasm-unsafe-eval' 'sha256-3SyWpbI+/5WWBC8SEk8sQs/94hr9WdVj0cWRyG9VVVQ=' 'sha256-irvoGicm6bYCP36NMQgsy16QissEYeUqifoXzHn6+wg='; worker-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Glowback: free old photo restoration</title>
 <meta name="description" content="Bring your memories back. Glowback restores faded color, adds color to black and white, and repairs scratches and tears. Free. No account, and your photos stay on your device.">
 <link rel="canonical" href="https://glowback.feynmanstudio.com/"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -237,7 +237,7 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
 <figure id="fig"><div id="figd" style="display:grid;gap:18px"></div><figcaption>What’s left of the color in the beach photo. These are rough estimates read from the photo, not a lab measurement.</figcaption></figure></section>
 <section id="know" class="s"><div><h3>Faces stay as they were</h3><p>No new faces are drawn. The repair can still miss damage, or mark something that isn’t damage, so turn on Show repairs and check faces and hands.</p></div><div><h3>Added color is a guess</h3><p>Black and white film never recorded color, so Add color picks likely ones. Skies, grass and skin usually look right. A dress it paints blue may have been green.</p></div><div><h3>Photographing a print</h3><p>Lay it flat near a window, out of direct sun, with the flash off. Use a plain table, and hold the phone straight above it.</p></div><div><h3>Keep your originals</h3><p>Saved copies leave out the date and location, and very large photos come out smaller. Never throw away the print.</p></div><div><h3>Keep it on your phone</h3><p id="add"></p></div></section>
 <section id="contact"><a class="mail" aria-label="Email us at hello@feynmanstudio.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg><span>hello@feynmanstudio.com</span></a></section>
-<footer><span id="ver">Version 1.9.4</span><span>Example photos: Russell Lee, Dorothea Lange and Arthur Rothstein (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span><span>We count visits with Cloudflare, without cookies. Your photos are never part of it. <a href="https://feynmanstudio.com/privacy" style="color:inherit">Privacy</a></span></footer>
+<footer><span id="ver">Version 1.9.5</span><span>Example photos: Russell Lee, Dorothea Lange and Arthur Rothstein (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span><span>We count visits with Cloudflare, without cookies. Your photos are never part of it. <a href="https://feynmanstudio.com/privacy" style="color:inherit">Privacy</a></span></footer>
 </div>
 <dialog id="pack" aria-labelledby="pt"><form method="dialog"><div class="pic"><canvas id="pv" role="img" aria-label="Preview of the restored photo"></canvas></div><div class="set"><h2 id="pt">Export your photo</h2>
 <div class="opt"><span id="o1">Format</span><div class="seg" role="group" aria-labelledby="o1"><button type="button" data-x="type" data-v="jpeg" aria-pressed="true">JPEG</button><button type="button" data-x="type" data-v="png" aria-pressed="false">PNG</button></div></div>
@@ -751,13 +751,13 @@ async function big(p,me){if(p.orig)return;const img=await load(p.src);if(me!==jo
 function straighten(p){stow(p);const{q,w,h}=cut(p.orig,p,1.7e6);p.px=new ImageData(flatten(p.orig.data,p.orig.width,p.orig.height,q,w,h),w,h);open(p)}
 
 // Repairs: for every damaged pixel, where its replacement is copied from and how much to shift its tone
-function open(p){const n=p.px.width*p.px.height;p.mask=new Uint8Array(n);p.from=new Int32Array(n);p.tone=new Float32Array(n*3);p.base=new Uint8ClampedArray(p.px.data);p.det=null;
+function open(p){const n=p.px.width*p.px.height;p.mask=new Uint8Array(n);p.from=new Int32Array(n);p.tone=new Float32Array(n*3);p.base=new Uint8ClampedArray(p.px.data);p.det=null;p.rev=(p.rev||0)+1;
   if(p.rep&&p.rep.w===p.px.width&&p.rep.h===p.px.height)put(p,p.rep);else if(p.rep){p.rep=null;forget(p)}p.look=p.base}
-function put(p,r){for(let k=0;k<r.idx.length;k++){const i=r.idx[k];p.mask[i]=1;p.from[i]=r.from[k];for(let c=0;c<3;c++)p.tone[i*3+c]=r.tone[k*3+c]}
+function put(p,r){p.rev=(p.rev||0)+1;for(let k=0;k<r.idx.length;k++){const i=r.idx[k];p.mask[i]=1;p.from[i]=r.from[k];for(let c=0;c<3;c++)p.tone[i*3+c]=r.tone[k*3+c]}
   // read from the untouched print, so order never matters
   const part=new Uint8ClampedArray(p.px.data);patch(part,p.px.width,p.px.height,p.px.width,p.px.height,r);for(const i of r.idx)for(let c=0;c<3;c++)p.base[i*4+c]=part[i*4+c]}
 function take(p,list){const r={w:p.px.width,h:p.px.height,idx:Int32Array.from(list),from:new Int32Array(list.length),tone:new Float32Array(list.length*3)};r.idx.forEach((i,k)=>{r.from[k]=p.from[i];for(let c=0;c<3;c++)r.tone[k*3+c]=p.tone[i*3+c]});return r}
-function drop(p,list){for(const i of list){p.mask[i]=0;for(let c=0;c<3;c++)p.base[i*4+c]=p.px.data[i*4+c]}}
+function drop(p,list){p.rev=(p.rev||0)+1;for(const i of list){p.mask[i]=0;for(let c=0;c<3;c++)p.base[i*4+c]=p.px.data[i*4+c]}}
 function all(p){const a=[];for(let i=0;i<p.mask.length;i++)if(p.mask[i])a.push(i);return a}
 function stow(p){if(p.mask){const a=all(p);p.rep=a.length?take(p,a):null}}
 function spin(p){stow(p);const f=r=>{if(!r)return r;const{w,h}=r,q=i=>(i%w)*h+(h-1-(i/w|0));return{...r,idx:r.idx.map(q),from:r.from.map(q),w:h,h:w}};p.rep=f(p.rep);p.got=f(p.got)}
@@ -778,12 +778,18 @@ const relook=p=>{p.look=p.base;if(p.b)focus(p);else draw()};
 
 // Deblur is worked out once for the size on screen, then scaled up when saving
 const soft=p=>Math.max(p.px.width,p.px.height)/1600*(.5+p.b/100*2.9);
-// Is the Deblur on hand the one for the current setting? Saving waits for it, so a quick Export never uses the last setting.
-const crisp=p=>!p.b||!!p.det&&p.det.b===p.b&&p.det.px===p.px;
-async function ripen(p){for(let i=0;i<4&&!crisp(p);i++){clearTimeout(focus.t);await focus(p)}}
-let want=0;
-async function focus(p){const me=++want;if(!p.b){p.det=null;p.look=p.base;if(p===cur)later();return}
-  const d=await run("sharpen",p.base,p.px.width,p.px.height,soft(p));if(me!==want||p!==cur||!p.base)return;d.b=p.b;d.px=p.px;p.det=d;const v=new Uint8ClampedArray(p.base);addDetail(v,p.px.width,0,p.px.height,p.px.height,d.D,d.w,d.h);p.look=v;later()}
+// Each Deblur result is labelled with what it was worked out from: the setting, the pixels and the repairs at the moment it started.
+// It is used only while all three still match, so an older job can never pass for the current setting. One job per setting is shared by the screen, the preview and the saved file.
+const keyOf=p=>p.b+"|"+p.rev;
+const crisp=p=>!p.b||!!p.det&&p.det.key===keyOf(p)&&p.det.px===p.px;
+async function ripen(p){clearTimeout(focus.t);for(let i=0;i<4&&!crisp(p);i++)await focus(p)}
+async function focus(p){clearTimeout(focus.t);if(!p.base)return;if(!p.b){p.det=null;p.lk=null;p.look=p.base;if(p===cur)later();return}
+  const key=keyOf(p),px=p.px;
+  if(!crisp(p)){let j=focus.job;
+    if(!j||j.p!==p||j.key!==key||j.px!==px){const me=j=focus.job={p,key,px};j.done=run("sharpen",p.base,px.width,px.height,soft(p)).then(d=>{if(p.px===px&&keyOf(p)===key){d.key=key;d.px=px;p.det=d}},()=>{}).finally(()=>{if(focus.job===me)focus.job=null})}
+    await j.done;if(!crisp(p)||p.px!==px||keyOf(p)!==key)return}
+  if(p.lk!==p.det||p.look===p.base){const v=new Uint8ClampedArray(p.base);addDetail(v,px.width,0,px.height,px.height,p.det.D,p.det.w,p.det.h);p.look=v;p.lk=p.det}
+  if(p===cur)later()}
 
 const tabl=p=>tables({...p.fix},p.s/100,p.w/100,p.l/100,p.neu),rich=p=>p.bw?0:1+.45*p.fix.fade*Math.min(1.3,p.s/100),bwOn=p=>p.bw&&(p.s>0||p.col),
   hued=p=>p.col&&p.map&&p.bw;
@@ -988,7 +994,7 @@ async function bring(picked){menu(false);const room=LIMIT-own().length,no=[];if(
   // A file that can't be opened doesn't use up one of the places
   for(;i<picked.length&&got<room;i++){work(picked.length>1?`Opening ${i+1} of ${Math.min(picked.length,room+bad)}`:"Opening your photo");await new Promise(r=>setTimeout(r));
     const u=URL.createObjectURL(picked[i]);try{const p=await add(picked[i].name||"photo",u,false);got++;if(!first){first=p;tried=true;if(mode)setMode("");await show(p)}else strip()}catch(_){bad++;no.push(picked[i].name);URL.revokeObjectURL(u)}}
-  const left=picked.length-i,t=[bad?unopened(bad,no):"",left?`Opened ${got}. You can have ${LIMIT} open at a time.`:""].join(" ").trim();
+  const left=picked.length-i,t=[bad?unopened(bad,no):"",left?`Opened ${got}. ${left===1?"One more didn’t":left+" more didn’t"} fit: you can have ${LIMIT} open at a time.`:""].join(" ").trim();
   loading=false;if(!cur?.looking)work("");if(cur?.looking){work("Looking for scratches and tears");if(t)cur.tell=t}else if(t)say(t);else if(cur)say(status(cur))}
 // Dropping photos anywhere on the page opens them. Without this the browser would leave the page to show the file, and unsaved work would be lost.
 {let mine=false;const files=e=>!mine&&[...e.dataTransfer?.types||[]].includes("Files"),over=on=>document.body.classList.toggle("over",on);
@@ -1005,7 +1011,7 @@ $("remove").onclick=()=>remove([cur]);// Clearing edited photos asks once, right
 $("clear").onclick=e=>{const o=own(),b=$("clear");if(!b.dataset.sure&&o.some(p=>p.hist.length||p.col)){e.stopPropagation();b.dataset.sure=1;b.textContent=`Tap again to clear all ${o.length} photos and their edits`;return}remove(o)};
 
 // Export. The file is made while the options are on screen, so Save only has to hand it over.
-async function full(p,o,gone){await chain;await ripen(p);const det=p.b?p.det:null,list=p.mask?all(p):[],extra=list.length||det,c=sized(await load(p.src),1e5,MAX);let im=pixels(c);c.width=c.height=1;const{q,w,h}=cut(im,p,Math.min(extra?12e6:MAX,o.side>0?o.side*o.side:Infinity)),rest=()=>new Promise((ok,no)=>setTimeout(()=>gone()?no(new Error("stopped")):ok()));
+async function full(p,o,gone){await chain;await ripen(p);if(!crisp(p))throw new Error("deblur");const det=p.b?p.det:null,list=p.mask?all(p):[],extra=list.length||det,c=sized(await load(p.src),1e5,MAX);let im=pixels(c);c.width=c.height=1;const{q,w,h}=cut(im,p,Math.min(extra?12e6:MAX,o.side>0?o.side*o.side:Infinity)),rest=()=>new Promise((ok,no)=>setTimeout(()=>gone()?no(new Error("stopped")):ok()));
   let flat=extra?new Uint8ClampedArray(w*h*4):null;
   if(flat){for(let y=0;y<h;y+=256){const n=Math.min(256,h-y);flat.set(flatten(im.data,im.width,im.height,q,w,h,y,n),y*w*4);if(y%1024===0)await rest()}im=null;if(list.length)patch(flat,w,h,p.px.width,p.px.height,take(p,list))}
   c.width=w;c.height=h;const x=c.getContext("2d");
@@ -1032,7 +1038,7 @@ function make(){const me=++round;halfway?.();const p=cur,o={...ex};made=null;$("
     catch(_){if(me===round)$("size").textContent="This photo is too big for this device to finish. Close other apps, or choose For sharing."}finally{busy=false}})}
 // The preview in Export: drawn now, and again once a just-changed Deblur is ready
 function still(){const keep=seen;seen=false;draw();const a=$("after"),c=$("pv"),k=Math.min(1,1000/Math.max(a.width,a.height));c.width=Math.round(a.width*k);c.height=Math.round(a.height*k);const g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(a,0,0,c.width,c.height);seen=keep;if(keep)draw()}
-for(const b of all$("[data-save]"))b.onclick=()=>leave(()=>{if(!cur?.px||loading)return;still();if(!crisp(cur))ripen(cur).then(()=>{if($("pack").open)still()});const sm=small(cur);$("twice").hidden=!sm;if(!sm&&ex.side===-2||sm&&ex.side===0&&!ex.chosen)ex.side=sm?-2:0;for(const o of all$("[data-x=side]"))press(o,+o.dataset.v===ex.side);$("pack").showModal();$("go").focus();make()});
+for(const b of all$("[data-save]"))b.onclick=()=>leave(()=>{if(!cur?.px||loading)return;const p0=cur;focus(p0);still();if(!crisp(p0))ripen(p0).then(()=>{if($("pack").open&&cur===p0)still()});const sm=small(cur);$("twice").hidden=!sm;if(!sm&&ex.side===-2||sm&&ex.side===0&&!ex.chosen)ex.side=sm?-2:0;for(const o of all$("[data-x=side]"))press(o,+o.dataset.v===ex.side);$("pack").showModal();$("go").focus();make()});
 for(const b of all$("[data-x]"))b.onclick=()=>{const k=b.dataset.x;ex[k]=k==="type"?b.dataset.v:+b.dataset.v;if(k==="side")ex.chosen=1;for(const o of all$(`[data-x=${k}]`))press(o,o===b);$("qrow").hidden=ex.type==="png";make()};
 $("pack").onclose=()=>{round++;made=null;halfway?.()};
 function hold(b){const u=URL.createObjectURL(b);$("out").src=u;$("sheet").showModal();$("sheet").onclose=()=>{$("out").removeAttribute("src");URL.revokeObjectURL(u)}}

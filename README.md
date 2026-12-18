@@ -17,7 +17,7 @@ No account, no ads. Restoration happens on your own device, and photos are never
 3. Drag the line to compare.
 4. Tap **Export**, then **Save photo**. You can pick JPEG or PNG, and the size: enlarged to twice the size (for photos up to 4 megapixels), original, or a smaller copy for sharing. The exact size is shown before you save.
 
-Want to adjust it? The tools are in four groups. **Crop** straightens and rotates, or pulls another print out of the same photo. **Restore** holds Strength, Add color, Tap a white and black and white. **Repair** turns the automatic repair on or off, cleans up fine scratches, shows what it changed, and lets you touch up by hand. **Adjust** holds Warmth, Light and Deblur. Undo and redo are at the top, and cover cropping and rotating too. **Reset this photo** puts everything back to how the photo opened, repairs by hand included.
+Want to adjust it? The tools are in four groups. **Crop** straightens and rotates, or pulls another print out of the same photo. **Restore** holds Strength, Add color, Tap a white and black and white. **Repair** turns the automatic repair on or off, cleans up fine scratches, shows what it changed, and lets you touch up by hand. **Adjust** holds Warmth, Light, Sharpen with AI, Deblur and Clarity. Undo and redo are at the top, and cover cropping and rotating too. **Reset this photo** puts everything back to how the photo opened, repairs by hand included.
 
 To keep it as an app on iPhone, open the link in Safari, tap Share, then **Add to Home Screen**. On Android, choose **Install** or **Add to Home screen** in the browser menu. After that it works offline. Adding color downloads about 60 MB the first time, then that works offline too.
 
@@ -30,6 +30,8 @@ Color prints are made of three dyes that fade at different speeds. Glowback esti
 **Clean up**, under Fine scratches, is for prints that are scratched and dusty all over. It takes every thin mark that is paler than what surrounds it, and fills it from the pixels right beside it. Snow, leaves and lace look just the same to it, so it only runs when you press it. It softens fine detail a little; pressing it again takes more.
 
 **Add color** runs [DDColor](https://github.com/piddnad/DDColor) (the tiny model) on your device. It looks at a small gray copy of the photo and suggests a likely color for each spot. The detail and brightness stay the photo's own. It looks four times: at the whole photo, at a brighter copy, and at each half up close, so that small faces and hands get color too. The color appears after the first look and improves from there. When a photo is so rough that the model sees almost no color in it, the app looks again at softened copies, plain and mirrored, averages them, removes the overall tint and keeps the result muted. Its weights are stored in 8 bits and its last stage is reordered, which takes it from 220 MB to 56 MB and gives nearly the same colors.
+
+**Sharpen with AI** is off until you turn it on. It runs [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (the small general model, realesr-general-x4v3) on your device, for small, soft photos that were saved as JPEG too many times. The model draws the repaired photo again at four times the size, without the JPEG blocks and with cleaner edges, and that is brought straight back to the size on screen. A soft photo is shown to it smaller, about two thirds of the size, because it learned to remove blur of about a pixel. It adds fine detail it infers, so it can look smooth and a little painted on very rough photos. It is a general model: no faces are looked for or redrawn. Deblur and Clarity then work from its result. It is worked out once for the size on screen, in pieces, and a repair only redoes the pieces it touches. It downloads 2.4 MB the first time, then works offline. It runs on the processor, so it takes a while: about 25 seconds for an 836 × 494 photo on an ordinary computer, up to about a minute for large photos, and longer on most phones. The progress shows under the switch.
 
 **Enlarged** doubles small photos. A very small model, trained for this app on public domain photos, cleans up the edges. It was trained only to match real detail, not to make any up, so the effect is gentle. It practised on grainy, sharpened and heavily compressed pictures too, so it doesn't make those look harsher.
 
@@ -44,6 +46,7 @@ Color prints are made of three dyes that fade at different speeds. Glowback esti
 - It can also mark something that isn't damage. Chalk drawings look like scratches to it, and so can a ski pole or the shiny edge of a picture frame. On a badly folded print it can take a thin pale edge with it. Look twice at faces and hands.
 - Large tears look good at normal size and smudgy up close.
 - Deblur helps soft focus, not motion blur.
+- Sharpen with AI can't bring back a face that isn't there: on a very blurry photo it makes edges clean, not features sharp. Bigger photos are worked on at the size on screen and the difference is scaled up when saving, like Deblur, so it does most for photos of up to about 1.7 megapixels.
 - Visits are counted with [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/), without cookies. It sees that the page was opened, from which country, site and kind of device, and how fast it loaded. Photos and their names are never sent. A visit made offline isn't counted.
 - Saved copies leave out the date and location, and very large photos are saved smaller: up to 16 megapixels, or 12 when something was repaired or deblurred. Keep your originals.
 
@@ -53,7 +56,7 @@ Email hello@feynmanstudio.com about photos that look wrong, or that won't open o
 
 ## Files
 
-Plain HTML and JavaScript, no frameworks. `index.html` holds all the code, `detector.js` holds only the damage detector's trained numbers, and `sw.js` makes it work offline. `color-1.bin` to `color-3.bin` are the color model cut in three, `enlarge.onnx` is the enlarging model, and `ort.*` is [ONNX Runtime Web](https://onnxruntime.ai/) 1.31.1, which runs both. The `-color.webp` files are the colors this app gave the black and white examples. `repairs.bin` holds the repairs it found in the examples, so if the detector or an example photo changes, it has to be made again.
+Plain HTML and JavaScript, no frameworks. `index.html` holds all the code, `detector.js` holds only the damage detector's trained numbers, and `sw.js` makes it work offline. `color-1.bin` to `color-3.bin` are the color model cut in three, `enlarge.onnx` is the enlarging model, `sharpen.onnx` is the sharpening model, and `ort.*` is [ONNX Runtime Web](https://onnxruntime.ai/) 1.31.1, which runs all three. The `-color.webp` files are the colors this app gave the black and white examples. `repairs.bin` holds the repairs it found in the examples, so if the detector or an example photo changes, it has to be made again.
 
 If you edit it yourself:
 
@@ -71,6 +74,6 @@ Example photos, all public domain:
 - Puerto Rico in the 1970s, from the EPA's Documerica project, US National Archives: [Luquillo Beach](https://commons.wikimedia.org/wiki/File:LUGUILLO_BEACH_-_NARA_-_546413.jpg), [boat launch](https://commons.wikimedia.org/wiki/File:BOAT_LAUNCHING_FROM_LUGUILLO_BEACH_-_NARA_-_546397.jpg), [beachfront](https://commons.wikimedia.org/wiki/File:LUGUILLO_BEACH_-_NARA_-_546408.jpg)
 - [Studio portrait, 1920s](https://commons.wikimedia.org/wiki/File:Woman_in_Pongee_clothes_1920s.jpg), by Chang Tsai (張才)
 
-Color model: DDColor by Xiaoyang Kang and others, Apache License 2.0. Runtime: ONNX Runtime by Microsoft, MIT License. Both licenses are in `MODEL-LICENSES.txt`.
+Color model: DDColor by Xiaoyang Kang and others, Apache License 2.0. Sharpening model: Real-ESRGAN by Xintao Wang and others, BSD 3-Clause License. Runtime: ONNX Runtime by Microsoft, MIT License. All three licenses are in `MODEL-LICENSES.txt`.
 
 Font: Figtree, under the SIL Open Font License (`FONT-LICENSES.txt`).

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 blob: 'wasm-unsafe-eval' 'sha256-3SyWpbI+/5WWBC8SEk8sQs/94hr9WdVj0cWRyG9VVVQ=' 'sha256-Y6qgWUJLs+HM6FY2svVPOiVoxXWCuShhiryhnrX/B1M='; worker-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 blob: 'wasm-unsafe-eval' 'sha256-2bBJwAApNYI2ur7MW0ndVoNR36F9AEMwJfvJSrQExr8=' 'sha256-QmIIJ195tX+yj9MLA/Ece75bk5tz+HMR6o4aioCtp3c='; worker-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Glowback: free old photo restoration</title>
 <meta name="description" content="Bring your memories back. Glowback restores faded color, adds color to black and white, and repairs scratches and tears. Free. No account, and your photos stay on your device.">
 <link rel="canonical" href="https://glowback.feynmanstudio.com/"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -226,7 +226,8 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
 <div class="row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 12h.01" stroke-width="3"/></svg><label for="z">Size</label><input id="z" type="range" min="5" max="44" value="16"><button class="val" id="zo"></button></div><button class="btn" id="mended">Done</button></section>
 <section data-for="adjust" hidden><div class="row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.600"/><path d="M12 3.500v2M12 18.500v2M3.500 12h2M18.500 12h2M6 6l1.400 1.400M16.600 16.600 18 18M18 6l-1.400 1.400M7.400 16.600 6 18"/></svg><label for="w">Warmth</label><input id="w" type="range" min="-100" max="100" value="0"><button class="val" id="wo"></button></div>
 <div class="row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M12 8h5.500M12 12h8M12 16h5.500"/></svg><label for="l">Light</label><input id="l" type="range" min="-100" max="100" value="0"><button class="val" id="lo"></button></div>
-<div class="row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 14.500H4z"/><path d="M12 4v14.500"/></svg><label for="b">Deblur</label><input id="b" type="range" min="0" max="100" value="0"><button class="val" id="bo"></button></div></section>
+<div class="row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 14.500H4z"/><path d="M12 4v14.500"/></svg><label for="b">Deblur</label><input id="b" type="range" min="0" max="100" value="0"><button class="val" id="bo"></button></div>
+<div class="row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M12 8h5.500M12 12h8M12 16h5.500"/></svg><label for="k">Clarity</label><input id="k" type="range" min="0" max="100" value="40"><button class="val" id="ko"></button></div></section>
 </div></div>
 <div id="dock"><div id="tabs" role="group" aria-label="Tools"><button data-tab="crop" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v14h14M3 7h14v14"/></svg>Crop</button><button data-tab="restore" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c.9 5.300 2.700 7.100 8 8-5.300.9-7.100 2.700-8 8-.9-5.300-2.700-7.100-8-8 5.300-.9 7.100-2.700 8-8z"/></svg>Restore</button><button data-tab="repair" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.800" y="8" width="18.400" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M12 10.500v.01M10.500 12v.01M13.500 12v.01M12 13.500v.01" stroke-width="1.900"/></svg>Repair</button><button data-tab="adjust" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h9M17 7.500h3M4 16.500h3M11 16.500h9"/><circle cx="15" cy="7.500" r="2"/><circle cx="9" cy="16.500" r="2"/></svg>Adjust</button></div><button class="btn key" id="savem" data-save>Export</button></div>
 <div id="foot2"><button class="btn plain" id="reset2">Reset this photo</button></div></section>
@@ -237,7 +238,7 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
 <figure id="fig"><div id="figd" style="display:grid;gap:18px"></div><figcaption>What’s left of the color in the beach photo. These are rough estimates read from the photo, not a lab measurement.</figcaption></figure></section>
 <section id="know" class="s"><div><h3>Faces stay as they were</h3><p>No new faces are drawn. The repair can still miss damage, or mark something that isn’t damage, so turn on Show repairs and check faces and hands.</p></div><div><h3>Added color is a guess</h3><p>Black and white film never recorded color, so Add color picks likely ones. Skies, grass and skin usually look right. A dress it paints blue may have been green.</p></div><div><h3>Photographing a print</h3><p>Lay it flat near a window, out of direct sun, with the flash off. Use a plain table, and hold the phone straight above it.</p></div><div><h3>Keep your originals</h3><p>Saved copies leave out the date and location, and very large photos come out smaller. Never throw away the print.</p></div><div><h3>Keep it on your phone</h3><p id="add"></p></div></section>
 <section id="contact"><a class="mail" aria-label="Email us at hello@feynmanstudio.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg><span>hello@feynmanstudio.com</span></a></section>
-<footer><span id="ver">Version 1.10.0</span><span>Example photos: Russell Lee, Dorothea Lange and Arthur Rothstein (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span><span>We count visits with Cloudflare, without cookies. Your photos are never part of it. <a href="https://feynmanstudio.com/privacy" style="color:inherit">Privacy</a></span></footer>
+<footer><span id="ver">Version 1.11.0</span><span>Example photos: Russell Lee, Dorothea Lange and Arthur Rothstein (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span><span>We count visits with Cloudflare, without cookies. Your photos are never part of it. <a href="https://feynmanstudio.com/privacy" style="color:inherit">Privacy</a></span></footer>
 </div>
 <dialog id="pack" aria-labelledby="pt"><form method="dialog"><div class="pic"><canvas id="pv" role="img" aria-label="Preview of the restored photo"></canvas></div><div class="set"><h2 id="pt">Export your photo</h2>
 <div class="opt"><span id="o1">Format</span><div class="seg" role="group" aria-labelledby="o1"><button type="button" data-x="type" data-v="jpeg" aria-pressed="true">JPEG</button><button type="button" data-x="type" data-v="png" aria-pressed="false">PNG</button></div></div>
@@ -364,9 +365,37 @@ function deblur(d,w,h,sg){const n=w*h,Y=lum(d,n);for(let i=0;i<n;i++)Y[i]+=4;let
     for(let k=1;k<=r;k++){if(p>=k){const j=i-k*o;if(a[j]<l)l=a[j];if(b[j]>g)g=b[j]}if(p+k<e){const j=i+k*o;if(a[j]<l)l=a[j];if(b[j]>g)g=b[j]}}lo[i]=l;hi[i]=g}}
   const D=new Float32Array(n);for(let i=0;i<n;i++){const e=(hi[i]-lo[i])*.12,z=Math.min(hi[i]+e,Math.max(lo[i]-e,X[i]));D[i]=(z-Y[i])*V[i]/(V[i]+2.2*g)}
   return D}
-function sharpen(d,w,h,sg){const f=Math.max(1,Math.floor(sg/1.25));if(f<2)return{D:deblur(d,w,h,sg),w,h};
-  const W=Math.floor(w/f),H=Math.floor(h/f),s=new Uint8ClampedArray(W*H*4);for(let y=0;y<H;y++)for(let x=0;x<W;x++)for(let c=0;c<3;c++){let a=0;for(let v=0;v<f;v++)for(let u=0;u<f;u++)a+=d[((y*f+v)*w+x*f+u)*4+c];s[(y*W+x)*4+c]=a/f/f}
-  return{D:deblur(s,W,H,sg/f),w:W,h:H}}
+// A wide blur done at a quarter of the size, which looks the same and is many times quicker
+function broad(Y,w,h,sg){const f=4,W=Math.max(1,Math.floor(w/f)),H=Math.max(1,Math.floor(h/f)),s=new Float32Array(W*H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let a=0;for(let v=0;v<f;v++)for(let u=0;u<f;u++)a+=Y[Math.min(h-1,y*f+v)*w+Math.min(w-1,x*f+u)];s[y*W+x]=a/f/f}
+  const B=gauss(s,W,H,Math.max(.5,sg/f)),o=new Float32Array(w*h);
+  for(let y=0;y<h;y++){const v=Math.min(H-1.001,Math.max(0,(y+.5)/f-.5)),yi=v|0,q=v-yi,y1=Math.min(H-1,yi+1);for(let x=0;x<w;x++){const u=Math.min(W-1.001,Math.max(0,(x+.5)/f-.5)),xi=u|0,p=u-xi,x1=Math.min(W-1,xi+1);
+    o[y*w+x]=(B[yi*W+xi]*(1-p)+B[yi*W+x1]*p)*(1-q)+(B[y1*W+xi]*(1-p)+B[y1*W+x1]*p)*q}}return o}
+// Clarity: brings out detail that is already in the print, at fine, middle and large sizes. Small differences are lifted more than strong edges, so there are no halos;
+// nothing finer than the grain is added; a hazy veil over the dark parts is thinned; the very light and very dark parts are left nearly alone; and the overall brightness stays where it was.
+function clarity(d,w,h,amt,k){const n=w*h,Y=lum(d,n),pick=(a,p)=>{const t=[];for(let i=0;i<n;i+=37)t.push(a[i]);t.sort((x,y)=>x-y);return t[Math.min(t.length-1,t.length*p|0)]};
+  const m=gauss(Y,w,h,1),e=new Float32Array(n);for(let i=0;i<n;i++)e[i]=Math.abs(Y[i]-m[i]);const g=Math.max(.6,pick(e,.5)*1.5);
+  const G1=gauss(Y,w,h,1.2*k+.6),G2=gauss(Y,w,h,4*k+1),G3=broad(Y,w,h,16*k+2),soft=(v,T)=>v*T/(Math.abs(v)+T);
+  // the veil: the darkest level nearby, smoothed; its rise above the picture's own black is haze
+  const r=Math.max(1,Math.round((15*k+3)/8)),W=Math.floor(w/4)||1,H=Math.floor(h/4)||1,lo=new Float32Array(W*H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let a=255;for(let v=0;v<4;v++)for(let u=0;u<4;u++)a=Math.min(a,Y[Math.min(h-1,y*4+v)*w+Math.min(w-1,x*4+u)]);lo[y*W+x]=a}
+  for(const down of[false,true]){const a=new Float32Array(lo),o=down?W:1,E=down?H:W;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,q=down?y:x;let l=a[i];for(let j=1;j<=r;j++){if(q>=j)l=Math.min(l,a[i-j*o]);if(q+j<E)l=Math.min(l,a[i+j*o])}lo[i]=l}}
+  const big=new Float32Array(n);for(let y=0;y<h;y++)for(let x=0;x<w;x++)big[y*w+x]=lo[Math.min(H-1,y>>2)*W+Math.min(W-1,x>>2)];
+  const V=broad(big,w,h,30*k+4),floor=pick(big,.02),haze=amt*.6,Z=new Float32Array(n);
+  for(let i=0;i<n;i++){const d1=Y[i]-G1[i],f=d1*d1*d1/(d1*d1+4*g*g);let z=Y[i]+amt*(soft(f,10)+1.2*soft(G1[i]-G2[i],14)+.9*soft(G2[i]-G3[i],22));
+    const veil=Math.max(0,V[i]-floor)*haze;z=(z-veil)/Math.max(.35,1-veil/255);Z[i]=z}
+  // keep the overall brightness: the middle grey lands where it was
+  const a0=Math.max(2,pick(Y,.5))/255,a1=Math.min(.99,Math.max(.01,pick(Z,.5)/255)),gm=Math.min(1.4,Math.max(.6,Math.log(a0)/Math.log(a1))),D=new Float32Array(n);
+  for(let i=0;i<n;i++){const t=Math.min(1,Math.max(0,Y[i]/255)),z=255*Math.pow(Math.min(1.2,Math.max(0,Z[i]/255)),gm);D[i]=(z-Y[i])*Math.min(1,Math.max(.25,5.2*t*(1-t)))}
+  return D}
+function sharpen(d,w,h,sg,cl,k){let r=null;
+  if(sg>0){const f=Math.max(1,Math.floor(sg/1.25));if(f<2)r={D:deblur(d,w,h,sg),w,h};
+    else{const W=Math.floor(w/f),H=Math.floor(h/f),s=new Uint8ClampedArray(W*H*4);for(let y=0;y<H;y++)for(let x=0;x<W;x++)for(let c=0;c<3;c++){let a=0;for(let v=0;v<f;v++)for(let u=0;u<f;u++)a+=d[((y*f+v)*w+x*f+u)*4+c];s[(y*W+x)*4+c]=a/f/f}
+      r={D:deblur(s,W,H,sg/f),w:W,h:H}}}
+  if(!cl)return r;const C=clarity(d,w,h,cl,k||1);
+  // Deblur may have been worked out smaller; bring it to this size and add it in
+  if(r){const tmp=new Uint8ClampedArray(w*h*4).fill(128),z=new Float32Array(w*h);addDetail(tmp,w,0,h,h,r.D,r.w,r.h);for(let i=0;i<w*h;i++)C[i]+=tmp[i*4]-128}
+  return{D:C,w,h}}
 function addDetail(d,W,y0,rows,H,D,w,h){const fx=w/W,fy=h/H;for(let j=0;j<rows;j++){const v=Math.min(h-1.001,Math.max(0,(y0+j+.5)*fy-.5)),yi=v|0,q=v-yi,a=yi*w,b=Math.min(h-1,yi+1)*w;for(let i=0;i<W;i++){const u=Math.min(w-1.001,Math.max(0,(i+.5)*fx-.5)),xi=u|0,p=u-xi,z=(D[a+xi]*(1-p)+D[a+xi+1]*p)*(1-q)+(D[b+xi]*(1-p)+D[b+xi+1]*p)*q,o=(j*W+i)*4;d[o]+=z;d[o+1]+=z;d[o+2]+=z}}}
 
 
@@ -733,7 +762,7 @@ const WEB=true;
 const $=i=>document.getElementById(i),all$=q=>[...document.querySelectorAll(q)],MAX=16e6,FULL=[[0,0],[1,0],[1,1],[0,1]],body=document.body,press=(el,on,a="aria-pressed")=>el.setAttribute(a,!!on);
 const calm=matchMedia("(prefers-reduced-motion:reduce)"),fade=(el,from,ms)=>{if(!calm.matches&&el.animate)el.animate([{opacity:from},{opacity:1}],{duration:ms,easing:"ease-out"})};
 const HINT="Drag the line to compare.",SAMPLES=[["bus.jpg?h=336aaec0cf18", "School bus, Rupert, Idaho, 1942", {"bw": true, "bwset": 1, "col": true}, "bus-color.webp?h=626f59297ae0"], ["quilt.jpg?h=ac311d3ee7fd", "Grandmother and her quilt, California, 1936", {"bw": true, "bwset": 1, "col": true}, "quilt-color.webp?h=9dba351e3c89"], ["sample.jpg?h=258ee3193592", "Luquillo Beach, Puerto Rico, 1970s", {}], ["carnival.jpg?h=d2edc5f39418", "At the carnival, Roswell, New Mexico, 1936", {"bw": true, "bwset": 1, "col": true}, "carnival-color.webp?h=a0a38995e3b8"], ["boat.jpg?h=a3c36d08d2fd", "Boat launch, Puerto Rico, 1970s", {}], ["sergeant.jpg?h=6900a23db351", "Sergeant home on leave, Baltimore, 1942", {"bw": true, "bwset": 1, "col": true}, "sergeant-color.webp?h=2693e5631aff"], ["hotels.jpg?h=085fd8488ded", "Beachfront, Puerto Rico, 1970s", {}], ["singing.jpg?h=a77a99d73edf", "Singing game, West Virginia, 1941", {"bw": true, "bwset": 1, "col": true}, "singing-color.webp?h=1d58889ba1a9"], ["portrait.jpg?h=e8ada846ed79", "Studio portrait, Taiwan, 1920s", {"bw": true, "bwset": 1}], ["dance.jpg?h=91a5fb321547", "Young couple dancing, Texas, 1940", {"bw": true, "bwset": 1, "col": true}, "dance-color.webp?h=fc8de1cb9fa2"], ["family.jpg?h=90765874d81f", "Homestead family, New Mexico, 1940", {}], ["dolls.jpg?h=593836a66f40", "Doll buggies, Caldwell, Idaho, 1941", {"bw": true, "bwset": 1, "col": true}, "dolls-color.webp?h=11c00be88f8a"]];
-const SET={s:100,w:0,l:0,b:0,c:100},KEYS=Object.keys(SET),LIMIT=30;
+const SET={s:100,w:0,l:0,b:0,k:40,c:100},KEYS=Object.keys(SET),LIMIT=30;
 const FILES={js:"ort.js?h=63a7b31b3c58",mjs:"ort.mjs?h=30ed0b5cd118",wasm:"ort.wasm?h=4b884c203b0f",up:"enlarge.onnx?h=3c79ae9ede96",color:["color-1.bin?h=0890367d5a89","color-2.bin?h=2b7d7c61239e","color-3.bin?h=21b95323e816"]},COLOR=56354439;
 const photos=[];let cur=null,seen=false,frame=0,busy=false,loading=false,mode="",tab="restore",job=0,wanted=null,saver=null,tool="smart",away=false,tried=false,last=null;
 const say=t=>{$("note").textContent=t},work=t=>{if(t){body.dataset.busy=1;say(t)}else delete body.dataset.busy};
@@ -789,19 +818,19 @@ function autofix(p){const px=p.px;if(!p.auto||p.got||p.looking===px)return;p.loo
   .then(()=>{if(p.looking===px)p.looking=null;if(p===cur&&!p.looking){work("");if(mode==="")say(p.tell||status(p));p.tell="";sync()}})}
 function useFix(p,on){if(!p.got||!p.mask)return;if(on){const a=[];p.got.idx.forEach((i,k)=>{if(!p.mask[i])a.push(k)});const r={w:p.got.w,h:p.got.h,idx:Int32Array.from(a,k=>p.got.idx[k]),from:Int32Array.from(a,k=>p.got.from[k]),tone:new Float32Array(a.length*3)};a.forEach((k,j)=>{for(let c=0;c<3;c++)r.tone[j*3+c]=p.got.tone[k*3+c]});put(p,r)}
   else drop(p,p.got.idx.filter(i=>p.mask[i]));relook(p)}
-const relook=p=>{p.look=p.base;if(p.b)focus(p);else draw()};
+const relook=p=>{p.look=p.base;if(p.b||p.k)focus(p);else draw()};
 
 // Deblur is worked out once for the size on screen, then scaled up when saving
 const soft=p=>Math.max(p.px.width,p.px.height)/1600*(.5+p.b/100*2.9);
 // Each Deblur result is labelled with what it was worked out from: the setting, the pixels and the repairs at the moment it started.
 // It is used only while all three still match, so an older job can never pass for the current setting. One job per setting is shared by the screen, the preview and the saved file.
-const keyOf=p=>p.b+"|"+p.rev;
-const crisp=p=>!p.b||!!p.det&&p.det.key===keyOf(p)&&p.det.px===p.px;
+const keyOf=p=>p.b+"|"+p.k+"|"+p.rev;
+const crisp=p=>!p.b&&!p.k||!!p.det&&p.det.key===keyOf(p)&&p.det.px===p.px;
 async function ripen(p){clearTimeout(focus.t);for(let i=0;i<4&&!crisp(p);i++)await focus(p)}
-async function focus(p){clearTimeout(focus.t);if(!p.base)return;if(!p.b){p.det=null;p.lk=null;p.look=p.base;if(p===cur)later();return}
+async function focus(p){clearTimeout(focus.t);if(!p.base)return;if(!p.b&&!p.k){p.det=null;p.lk=null;p.look=p.base;if(p===cur)later();return}
   const key=keyOf(p),px=p.px;
   if(!crisp(p)){let j=focus.job;
-    if(!j||j.p!==p||j.key!==key||j.px!==px){const me=j=focus.job={p,key,px};j.done=run("sharpen",p.base,px.width,px.height,soft(p)).then(d=>{if(p.px===px&&keyOf(p)===key){d.key=key;d.px=px;p.det=d}},()=>{}).finally(()=>{if(focus.job===me)focus.job=null})}
+    if(!j||j.p!==p||j.key!==key||j.px!==px){const me=j=focus.job={p,key,px};j.done=run("sharpen",p.base,px.width,px.height,p.b?soft(p):0,p.k/100*1.2,Math.max(px.width,px.height)/1600).then(d=>{if(p.px===px&&keyOf(p)===key){d.key=key;d.px=px;p.det=d}},()=>{}).finally(()=>{if(focus.job===me)focus.job=null})}
     await j.done;if(!crisp(p)||p.px!==px||keyOf(p)!==key)return}
   if(p.lk!==p.det||p.look===p.base){const v=new Uint8ClampedArray(p.base);addDetail(v,px.width,0,px.height,px.height,p.det.D,p.det.w,p.det.h);p.look=v;p.lk=p.det}
   if(p===cur)later()}
@@ -820,13 +849,13 @@ const later=()=>{if(!frame)frame=requestAnimationFrame(draw)};
 function fit(){const S=$("stage"),W=S.clientWidth,H=S.clientHeight,box=(el,r)=>{const w=Math.min(W,H*r);el.style.width=w+"px";el.style.height=w/r+"px";el.classList.toggle("tiny",w<215)};if(!W||!H)return;
   if(cur?.px){box($("view"),cur.px.width/cur.px.height);pan(0,0)}if(cur?.orig)box($("trim"),cur.orig.width/cur.orig.height)}
 function lay(){const p=cur;straighten(p);for(const i of["after","before","marks"]){$(i).width=p.px.width;$(i).height=p.px.height}
-  $("before").getContext("2d").putImageData(p.px,0,0);work("");zoom(1);fit();draw();if(p.b)focus(p);sync();autofix(p);color(p)}
+  $("before").getContext("2d").putImageData(p.px,0,0);work("");zoom(1);fit();draw();if(p.b||p.k)focus(p);sync();autofix(p);color(p)}
 const own=()=>photos.filter(p=>!p.sample),shown=()=>{const o=own();return o.length&&!away?o:photos.filter(p=>p.sample)};
 async function show(p){const me=++job;wanted=p;stop();if(at1&&at1.p!==p)halt(at1.p);await big(p,me);if(me!==job||!p.orig)return;const old=cur;cur=p;if(!p.sample){away=false;last=p}
   const m=p.sample&&!tried?"start":"edit";if(body.dataset.mode!==m){body.dataset.mode=m;lone(false);scrollTo({top:0,behavior:"instant"})}
   setMode("");if(mode==="trim")setMode("");lay();if(old&&old!==p&&!sliding)fade($("view"),.3,200);split(solo?0:50);strip();if(!body.dataset.busy)say(status(p))}
 // Everything on screen that depends on the photo's settings
-const ZP={s:100/130,w:.5,l:.5,b:0,c:100/160};
+const ZP={s:100/130,w:.5,l:.5,b:0,k:0,c:100/160};
 function values(){for(const k of KEYS){const i=$(k),o=$(k+"o"),v=cur[k];i.value=v;i.style.setProperty("--p",(v-i.min)/(i.max-i.min));i.style.setProperty("--z",k==="s"?0:ZP[k]);o.textContent=(k==="w"||k==="l")&&v>0?"+"+v:String(v).replace("-","−");const on=v!==SET[k];o.classList.toggle("on",on);o.disabled=!on;o.setAttribute("aria-label",i.labels[0].textContent+" "+v+(on?". Reset":""))}}
 function sync(){const p=cur;if(!p)return;values();press($("bwon"),p.bw,"aria-checked");press($("col"),p.col,"aria-checked");$("clt").textContent=p.col&&!p.map?"Working on it":hued(p)?"A likely guess, not a record":p.map||owned?"For black and white photos":`Downloads ${Math.round((COLOR+4e6)/1e6)} MB the first time`;press($("auto"),p.auto,"aria-checked");press($("seen"),seen,"aria-checked");press($("tap"),mode==="tap");
   $("more").hidden=p.sample;$("undo").disabled=!p.at;$("redo").disabled=p.at>=p.hist.length;dyes();
@@ -844,7 +873,7 @@ function strip(){const o=own(),n=away?0:o.length,list=shown(),at=list.indexOf(cu
 const step=n=>{const l=shown(),p=l[l.indexOf(cur)+n];if(p)leave(()=>show(p))};$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
 
 // Undo and redo. Settings are remembered as before and after; repairs as the pixels they touched.
-const snap=p=>({s:p.s,w:p.w,l:p.l,b:p.b,c:p.c,col:p.col,bw:p.bw,bwset:p.bwset,neu:p.neu});
+const snap=p=>({s:p.s,w:p.w,l:p.l,b:p.b,k:p.k,c:p.c,col:p.col,bw:p.bw,bwset:p.bwset,neu:p.neu});
 function push(p,e){p.hist.length=p.at;p.hist.push(e);if(p.hist.length>60)p.hist.shift();p.at=p.hist.length}
 // A crop or a turn is remembered as everything it changes: the corners, the turn, the repairs and the added color
 const form=p=>{stow(p);return{quad:p.quad,turn:p.turn,rep:p.rep,got:p.got,map:p.map,rough:p.rough,auto:p.auto,set:snap(p)}};
@@ -855,7 +884,7 @@ function forget(p){let k=p.at,i=p.at;while(i&&!p.hist[i-1].form)i--;const keep=p
 function commit(){const p=cur,now=snap(p);if(KEYS.some(k=>now[k]!==p.was[k])||now.bw!==p.was.bw||now.col!==p.was.col||now.neu!==p.was.neu){push(p,{a:p.was,b:now});p.was=now}sync();strip()}
 function go(d){chain=chain.then(()=>{const p=cur;if(!p?.px||mode==="trim")return;const e=d<0?p.hist[p.at-1]:p.hist[p.at];if(!e)return;p.at+=d;
   if(e.form){if(d<0)e.b=form(p);else e.a=form(p);reform(p,d<0?e.a:e.b)}
-  else if(e.a){const b=p.b;Object.assign(p,d<0?e.a:e.b);p.was=snap(p);if(p.b!==b)focus(p);if(p.col)color(p);else halt(p);draw();strip()}
+  else if(e.a){const b=p.b+"|"+p.k;Object.assign(p,d<0?e.a:e.b);p.was=snap(p);if(p.b+"|"+p.k!==b)focus(p);if(p.col)color(p);else halt(p);draw();strip()}
   else{if((d<0)===!!e.fill)drop(p,(e.fill||e.back).idx);else put(p,e.fill||e.back);relook(p)}
   sync();say(d<0?"Undone.":"Done again.")})}
 $("undo").onclick=()=>go(-1);$("redo").onclick=()=>go(1);
@@ -985,8 +1014,8 @@ function lone(on){body.classList.toggle("focus",on);press($("focus"),on);$("focu
 $("focus").onclick=()=>{const on=!body.classList.contains("focus"),d=document;lone(on);if(on){d.documentElement.requestFullscreen?.().catch(()=>{});scrollTo(0,0)}else if(d.fullscreenElement)d.exitFullscreen()};
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)lone(false)});
 
-for(const k of KEYS){$(k).addEventListener("input",()=>{cur[k]=+$(k).value;if(k==="b"){values();clearTimeout(focus.t);focus.t=setTimeout(()=>focus(cur),140)}else later()});$(k).addEventListener("change",commit);
-  $(k+"o").onclick=()=>{cur[k]=SET[k];if(k==="b")focus(cur);draw();commit()}}
+for(const k of KEYS){$(k).addEventListener("input",()=>{cur[k]=+$(k).value;if(k==="b"||k==="k"){values();clearTimeout(focus.t);focus.t=setTimeout(()=>focus(cur),140)}else later()});$(k).addEventListener("change",commit);
+  $(k+"o").onclick=()=>{cur[k]=SET[k];if(k==="b"||k==="k")focus(cur);draw();commit()}}
 // Back to how the photo opened: settings, added color, crop, turn and repairs by hand. It is one step, so Undo brings it all back.
 function reset(){const p=cur;if(!p?.px)return;if(mode)setMode("");const f=form(p),g=p.got?.failed?null:p.got,quad=p.found||FULL,flat=!p.turn&&JSON.stringify(p.quad)===JSON.stringify(quad),o=p.first||{},set={...SET,neu:null,bw:p.fix.bw,bwset:undefined,col:false,...o.set},
   same=(a,b)=>{const x=a?.idx||[],y=b?.idx||[];return x.length===y.length&&x.every((i,k)=>i===y[k]&&a.from[k]===b.from[k])},order=r=>{if(!r)return r;const k=[...r.idx.keys()].sort((a,b)=>r.idx[a]-r.idx[b]);return{idx:k.map(i=>r.idx[i]),from:k.map(i=>r.from[i])}};
@@ -1026,7 +1055,7 @@ $("remove").onclick=()=>remove([cur]);// Clearing edited photos asks once, right
 $("clear").onclick=e=>{const o=own(),b=$("clear");if(!b.dataset.sure&&o.some(p=>p.hist.length||p.col)){e.stopPropagation();b.dataset.sure=1;b.textContent=`Tap again to clear all ${o.length} photos and their edits`;return}remove(o)};
 
 // Export. The file is made while the options are on screen, so Save only has to hand it over.
-async function full(p,o,gone){await chain;await ripen(p);if(!crisp(p))throw new Error("deblur");const det=p.b?p.det:null,list=p.mask?all(p):[],extra=list.length||det,c=sized(await load(p.src),1e5,MAX);let im=pixels(c);c.width=c.height=1;const{q,w,h}=cut(im,p,Math.min(extra?12e6:MAX,o.side>0?o.side*o.side:Infinity)),rest=()=>new Promise((ok,no)=>setTimeout(()=>gone()?no(new Error("stopped")):ok()));
+async function full(p,o,gone){await chain;await ripen(p);if(!crisp(p))throw new Error("deblur");const det=p.b||p.k?p.det:null,list=p.mask?all(p):[],extra=list.length||det,c=sized(await load(p.src),1e5,MAX);let im=pixels(c);c.width=c.height=1;const{q,w,h}=cut(im,p,Math.min(extra?12e6:MAX,o.side>0?o.side*o.side:Infinity)),rest=()=>new Promise((ok,no)=>setTimeout(()=>gone()?no(new Error("stopped")):ok()));
   let flat=extra?new Uint8ClampedArray(w*h*4):null;
   if(flat){for(let y=0;y<h;y+=256){const n=Math.min(256,h-y);flat.set(flatten(im.data,im.width,im.height,q,w,h,y,n),y*w*4);if(y%1024===0)await rest()}im=null;if(list.length)patch(flat,w,h,p.px.width,p.px.height,take(p,list))}
   c.width=w;c.height=h;const x=c.getContext("2d");

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 blob: 'wasm-unsafe-eval' 'sha256-3SyWpbI+/5WWBC8SEk8sQs/94hr9WdVj0cWRyG9VVVQ=' 'sha256-8vvrY7L2tXlvc94jhHEHA6Guxt/XIgdo0A19N7wAMsU='; worker-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 blob: 'wasm-unsafe-eval' 'sha256-3SyWpbI+/5WWBC8SEk8sQs/94hr9WdVj0cWRyG9VVVQ=' 'sha256-S0tBwJ5Iys3kCKqFVefuUY1tRGoqU3Ty7kdkRIXanfM='; worker-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Glowback: free old photo restoration</title>
 <meta name="description" content="Bring your memories back. Glowback restores faded color, adds color to black and white, and repairs scratches and tears. Free. No account, and your photos stay on your device.">
 <link rel="canonical" href="https://glowback.feynmanstudio.com/"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -237,7 +237,7 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
 <figure id="fig"><div id="figd" style="display:grid;gap:18px"></div><figcaption>What’s left of the color in the beach photo. These are rough estimates read from the photo, not a lab measurement.</figcaption></figure></section>
 <section id="know" class="s"><div><h3>Faces stay as they were</h3><p>No new faces are drawn. The repair can still miss damage, or mark something that isn’t damage, so turn on Show repairs and check faces and hands.</p></div><div><h3>Added color is a guess</h3><p>Black and white film never recorded color, so Add color picks likely ones. Skies, grass and skin usually look right. A dress it paints blue may have been green.</p></div><div><h3>Photographing a print</h3><p>Lay it flat near a window, out of direct sun, with the flash off. Use a plain table, and hold the phone straight above it.</p></div><div><h3>Keep your originals</h3><p>Saved copies leave out the date and location, and very large photos come out smaller. Never throw away the print.</p></div><div><h3>Keep it on your phone</h3><p id="add"></p></div></section>
 <section id="contact"><a class="mail" aria-label="Email us at hello@feynmanstudio.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg><span>hello@feynmanstudio.com</span></a></section>
-<footer><span id="ver">Version 1.9.1</span><span>Example photos: Russell Lee, Dorothea Lange and Arthur Rothstein (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span><span>We count visits with Cloudflare, without cookies. Your photos are never part of it. <a href="https://feynmanstudio.com/privacy" style="color:inherit">Privacy</a></span></footer>
+<footer><span id="ver">Version 1.9.2</span><span>Example photos: Russell Lee, Dorothea Lange and Arthur Rothstein (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span><span>We count visits with Cloudflare, without cookies. Your photos are never part of it. <a href="https://feynmanstudio.com/privacy" style="color:inherit">Privacy</a></span></footer>
 </div>
 <dialog id="pack" aria-labelledby="pt"><form method="dialog"><div class="pic"><canvas id="pv" role="img" aria-label="Preview of the restored photo"></canvas></div><div class="set"><h2 id="pt">Export your photo</h2>
 <div class="opt"><span id="o1">Format</span><div class="seg" role="group" aria-labelledby="o1"><button type="button" data-x="type" data-v="jpeg" aria-pressed="true">JPEG</button><button type="button" data-x="type" data-v="png" aria-pressed="false">PNG</button></div></div>
@@ -589,15 +589,17 @@ function pct(a,t,p){let s=0,k=t*p;for(let i=0;i<256;i++){s+=a[i];if(s>=k&&s>0)re
 
 // d: RGBA pixels of a small, already cropped copy of the print
 function analyse(d,w,h){
-  const H=[0,1,2].map(()=>new Float64Array(256)),mx=Math.round(w*.07),my=Math.round(h*.07);let n=0,vivid=0;
+  const H=[0,1,2].map(()=>new Float64Array(256)),mx=Math.round(w*.07),my=Math.round(h*.07);let n=0,vivid=0,su=0,sv=0,off=0;
   const L=new Float64Array(256),bins=Array.from({length:32},()=>[0,0,0,0,0]);
   for(let y=my;y<h-my;y++)for(let x=mx;x<w-mx;x++){const i=(y*w+x)*4,r=d[i],g=d[i+1],b=d[i+2],l=luma(r,g,b);
     H[0][r]++;H[1][g]++;H[2][b]++;L[l|0]++;n++;vivid+=Math.max(r,g,b)-Math.min(r,g,b);
-    const q=bins[l>>3],u=r-l,v=b-l;q[0]++;q[1]+=u;q[2]+=v;q[3]+=u*u;q[4]+=v*v}
+    const q=bins[l>>3],u=r-l,v=b-l;su+=u;sv+=v;if(u*u+v*v>16){const t=Math.atan2(v,u)*57.3;if(t>8||t<-100)off++}q[0]++;q[1]+=u;q[2]+=v;q[3]+=u*u;q[4]+=v*v}
   // Black and white print: at any one brightness every pixel has the same tint
   let spread=0;for(const q of bins)if(q[0]){const a=q[1]/q[0],b=q[2]/q[0];spread+=q[3]-a*a*q[0]+q[4]-b*b*q[0]}
   // (rounding can leave the sum a hair below zero). A picture all in one strong color, like a red lamp, is not a black and white print.
-  n=Math.max(1,n);const tint=Math.sqrt(Math.max(0,spread)/n),bw=tint<2.6&&vivid/n<110;
+  n=Math.max(1,n);const tint=Math.sqrt(Math.max(0,spread)/n),
+  // An old brown-toned print on cream card: its tint drifts a little from place to place, but only ever between brown and cream, never pink, green or blue.
+  toned=off/n<.02&&tint<4.3&&tint<.12*Math.hypot(su,sv)/n,bw=(tint<2.6||toned)&&vivid/n<110;
   // Nearly the same tone all over says nothing about fading, so such a picture is left as it is. Real photos are far above this.
   const range=Math.max(...H.map(a=>pct(a,n,.995)-pct(a,n,.004)));
   // Paper white: a plain bright border around the picture tells us exactly how far the paper has yellowed

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 blob: 'wasm-unsafe-eval' 'sha256-3SyWpbI+/5WWBC8SEk8sQs/94hr9WdVj0cWRyG9VVVQ=' 'sha256-rowckKYjpltt9F7ybBX6npEu0ssB4CfcZu6++ro0XDY='; worker-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 blob: 'wasm-unsafe-eval' 'sha256-3SyWpbI+/5WWBC8SEk8sQs/94hr9WdVj0cWRyG9VVVQ=' 'sha256-CMls6N3UrPtcc7obNpMKcy45ue4MDtKKl6vrtd97GRE='; worker-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Glowback: free old photo restoration</title>
 <meta name="description" content="Bring your memories back. Glowback restores faded color, adds color to black and white, and repairs scratches and tears. Free. No account, and your photos stay on your device.">
 <link rel="canonical" href="https://glowback.feynmanstudio.com/"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -237,7 +237,7 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.7,.3,1)}@keyframes up{from{opaci
 <figure id="fig"><div id="figd" style="display:grid;gap:18px"></div><figcaption>What’s left of the color in the beach photo. These are rough estimates read from the photo, not a lab measurement.</figcaption></figure></section>
 <section id="know" class="s"><div><h3>Faces stay as they were</h3><p>No new faces are drawn. The repair can still miss damage, or mark something that isn’t damage, so turn on Show repairs and check faces and hands.</p></div><div><h3>Added color is a guess</h3><p>Black and white film never recorded color, so Add color picks likely ones. Skies, grass and skin usually look right. A dress it paints blue may have been green.</p></div><div><h3>Photographing a print</h3><p>Lay it flat near a window, out of direct sun, with the flash off. Use a plain table, and hold the phone straight above it.</p></div><div><h3>Keep your originals</h3><p>Saved copies leave out the date and location, and very large photos come out smaller. Never throw away the print.</p></div><div><h3>Keep it on your phone</h3><p id="add"></p></div></section>
 <section id="contact"><a class="mail" aria-label="Email us at hello@feynmanstudio.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg><span>hello@feynmanstudio.com</span></a></section>
-<footer><span id="ver">Version 1.9.3</span><span>Example photos: Russell Lee, Dorothea Lange and Arthur Rothstein (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span><span>We count visits with Cloudflare, without cookies. Your photos are never part of it. <a href="https://feynmanstudio.com/privacy" style="color:inherit">Privacy</a></span></footer>
+<footer><span id="ver">Version 1.9.4</span><span>Example photos: Russell Lee, Dorothea Lange and Arthur Rothstein (Library of Congress), US National Archives and Chang Tsai, public domain. Color by <a href="https://github.com/piddnad/DDColor">DDColor</a>.</span><span>We count visits with Cloudflare, without cookies. Your photos are never part of it. <a href="https://feynmanstudio.com/privacy" style="color:inherit">Privacy</a></span></footer>
 </div>
 <dialog id="pack" aria-labelledby="pt"><form method="dialog"><div class="pic"><canvas id="pv" role="img" aria-label="Preview of the restored photo"></canvas></div><div class="set"><h2 id="pt">Export your photo</h2>
 <div class="opt"><span id="o1">Format</span><div class="seg" role="group" aria-labelledby="o1"><button type="button" data-x="type" data-v="jpeg" aria-pressed="true">JPEG</button><button type="button" data-x="type" data-v="png" aria-pressed="false">PNG</button></div></div>
@@ -720,7 +720,7 @@ const calm=matchMedia("(prefers-reduced-motion:reduce)"),fade=(el,from,ms)=>{if(
 const HINT="Drag the line to compare.",SAMPLES=[["bus.jpg?h=336aaec0cf18", "School bus, Rupert, Idaho, 1942", {"bw": true, "bwset": 1, "col": true}, "bus-color.webp?h=626f59297ae0"], ["quilt.jpg?h=ac311d3ee7fd", "Grandmother and her quilt, California, 1936", {"bw": true, "bwset": 1, "col": true}, "quilt-color.webp?h=9dba351e3c89"], ["sample.jpg?h=258ee3193592", "Luquillo Beach, Puerto Rico, 1970s", {}], ["carnival.jpg?h=d2edc5f39418", "At the carnival, Roswell, New Mexico, 1936", {"bw": true, "bwset": 1, "col": true}, "carnival-color.webp?h=a0a38995e3b8"], ["boat.jpg?h=a3c36d08d2fd", "Boat launch, Puerto Rico, 1970s", {}], ["sergeant.jpg?h=6900a23db351", "Sergeant home on leave, Baltimore, 1942", {"bw": true, "bwset": 1, "col": true}, "sergeant-color.webp?h=2693e5631aff"], ["hotels.jpg?h=085fd8488ded", "Beachfront, Puerto Rico, 1970s", {}], ["singing.jpg?h=a77a99d73edf", "Singing game, West Virginia, 1941", {"bw": true, "bwset": 1, "col": true}, "singing-color.webp?h=1d58889ba1a9"], ["portrait.jpg?h=e8ada846ed79", "Studio portrait, Taiwan, 1920s", {"bw": true, "bwset": 1}], ["dance.jpg?h=91a5fb321547", "Young couple dancing, Texas, 1940", {"bw": true, "bwset": 1, "col": true}, "dance-color.webp?h=fc8de1cb9fa2"], ["family.jpg?h=90765874d81f", "Homestead family, New Mexico, 1940", {}], ["dolls.jpg?h=593836a66f40", "Doll buggies, Caldwell, Idaho, 1941", {"bw": true, "bwset": 1, "col": true}, "dolls-color.webp?h=11c00be88f8a"]];
 const SET={s:100,w:0,l:0,b:0,c:100},KEYS=Object.keys(SET),LIMIT=30;
 const FILES={js:"ort.js?h=63a7b31b3c58",mjs:"ort.mjs?h=30ed0b5cd118",wasm:"ort.wasm?h=4b884c203b0f",up:"enlarge.onnx?h=3c79ae9ede96",color:["color-1.bin?h=0890367d5a89","color-2.bin?h=2b7d7c61239e","color-3.bin?h=21b95323e816"]},COLOR=56354439;
-const photos=[];let cur=null,seen=false,frame=0,busy=false,loading=false,mode="",tab="restore",job=0,saver=null,tool="smart",away=false,tried=false,last=null;
+const photos=[];let cur=null,seen=false,frame=0,busy=false,loading=false,mode="",tab="restore",job=0,wanted=null,saver=null,tool="smart",away=false,tried=false,last=null;
 const say=t=>{$("note").textContent=t},work=t=>{if(t){body.dataset.busy=1;say(t)}else delete body.dataset.busy};
 
 // Heavy work runs beside the page so it never freezes; if that isn't allowed it runs here instead
@@ -746,7 +746,8 @@ const fresh=()=>({...SET,turn:0,neu:null,rep:null,hist:[],at:0,auto:true,got:nul
 async function add(name,src,sample){const img=await load(src),c=sized(img,420,2e5),p={name,src,sample,...fresh()};
   p.small=pixels(c);p.W=img.naturalWidth;p.H=img.naturalHeight;p.found=sample?null:findPrint(p.small.data,c.width,c.height);p.quad=p.found||FULL;study(p);p.was=snap(p);photos.push(p);return p}
 // Only the photo on screen keeps a large copy, so a whole album does not fill the phone's memory
-async function big(p){if(p.orig)return;const c=sized(await load(p.src),1700,2.4e6);for(const o of photos)if(o!==p){stow(o);o.orig=o.px=o.base=o.look=o.mask=o.from=o.tone=o.det=null}p.orig=pixels(c);c.width=c.height=1}
+// A photo asked for earlier may finish decoding after a later one; by then it is no longer wanted, and must not push the photo on screen out
+async function big(p,me){if(p.orig)return;const img=await load(p.src);if(me!==job||!photos.includes(p))return;const c=sized(img,1700,2.4e6);for(const o of photos)if(o!==p){stow(o);o.orig=o.px=o.base=o.look=o.mask=o.from=o.tone=o.det=null}p.orig=pixels(c);c.width=c.height=1}
 function straighten(p){stow(p);const{q,w,h}=cut(p.orig,p,1.7e6);p.px=new ImageData(flatten(p.orig.data,p.orig.width,p.orig.height,q,w,h),w,h);open(p)}
 
 // Repairs: for every damaged pixel, where its replacement is copied from and how much to shift its tone
@@ -777,9 +778,12 @@ const relook=p=>{p.look=p.base;if(p.b)focus(p);else draw()};
 
 // Deblur is worked out once for the size on screen, then scaled up when saving
 const soft=p=>Math.max(p.px.width,p.px.height)/1600*(.5+p.b/100*2.9);
+// Is the Deblur on hand the one for the current setting? Saving waits for it, so a quick Export never uses the last setting.
+const crisp=p=>!p.b||!!p.det&&p.det.b===p.b&&p.det.px===p.px;
+async function ripen(p){for(let i=0;i<4&&!crisp(p);i++){clearTimeout(focus.t);await focus(p)}}
 let want=0;
 async function focus(p){const me=++want;if(!p.b){p.det=null;p.look=p.base;if(p===cur)later();return}
-  const d=await run("sharpen",p.base,p.px.width,p.px.height,soft(p));if(me!==want||p!==cur||!p.base)return;p.det=d;const v=new Uint8ClampedArray(p.base);addDetail(v,p.px.width,0,p.px.height,p.px.height,d.D,d.w,d.h);p.look=v;later()}
+  const d=await run("sharpen",p.base,p.px.width,p.px.height,soft(p));if(me!==want||p!==cur||!p.base)return;d.b=p.b;d.px=p.px;p.det=d;const v=new Uint8ClampedArray(p.base);addDetail(v,p.px.width,0,p.px.height,p.px.height,d.D,d.w,d.h);p.look=v;later()}
 
 const tabl=p=>tables({...p.fix},p.s/100,p.w/100,p.l/100,p.neu),rich=p=>p.bw?0:1+.45*p.fix.fade*Math.min(1.3,p.s/100),bwOn=p=>p.bw&&(p.s>0||p.col),
   hued=p=>p.col&&p.map&&p.bw;
@@ -797,7 +801,7 @@ function fit(){const S=$("stage"),W=S.clientWidth,H=S.clientHeight,box=(el,r)=>{
 function lay(){const p=cur;straighten(p);for(const i of["after","before","marks"]){$(i).width=p.px.width;$(i).height=p.px.height}
   $("before").getContext("2d").putImageData(p.px,0,0);work("");zoom(1);fit();draw();if(p.b)focus(p);sync();autofix(p);color(p)}
 const own=()=>photos.filter(p=>!p.sample),shown=()=>{const o=own();return o.length&&!away?o:photos.filter(p=>p.sample)};
-async function show(p){const me=++job;stop();if(at1&&at1.p!==p)halt(at1.p);await big(p);if(me!==job)return;const old=cur;cur=p;if(!p.sample){away=false;last=p}
+async function show(p){const me=++job;wanted=p;stop();if(at1&&at1.p!==p)halt(at1.p);await big(p,me);if(me!==job||!p.orig)return;const old=cur;cur=p;if(!p.sample){away=false;last=p}
   const m=p.sample&&!tried?"start":"edit";if(body.dataset.mode!==m){body.dataset.mode=m;lone(false);scrollTo({top:0,behavior:"instant"})}
   setMode("");if(mode==="trim")setMode("");lay();if(old&&old!==p&&!sliding)fade($("view"),.3,200);split(solo?0:50);strip();if(!body.dataset.busy)say(status(p))}
 // Everything on screen that depends on the photo's settings
@@ -805,7 +809,8 @@ const ZP={s:100/130,w:.5,l:.5,b:0,c:100/160};
 function values(){for(const k of KEYS){const i=$(k),o=$(k+"o"),v=cur[k];i.value=v;i.style.setProperty("--p",(v-i.min)/(i.max-i.min));i.style.setProperty("--z",k==="s"?0:ZP[k]);o.textContent=(k==="w"||k==="l")&&v>0?"+"+v:String(v).replace("-","−");const on=v!==SET[k];o.classList.toggle("on",on);o.disabled=!on;o.setAttribute("aria-label",i.labels[0].textContent+" "+v+(on?". Reset":""))}}
 function sync(){const p=cur;if(!p)return;values();press($("bwon"),p.bw,"aria-checked");press($("col"),p.col,"aria-checked");$("clt").textContent=p.col&&!p.map?"Working on it":hued(p)?"A likely guess, not a record":p.map||owned?"For black and white photos":`Downloads ${Math.round((COLOR+4e6)/1e6)} MB the first time`;press($("auto"),p.auto,"aria-checked");press($("seen"),seen,"aria-checked");press($("tap"),mode==="tap");
   $("more").hidden=p.sample;$("undo").disabled=!p.at;$("redo").disabled=p.at>=p.hist.length;dyes();
-  const g=p.got,n=p.mask?p.mask.reduce((a,v)=>a+v,0):0;if(!p.mask)return;$("found").textContent=p.looking?"Looking":!p.auto?"Automatic repair is off":g&&g.spots?`${g.spots} spot${g.spots>1?"s":""}, ${(100*n/p.mask.length).toFixed(1)}% of the photo`:n?`${(100*n/p.mask.length).toFixed(1)}% of the photo repaired`:g?g.failed?"Couldn’t check this photo. Reload to try again":"No damage found":""}
+  const g=p.got,n=p.mask?p.mask.reduce((a,v)=>a+v,0):0;if(!p.mask)return;$("found").textContent=p.looking?"Looking":!p.auto?"Automatic repair is off":g&&g.spots?`${g.spots} spot${g.spots>1?"s":""}, ${share(n,p.mask.length)} of the photo`:n?`${share(n,p.mask.length)} of the photo repaired`:g?g.failed?"Couldn’t check this photo. Reload to try again":"No damage found":""}
+const share=(n,t)=>{const v=100*n/t;return n&&v<.05?"under 0.1%":v.toFixed(1)+"%"};
 const bars=k=>["Cyan","Magenta","Yellow"].map((n,c)=>{const v=Math.round(k[c]*100);return`<div class="dye"><span>${n}</span><div role="img" aria-label="${n} about ${v} percent left"><i style="width:${v}%;background:${["#6fa3ae","#b46c86","#d0ae5e"][c]}"></i></div><b class="mono">${v}%</b></div>`}).join("");
 function dyes(){const p=cur;$("look").hidden=p.bw;{const no=bwOn(p)&&!hued(p);$("w").disabled=no;$("w").parentNode.classList.toggle("off",no)}$("dyes").innerHTML=p.bw?"":bars(p.fix.kept);$("crow").hidden=!hued(p);$("dyes").hidden=p.bw||$("look").getAttribute("aria-expanded")!=="true"}
 {const s=$("look").parentNode;s.addEventListener("scroll",()=>s.classList.toggle("end",s.scrollTop+s.clientHeight>s.scrollHeight-12),{passive:true})}
@@ -814,7 +819,7 @@ function strip(){const o=own(),n=away?0:o.length,list=shown(),at=list.indexOf(cu
   body.classList.toggle("many",list.length>1);$("name").textContent=cur.name;$("count").textContent=`${at+1} of ${list.length}`;$("prev").disabled=at<1;$("next").disabled=at>=list.length-1;
   for(const b of el.querySelectorAll("button"))b.remove();
   list.forEach((p,i)=>{const b=document.createElement("button"),c=document.createElement("canvas"),[d,w,h]=p.thumb;c.width=w;c.height=h;const im=new ImageData(new Uint8ClampedArray(d),w,h);finish(p,im.data,w,0,h,h);c.getContext("2d").putImageData(im,0,0);
-    b.setAttribute("aria-label",(n?"Photo ":"Example ")+(i+1)+": "+p.name);press(b,p===cur);b.append(c);b.onclick=()=>{if(!loading&&p!==cur)leave(()=>show(p))};el.append(b);if(p===cur)requestAnimationFrame(()=>{el.scrollLeft=b.offsetLeft-el.offsetLeft-(el.clientWidth-b.offsetWidth)/2})})}
+    b.setAttribute("aria-label",(n?"Photo ":"Example ")+(i+1)+": "+p.name);press(b,p===cur);b.append(c);b.onclick=()=>{if(!loading&&(p!==cur||wanted!==cur))leave(()=>show(p))};el.append(b);if(p===cur)requestAnimationFrame(()=>{el.scrollLeft=b.offsetLeft-el.offsetLeft-(el.clientWidth-b.offsetWidth)/2})})}
 const step=n=>{const l=shown(),p=l[l.indexOf(cur)+n];if(p)leave(()=>show(p))};$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
 
 // Undo and redo. Settings are remembered as before and after; repairs as the pixels they touched.
@@ -863,7 +868,7 @@ $("more").onclick=async()=>{const o=cur;if(adding||loading||o.sample)return;if(o
 const spinMap=m=>{const n=m.length/2,S=Math.sqrt(n),o=new m.constructor(m.length);for(let i=0;i<n;i++){const j=(i%S)*S+(S-1-(i/S|0));o[j]=m[i];o[j+n]=m[i+n]}return o};
 $("turn").onclick=()=>{const p=cur,crop=mode==="trim"&&moved,t=crop?recrop(p):"",n=crop?null:p.neu;if(crop)p.quad=draft;else shaped(p);const m=p.rough?null:p.map;spin(p);p.mask=null;halt(p);p.map=m&&spinMap(m);p.rough=false;p.turn=(p.turn+1)%4;study(p);p.neu=n;if(crop)p.was=snap(p);p.tell=t;setMode("");lay();strip();if(t)say(t)};
 
-$("bwon").onclick=()=>{cur.bw=!cur.bw;cur.bwset=1;if(!cur.bw){cur.col=false;halt(cur)}draw();commit()};
+$("bwon").onclick=()=>{cur.bw=!cur.bw;cur.bwset=1;cur.gray=undefined;if(!cur.bw){cur.col=false;halt(cur)}draw();commit()};
 // Color. The helper starts when it is asked for and stops when it is done, so it never sits in a phone's memory.
 let owned=false,at1=null;try{owned=localStorage.getItem("glowback-color")===FILES.color[0]}catch(_){}
 const BASE=new URL(".",location.href).href;
@@ -873,7 +878,9 @@ function aide(f,args,tell,moves=[]){let w,stop;const done=new Promise((ok,no)=>{
   try{w=new Worker(painter());w.onerror=e=>{w?.terminate();no(new Error(e.message||"helper"))};
     w.onmessage=e=>{const[k,v]=e.data;if(k==="ok"){w.terminate();ok(v)}else if(k==="no"){w.terminate();no(new Error(v))}else tell?.(k,v)};w.postMessage([f,args,{base:BASE,files:FILES,size:COLOR}],moves)}catch(e){no(e)}});return{done,stop}}
 const halt=p=>{if(at1?.p===p){at1.stop();at1=null;work("")}};
-function color(p){if(!p.col||p.map&&!p.rough||at1?.p===p)return;if(!p.asked&&!owned){p.col=false;p.was=snap(p);draw();sync();return}if(at1){at1.p.col=at1.p.map?at1.p.col:false;halt(at1.p)}
+// Color never arrived: Add color goes off, and a color photo goes back to color as it was before
+const unask=p=>{p.col=false;if(p.gray===false&&p.bw){p.bw=false;p.bwset=p.bws}};
+function color(p){if(!p.col||p.map&&!p.rough||at1?.p===p)return;if(!p.asked&&!owned){p.col=false;p.was=snap(p);draw();sync();return}if(at1){if(!at1.p.map){unask(at1.p);at1.p.was=snap(at1.p)}halt(at1.p)}
   const px=p.px,me={p,stop(){me.off=true;me.job?.stop()}};at1=me;work("Getting ready to add color");
   chain=chain.then(async()=>{if(me.off||p!==cur||p.px!==px)return;const w=px.width,h=px.height,d=p.base;
     // The helper sees the repaired photo before its contrast is lifted: the whole of it, and 60% from either end
@@ -883,9 +890,9 @@ function color(p){if(!p.col||p.map&&!p.rough||at1?.p===p)return;if(!p.asked&&!ow
     me.job=aide("color",[gs,wide],(k,v)=>{if(me.off)return;if(k==="map"){const first=!p.map;mine();p.map=v;p.rough=true;if(p===cur){draw();if(first)fade($("after"),.4,500);sync()}work("Taking a closer look at the colors")}else work(k==="get"?owned?"Getting ready to add color":`Getting the color helper, ${v} of ${all} MB`:"Adding color")},gs.map(g=>g.buffer));
     const done=await me.job.done;mine();p.map=done;p.rough=false;
     if(p===cur){draw();strip();say("The colors are a likely guess. Use Color for more or less.")}})
-  .catch(()=>{if(me.off)return;if(p.map){p.rough=false;if(p===cur)say(HINT);return}p.col=false;p.was=snap(p);if(p===cur){draw();say(navigator.onLine===false?"Adding color needs a connection the first time.":"Couldn’t add color on this device. Close other apps and try again.")}})
+  .catch(()=>{if(me.off)return;if(p.map){p.rough=false;if(p===cur)say(HINT);return}unask(p);p.was=snap(p);if(p===cur){draw();say(navigator.onLine===false?"Adding color needs a connection the first time.":"Couldn’t add color on this device. Close other apps and try again.")}})
   .then(()=>{if(at1===me){at1=null;delete body.dataset.busy}if(p===cur)sync()})}
-$("col").onclick=()=>{const p=cur;p.col=!p.col;p.asked=p.col;if(p.col){p.gray=p.bw;p.bw=true;p.bwset=1}else{halt(p);if(p.gray===false)p.bw=false}draw();commit();if(p.col)color(p);else say(HINT)};
+$("col").onclick=()=>{const p=cur;p.col=!p.col;p.asked=p.col;if(p.col){p.gray=p.bw;p.bws=p.bwset;p.bw=true;p.bwset=1}else{halt(p);if(p.gray===false)p.bw=false}draw();commit();if(p.col)color(p);else say(HINT)};
 $("tap").onclick=()=>{if(mode==="tap"){setMode("");say(HINT)}else{setMode("tap");say("Tap something that was white or gray when the photo was new: a shirt, a wall, a cloud.")}};
 function pick(e){const r=$("after").getBoundingClientRect(),{width:w,height:h,data:d}=cur.px,X=Math.round((e.clientX-r.left)/r.width*w),Y=Math.round((e.clientY-r.top)/r.height*h),R=Math.max(2,Math.round(w/220)),s=[0,0,0];let n=0;
   for(let y=Math.max(0,Y-R);y<=Math.min(h-1,Y+R);y++)for(let x=Math.max(0,X-R);x<=Math.min(w-1,X+R);x++){const i=(y*w+x)*4;for(let c=0;c<3;c++)s[c]+=d[i+c];n++}
@@ -968,7 +975,7 @@ function reset(){const p=cur;if(!p?.px)return;if(mode)setMode("");const f=form(p
 $("reset").onclick=$("reset2").onclick=reset;
 
 // Getting around
-const menu=on=>{$("menu").hidden=!on;press($("dots"),on,"aria-expanded")};$("dots").onclick=e=>{e.stopPropagation();menu($("menu").hidden)};addEventListener("click",()=>menu(false));
+const menu=on=>{$("menu").hidden=!on;if(!on){delete $("clear").dataset.sure;$("clear").textContent="Clear all photos"}press($("dots"),on,"aria-expanded")};$("dots").onclick=e=>{e.stopPropagation();menu($("menu").hidden)};addEventListener("click",()=>menu(false));
 addEventListener("keydown",e=>{if($("pack").open||$("sheet").open)return;if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="z"&&body.dataset.mode==="edit"){e.preventDefault();go(e.shiftKey?1:-1)}
   else if(e.key==="Escape"){if(!$("menu").hidden){menu(false);$("dots").focus()}else if(body.classList.contains("focus"))lone(false);else if(mode)setMode("")}});
 $("try").onclick=()=>{if(cur){tried=true;show(cur)}};
@@ -977,10 +984,12 @@ document.querySelector(".brand").onclick=async e=>{e.preventDefault();if(busy)aw
 $("mine").onclick=()=>{const o=own();if(o.length){away=false;show(o.includes(last)?last:o[0])}};
 const unopened=(n,names)=>names.some(x=>/\.hei[cf]$/i.test(x))?"This browser can't open HEIC photos, the kind iPhones take. Try Safari, or save the photo as a JPEG first.":`${n===1?"One file":n+" files"} couldn't be opened. Try a JPEG or PNG copy.`;
 $("file").addEventListener("change",e=>{const l=[...e.target.files];e.target.value="";bring(l)});
-async function bring(picked){menu(false);const room=LIMIT-own().length,files=picked.slice(0,Math.max(0,room)),no=[];if(!picked.length)return;if(loading)return say("Still opening the last photos. Try again in a moment.");if(busy)await making;if(!files.length)return say(`You already have ${LIMIT} photos open. Remove some to make room.`);let first=null,bad=0;loading=true;
-  for(let i=0;i<files.length;i++){work(files.length>1?`Opening ${i+1} of ${files.length}`:"Opening your photo");await new Promise(r=>setTimeout(r));
-    const u=URL.createObjectURL(files[i]);try{const p=await add(files[i].name||"photo",u,false);if(!first){first=p;tried=true;if(mode)setMode("");await show(p)}else strip()}catch(_){bad++;no.push(files[i].name);URL.revokeObjectURL(u)}}
-  loading=false;if(!cur?.looking)work("");if(bad)say(unopened(bad,no));else if(cur?.looking)work("Looking for scratches and tears");else if(cur)say(picked.length>files.length?`Opened the first ${files.length}. You can have ${LIMIT} open at a time.`:status(cur))}
+async function bring(picked){menu(false);const room=LIMIT-own().length,no=[];if(!picked.length)return;if(loading)return say("Still opening the last photos. Try again in a moment.");if(busy)await making;if(room<=0)return say(`You already have ${LIMIT} photos open. Remove some to make room.`);let first=null,bad=0,got=0,i=0;loading=true;
+  // A file that can't be opened doesn't use up one of the places
+  for(;i<picked.length&&got<room;i++){work(picked.length>1?`Opening ${i+1} of ${Math.min(picked.length,room+bad)}`:"Opening your photo");await new Promise(r=>setTimeout(r));
+    const u=URL.createObjectURL(picked[i]);try{const p=await add(picked[i].name||"photo",u,false);got++;if(!first){first=p;tried=true;if(mode)setMode("");await show(p)}else strip()}catch(_){bad++;no.push(picked[i].name);URL.revokeObjectURL(u)}}
+  const left=picked.length-i,t=[bad?unopened(bad,no):"",left?`Opened ${got}. You can have ${LIMIT} open at a time.`:""].join(" ").trim();
+  loading=false;if(!cur?.looking)work("");if(cur?.looking){work("Looking for scratches and tears");if(t)cur.tell=t}else if(t)say(t);else if(cur)say(status(cur))}
 // Dropping photos anywhere on the page opens them. Without this the browser would leave the page to show the file, and unsaved work would be lost.
 {let mine=false;const files=e=>!mine&&[...e.dataTransfer?.types||[]].includes("Files"),over=on=>document.body.classList.toggle("over",on);
 addEventListener("dragstart",()=>{mine=true});addEventListener("dragend",()=>{mine=false});
@@ -992,16 +1001,17 @@ let removing=false;
 async function remove(list){if(removing||loading)return;removing=true;try{if(busy)await making;await removeAll(list.filter(p=>photos.includes(p)))}finally{removing=false}}
 async function removeAll(list){if(loading||!list.length)return;if(mode)setMode("");const i=photos.indexOf(list[0]);for(const p of list)photos.splice(photos.indexOf(p),1);const o=own(),next=list.length===1&&photos[i]&&!photos[i].sample?photos[i]:o[o.length-1]||photos.find(p=>p.sample);
   for(const p of list)if(!photos.some(q=>q.src===p.src))URL.revokeObjectURL(p.src);tried=o.length>0;away=false;if(next)await show(next);for(const p of list)p.orig=p.px=p.base=p.look=p.mask=p.from=p.tone=p.det=p.got=p.rep=p.small=p.thumb=null;if(!body.dataset.busy)say("Removed from this page. The photo on your device is still there.")}
-$("remove").onclick=()=>remove([cur]);$("clear").onclick=()=>remove(own());
+$("remove").onclick=()=>remove([cur]);// Clearing edited photos asks once, right in the menu: the second tap clears
+$("clear").onclick=e=>{const o=own(),b=$("clear");if(!b.dataset.sure&&o.some(p=>p.hist.length||p.col)){e.stopPropagation();b.dataset.sure=1;b.textContent=`Tap again to clear all ${o.length} photos and their edits`;return}remove(o)};
 
 // Export. The file is made while the options are on screen, so Save only has to hand it over.
-async function full(p,o,gone){await chain;if(p.b&&!p.det)await focus(p);const list=p.mask?all(p):[],extra=list.length||p.det,c=sized(await load(p.src),1e5,MAX);let im=pixels(c);c.width=c.height=1;const{q,w,h}=cut(im,p,extra?12e6:MAX),rest=()=>new Promise((ok,no)=>setTimeout(()=>gone()?no(new Error("stopped")):ok()));
+async function full(p,o,gone){await chain;await ripen(p);const det=p.b?p.det:null,list=p.mask?all(p):[],extra=list.length||det,c=sized(await load(p.src),1e5,MAX);let im=pixels(c);c.width=c.height=1;const{q,w,h}=cut(im,p,Math.min(extra?12e6:MAX,o.side>0?o.side*o.side:Infinity)),rest=()=>new Promise((ok,no)=>setTimeout(()=>gone()?no(new Error("stopped")):ok()));
   let flat=extra?new Uint8ClampedArray(w*h*4):null;
   if(flat){for(let y=0;y<h;y+=256){const n=Math.min(256,h-y);flat.set(flatten(im.data,im.width,im.height,q,w,h,y,n),y*w*4);if(y%1024===0)await rest()}im=null;if(list.length)patch(flat,w,h,p.px.width,p.px.height,take(p,list))}
   c.width=w;c.height=h;const x=c.getContext("2d");
-  for(let y=0;y<h;y+=256){const n=Math.min(256,h-y),d=flat?flat.slice(y*w*4,(y+n)*w*4):flatten(im.data,im.width,im.height,q,w,h,y,n);if(p.det)addDetail(d,w,y,n,h,p.det.D,p.det.w,p.det.h);finish(p,d,w,y,n,h);x.putImageData(new ImageData(d,w,n),0,y);if(y%1024===0)await rest()}
-  flat=im=null;let out=c,k=o.side/Math.max(w,h),grown=false;if(o.side===-2&&w*h<=4e6)try{out=await twice(c);grown=true}catch(e){if(gone())throw e;out=c}if(o.side>0&&k<1){out=document.createElement("canvas");out.width=Math.round(w*k);out.height=Math.round(h*k);const g=out.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(c,0,0,out.width,out.height)}
-  const b=await new Promise(r=>out.toBlob(r,"image/"+o.type,o.q)),W=out.width,H=out.height;c.width=c.height=out.width=out.height=1;if(!b)throw new Error("make");return{b,w:W,h:H,grown}}
+  for(let y=0;y<h;y+=256){const n=Math.min(256,h-y),d=flat?flat.slice(y*w*4,(y+n)*w*4):flatten(im.data,im.width,im.height,q,w,h,y,n);if(det)addDetail(d,w,y,n,h,det.D,det.w,det.h);finish(p,d,w,y,n,h);x.putImageData(new ImageData(d,w,n),0,y);if(y%1024===0)await rest()}
+  flat=im=null;let out=c,k=o.side/Math.max(w,h),grown=false,missed=false;if(o.side===-2&&w*h<=4e6)try{out=await twice(c);grown=true}catch(e){if(gone())throw e;out=c;missed=true}if(o.side>0&&k<1){out=document.createElement("canvas");out.width=Math.round(w*k);out.height=Math.round(h*k);const g=out.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(c,0,0,out.width,out.height)}
+  const b=await new Promise(r=>out.toBlob(r,"image/"+o.type,o.q)),W=out.width,H=out.height;c.width=c.height=out.width=out.height=1;if(!b)throw new Error("make");return{b,w:W,h:H,grown,missed}}
 // Double a finished picture. The helper says what to add to a plain doubling; it was trained to match real detail, not to make any up.
 let halfway=null; // stops the enlarging that is running
 async function twice(c){const w=c.width,h=c.height,S=384,M=8,out=document.createElement("canvas");out.width=w*2;out.height=h*2;const X=out.getContext("2d"),src=c.getContext("2d",{willReadFrequently:true});
@@ -1015,9 +1025,14 @@ async function twice(c){const w=c.width,h=c.height,S=384,M=8,out=document.create
 const small=p=>{const[w,h]=sides(turned(p),p.W,p.H);return w*h<=4e6};
 const ex={type:"jpeg",side:-2,q:.94};let made=null,round=0,making=Promise.resolve();
 function make(){const me=++round;halfway?.();const p=cur,o={...ex};made=null;$("go").disabled=true;$("size").textContent="Getting it ready";
-  making=making.then(async()=>{if(me!==round)return;busy=true;try{const r=await full(p,o,()=>me!==round);if(me!==round)return;const kb=r.b.size/1024;made={...r,name:(p.name.replace(/\.[^.]*$/,"").replace(/[^\w\- ]+/g,"_").trim()||"photo")+"_glowback."+(o.type==="png"?"png":"jpg")};$("size").textContent=`${r.w} × ${r.h}${r.grown?", enlarged 2×":""}, ${kb>=1024?(kb/1024).toFixed(1)+" MB":Math.round(kb)+" KB"}`;$("go").disabled=false}
+  making=making.then(async()=>{if(me!==round)return;busy=true;try{const r=await full(p,o,()=>me!==round);if(me!==round)return;const kb=r.b.size/1024;made={...r,name:(p.name.replace(/\.[^.]*$/,"").replace(/[^\w\- ]+/g,"_").trim()||"photo")+"_glowback."+(o.type==="png"?"png":"jpg")};const mb=kb>=1024?(kb/1024).toFixed(1)+" MB":Math.round(kb)+" KB",[fw,fh]=sides(turned(p),p.W,p.H);
+      // Enlarging failed: say so, and show Original as the size chosen, since that is what this file is. Tapping Enlarged tries again.
+      if(r.missed){ex.side=0;for(const b of all$("[data-x=side]"))press(b,+b.dataset.v===0);$("size").textContent=`${r.w} × ${r.h}, ${mb}. Enlarging didn’t work on this device, so this is the original size. Tap Enlarged to try again.`}
+      else $("size").textContent=`${r.w} × ${r.h}${r.grown?", enlarged 2×":""}, ${mb}`+(o.side===0&&r.w*r.h<fw*fh*.97?`. The largest Glowback makes; the photo is ${fw} × ${fh}.`:"");$("go").disabled=false}
     catch(_){if(me===round)$("size").textContent="This photo is too big for this device to finish. Close other apps, or choose For sharing."}finally{busy=false}})}
-for(const b of all$("[data-save]"))b.onclick=()=>leave(()=>{if(!cur?.px||loading)return;const keep=seen;seen=false;draw();const a=$("after"),c=$("pv"),k=Math.min(1,1000/Math.max(a.width,a.height));c.width=Math.round(a.width*k);c.height=Math.round(a.height*k);const g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(a,0,0,c.width,c.height);seen=keep;if(keep)draw();const sm=small(cur);$("twice").hidden=!sm;if(!sm&&ex.side===-2||sm&&ex.side===0&&!ex.chosen)ex.side=sm?-2:0;for(const o of all$("[data-x=side]"))press(o,+o.dataset.v===ex.side);$("pack").showModal();$("go").focus();make()});
+// The preview in Export: drawn now, and again once a just-changed Deblur is ready
+function still(){const keep=seen;seen=false;draw();const a=$("after"),c=$("pv"),k=Math.min(1,1000/Math.max(a.width,a.height));c.width=Math.round(a.width*k);c.height=Math.round(a.height*k);const g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(a,0,0,c.width,c.height);seen=keep;if(keep)draw()}
+for(const b of all$("[data-save]"))b.onclick=()=>leave(()=>{if(!cur?.px||loading)return;still();if(!crisp(cur))ripen(cur).then(()=>{if($("pack").open)still()});const sm=small(cur);$("twice").hidden=!sm;if(!sm&&ex.side===-2||sm&&ex.side===0&&!ex.chosen)ex.side=sm?-2:0;for(const o of all$("[data-x=side]"))press(o,+o.dataset.v===ex.side);$("pack").showModal();$("go").focus();make()});
 for(const b of all$("[data-x]"))b.onclick=()=>{const k=b.dataset.x;ex[k]=k==="type"?b.dataset.v:+b.dataset.v;if(k==="side")ex.chosen=1;for(const o of all$(`[data-x=${k}]`))press(o,o===b);$("qrow").hidden=ex.type==="png";make()};
 $("pack").onclose=()=>{round++;made=null;halfway?.()};
 function hold(b){const u=URL.createObjectURL(b);$("out").src=u;$("sheet").showModal();$("sheet").onclose=()=>{$("out").removeAttribute("src");URL.revokeObjectURL(u)}}

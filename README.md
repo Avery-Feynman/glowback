@@ -6,7 +6,7 @@ Brings back faded color, adds color to black and white photos, and repairs scrat
 
 **Try it: https://glowback.feynmanstudio.com/**
 
-No account, no ads. Photos are worked on inside your own device and never uploaded. The page also tells your browser to block connections to any other site.
+No account, no ads. Restoration happens on your own device, and photos are never uploaded. The page tells your browser to block connections to other sites, with one exception: Cloudflare's visitor count, which sees page visits, not photos. The trained helpers for finding damage, adding color and enlarging come from this site.
 
 ![Before and after](share.jpg)
 
